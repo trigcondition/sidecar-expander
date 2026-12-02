@@ -16,14 +16,15 @@
   {
    "file": "sidecar-rel0-5-3-os1.74.json",
    "tag": "rel0-5-3-os1.74",
-   "title": "rel0-5-3-os1.74: Sidecar 0.5.3 mods, OS 1.74 (TEST build, not released yet)",
-   "description": "A TEST build of the Rytm firmware 0.5.3, for OS 1.74 only, for testers: it is not released yet and not the recommended build (that is rel0-5-2-os1.74). Drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). Back up every project first. Recovery is the stock OS file. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.3-os1.74.elemod with version 1.74 (sha256 13d04dfb...3f4b7). Goes with Sidecar 0.5.3 on the Pi.",
+   "title": "rel0-5-3-os1.74: Sidecar 0.5.3 mods, OS 1.74 (default, recommended)",
+   "description": "The Rytm firmware 0.5.3, for OS 1.74 only: drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). The 0.5.2 mods plus the lag fix for heavy projects (the Rytm's audio-block hooks skip their work when nothing is wanted, the stock sample player skips silent voices, the send FX report compares only the tracks that changed), the Rytm going quiet until a Sidecar says hello (it stops waiting on a Pi that is gone) and a guard on the stock USB queue. Pi 0.5.3 with Rytm 0.5.3 is the tested pair. Recovery is the stock OS file. Back up every project first. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.3-os1.74.elemod with version 1.74 (sha256 13d04dfb...3f4b7). Goes with Sidecar 0.5.3 on the Pi.",
    "output": "Analog-Rytm_MKII_OS1.74_rel0-5-3.syx",
    "output_sha256": "13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7",
-   "source_commit": "5f70c8f",
+   "source_commit": "d3fe4f7",
    "device": "Analog Rytm MKII",
    "os": "1.74",
-   "stock_name": "Analog-Rytm_MKII_OS1.74.syx"
+   "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
+   "unreleased": true
   },
   {
    "file": "sidecar-rel0-5-1-1-os1.74.json",

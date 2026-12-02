@@ -2,7 +2,17 @@
 
 > Also on the documentation site: <https://trigcondition.github.io/sidecar-expander/>
 
-Sidecar 0.5.2 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.5.2, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+Sidecar 0.5.3 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.5.3, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+
+## New in 0.5.3
+
+- **The PRE fix changes the sound:** a Sidecar send FX routed PRE and the computer's audio outputs 2/3 (the Analog Four follow too) are no longer polarity-inverted against the Rytm. A project balanced by ear against the old sound may need a fresh listen. POST (outputs 0/1) and the Rytm's own sound are unchanged.
+- **Pi 0.5.3 with Rytm 0.5.3 is the tested pair.** The Pi 0.5.3 should keep working with a Rytm still on 0.5.2, untested on hardware; the lag fix and the quiet need the 0.5.3 Rytm files.
+- **The looper is still not in 0.5.3** (no LOOP page, nothing recorded or played; a `loop.txt` on the card is left alone). The LFO and MIDI-learn target lists still show LOOP:BAL and LOOP:LEV: they do nothing.
+- After a rollback to an older Sidecar build the LFOs show OFF (going back to 0.5.0 brings them back).
+- The CHOP editor's audition ignores GATE (trigs and pads obey it).
+- SONG Restore still uses the old write: a fill that a SONG Restore removed comes back after a power-off.
+- The 0.5.2 items below still apply.
 
 ## New in 0.5.2
 

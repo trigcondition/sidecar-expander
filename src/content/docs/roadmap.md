@@ -84,6 +84,14 @@ A fix release for the Pi; the Rytm keeps the Rytm firmware 0.4.0 ([Release notes
 
 A fix release for the Pi; the Rytm keeps the Rytm firmware 0.4.0 ([Release notes](/sidecar-expander/release-notes/#sidecar-043)): the **CHRO pads play from the first hit** on a selected poly track.
 
+## Released: 0.5.3
+
+([Release notes](/sidecar-expander/release-notes/#sidecar-053)) A fixes release, with the Rytm firmware 0.5.3 (OS 1.74 only):
+
+- **Heavy projects lag less** (the Rytm side).
+- **A quiet Rytm until a Sidecar says hello**, and a Pi that asks for the hello again when the link comes up.
+- **Project switches** without the long keep / trash question over a stale name; **send FX kept** after a Pi-only reboot; **PRE send FX in phase** with the Rytm (this changes their sound).
+
 ## Released: 0.5.2
 
 ([Release notes](/sidecar-expander/release-notes/#sidecar-052)) With the Rytm firmware 0.5.2 (OS 1.74 only):
@@ -117,9 +125,9 @@ A fix release for the Pi; the Rytm keeps the Rytm firmware 0.4.0 ([Release notes
 
 ## Next
 
-Not in 0.5.2, nothing here is a promise of a date:
+Not in 0.5.3, nothing here is a promise of a date:
 
-- **The looper:** a master looper for the Octatrack-style transition trick, with live sampling. It was switched off for 0.5.2 and comes back redesigned in a later release.
+- **The looper:** a master looper for the Octatrack-style transition trick, with live sampling. It was switched off for 0.5.2 and 0.5.3 and comes back redesigned in a later release.
 - **Poly tracks up to 16 bars** (8 today).
 - **Encoder sensitivity:** a share of a turn per value, and slower 0..127 knobs, as on the Rytm's own.
 - **BASE and WIDTH drawn like the stock send FX's filter graphic** on the Rytm's screen.
