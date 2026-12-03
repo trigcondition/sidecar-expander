@@ -1,7 +1,72 @@
 ---
 title: Release notes
-description: "Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
+description: "Sidecar 0.5.3 (the fixes release: heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot, PRE send FX in phase; with a new Rytm firmware), Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
 ---
+
+## Sidecar 0.5.3
+
+**The fixes release after 0.5.2: heavy projects lag less, a quiet Rytm until a Sidecar speaks, project switches without the long question, send FX kept after a Pi reboot and PRE send FX in phase.** The Pi update comes first and works on its own; the Rytm part (two files, a flash) completes it. The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. **The looper is still not in 0.5.3:** it is switched off in this build and comes back redesigned in a later release.
+
+### What's new
+
+- **Heavy projects lag less** (the Rytm side, [issue #64](https://github.com/trigcondition/sidecar-expander/issues/64)): the Rytm's mod does much less in its audio-block hooks when nothing is wanted of them, the stock sample player skips silent voices, and the send FX report compares only the tracks that changed. A heavy project loads faster and is more responsive while it plays. This needs the 0.5.3 Rytm files.
+- **Quiet until a Sidecar says hello:** a Rytm with the 0.5.3 mod sends nothing after its first hellos until a host speaks, and stops waiting on a Pi that is gone. The Pi asks for the hello again when the Rytm's link comes up and none was heard (three tries from each link-up), and it remembers the hello per link.
+- **Project switch without the 2-minute question:** switching projects on the Rytm no longer makes the Pi ask its keep / trash question because of the Rytm's project name (a stale tail, or two names swapped by the load); the slot list's names settle that. It still asks when a different project was saved over a slot while the Sidecar was away. The new project's prints and trig tags are no longer applied under the old project's key while a switch waits.
+- **Send FX are kept after a Pi-only reboot:** a project with no effects file of its own now writes the user send FX it inherits under its own key, so after a reboot of the Pi alone they are not MISSING and are offered on the Rytm again.
+- **PRE send FX return in phase:** the Rytm mixes its USB pair 2/3 with a negative coefficient, so what the Pi sent there reached the main outs inverted. It is now negated once, only for the Rytm.
+
+### The Rytm part (the Rytm firmware 0.5.3, OS 1.74 only)
+
+The Rytm firmware 0.5.3 is 0.5.2 plus:
+
+- **The lag fix for heavy projects:** four per-block hooks skip their work when nothing is wanted of them, the stock sample player skips silent voices, and the send FX report compares only the tracks that changed.
+- **Quiet until a Sidecar says hello:** after its first hellos the Rytm sends nothing until a host speaks, and it stops waiting on a Pi that is gone.
+- **A guard on the stock USB queue:** a race in the Rytm's own USB queue when the link drops during traffic can no longer fault the Rytm.
+
+**Flash the Rytm's 0.5.3 files too.** Pi 0.5.3 with Rytm 0.5.3 is the tested pair. The Pi 0.5.3 is built to keep working with a Rytm still on 0.5.2 (the Pi asks for the hello again and a 0.5.2 Rytm answers), but that pair was not tested on hardware. The lag fix and the quiet need the 0.5.3 Rytm files.
+
+### Good to know
+
+- **The PRE fix changes the sound** of a Sidecar send FX routed PRE and of the computer's audio outputs 2/3 (the Analog Four follow too): they are no longer polarity-inverted against the Rytm, so they add to the Rytm's own sound and to a POST send FX differently from 0.5.2. POST (outputs 0/1) and the Rytm's own sound are unchanged. A project that you balanced by ear against the old sound may need a fresh listen.
+- **The looper is still not in 0.5.3** (no LOOP page, nothing recorded or played; a `loop.txt` on the card is left alone). The LFO and MIDI-learn target lists still show LOOP:BAL and LOOP:LEV: they do nothing.
+- **No "Install it anyway":** 0.5.3 has a three-number version, so the update offers itself on every earlier 0.5.x.
+
+| Part | File |
+|---|---|
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.5.3.scu` (SHA-256 `7d2d8ec7...239b46`), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0, 0.5.1, 0.5.1.1, 0.5.1.2 or 0.5.2 |
+| SD card image (new card) | `sidecar-0.5.3-sd-800x480.img.zip` (`4e5ca1e5...56ea02`) and `sidecar-0.5.3-sd-1024x600.img.zip` (`4f2d0147...489460`), each with its `.sha256`: write one with Raspberry Pi Imager or balenaEtcher, without unzipping ([Install](/sidecar-expander/getting-started/install-pi/)) |
+| Release zip | `sidecar-0.5.3.zip` (`72d05403...b49339`): both images, the card files for both sizes, the two Rytm `.elemod` files, a quick start |
+| Card files (copy by hand) | `sidecar-pi-sd-0.5.3-4bebb76-800x480.zip` (`a9c07cca...3c6da6`) and `sidecar-pi-sd-0.5.3-4bebb76-1024x600.zip` (`10fcd1d6...ac0b76`), each with its `.sha256`, or the starter zip `sidecar-0.5.3-starter.zip` (`dcc80fb0...5b8346`); `BUILD-INFO-pi.txt` names the commit and both kernels |
+| User machines (Pi) | `sidecar-pi-plugins-0.5.3.zip` (`43e91a94...067901`): the user machines and effects |
+| Starter content | `sidecar-content-0.5.3.zip` (`f65dbd0c...e5e017`) |
+| Rytm firmware, OS 1.74 only | `rytm-sidecar-0.5.3-os1.74.elemod` (SHA-256 `283261f853637d72621469d1331d03808e73595482a68602d1442649f7210537`) with `core-0.1-os1.74.elemod` (unchanged, SHA-256 `89c00065e8f83ce839978c45a32200e09879682b8b95cbff0bdb71ca09dc3c8a`), or the build `rel0-5-3-os1.74` in the [patcher](/sidecar-expander/patcher/) (the file it builds, version 1.74: `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7`; if yours differs, do not flash it) |
+| Checksums | `SHA256SUMS` on the release page |
+
+Downloads: the [sidecar-firmware 0.5.3 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.5.3) (the Pi side, the images, the release zip) and the [sidecar-mods 0.5.3 release](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.3) (the two Rytm `.elemod` files). We ship no OS file: you build it from your own stock OS.
+
+### Upgrading
+
+Full steps: [Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgrading/).
+
+**The Pi first (from 0.5.2, 0.5.1.2, 0.5.1.1, 0.5.1 or 0.5.0), three steps:**
+
+1. Download `sidecar-0.5.3.scu`.
+2. Open the Sidecar's web page: **Settings > Update**, pick the file. The update offers itself without the "Install it anyway" box.
+3. Wait for the trial boot: the page follows it, and after about 20 seconds it says the update is permanent (nothing to confirm).
+
+If the Sidecar does not come back, power it off and on: it runs your old version again. Your projects, samples, `/Plugins` and settings stay.
+
+**Then the Rytm: two files, a flash.** Back up your projects first (never flash without a backup). Use the browser patcher build `rel0-5-3-os1.74` with your own stock OS 1.74 ([Patch and flash](/sidecar-expander/getting-started/patch-and-flash/)), or add both files in the web flasher. Never share the file you build: it holds Elektron's firmware.
+
+**From 0.4.x:** flash the Rytm firmware 0.5.3 (OS 1.74), then copy the 0.5.3 card files over the card, or write the 0.5.3 SD card image to a new card, as for 0.5.0.
+
+**New card: the easy way.** Write `sidecar-0.5.3-sd-800x480.img.zip` (an 800x480 HDMI display, a DSI display or none) or `sidecar-0.5.3-sd-1024x600.img.zip` (a 1024x600 HDMI display) to a microSD card of 4 GB or more with Raspberry Pi Imager or balenaEtcher, without unzipping. One card boots the Pi 4B and the Pi 5 ([Set up Sidecar](/sidecar-expander/getting-started/setup/)). A new card needs the Rytm files above to get everything.
+
+### Known issues (still open)
+
+- After a rollback to an older Sidecar build the LFOs show OFF (going back to 0.5.0 brings them back).
+- The CHOP editor's audition ignores GATE (trigs and pads obey it).
+- SONG Restore still uses the old write: a fill that a SONG Restore removed comes back after a power-off.
 
 ## Sidecar 0.5.2
 
@@ -40,7 +105,7 @@ The Rytm firmware 0.5.2 is 0.5.1.1 plus the Rytm side of MORPH and a few more th
 |---|---|
 | Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.5.2.scu` (SHA-256 `d9a5e88e...8a0fa3`), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0, 0.5.1, 0.5.1.1 or 0.5.1.2 |
 | SD card image (new card) | `sidecar-0.5.2-sd-800x480.img.zip` (`4fe9cd29...e2d4a4`) and `sidecar-0.5.2-sd-1024x600.img.zip` (`f17b6cc7...7694a4`), each with its `.sha256`: write one with Raspberry Pi Imager or balenaEtcher, without unzipping ([Install](/sidecar-expander/getting-started/install-pi/)) |
-| Release zip | `sidecar-0.5.2.zip` (`4c1d27c6...adb6f9`): both images, the card files for both sizes, the two Rytm `.elemod` files (no `.syx`), a quick start |
+| Release zip | `sidecar-0.5.2.zip` (`4c1d27c6...adb6f9`): both images, the card files for both sizes, the two Rytm `.elemod` files, a quick start |
 | Card files (copy by hand) | `sidecar-pi-sd-0.5.2-eb7517e-800x480.zip` (`39726f95...1da57b`) and `sidecar-pi-sd-0.5.2-eb7517e-1024x600.zip` (`1c7edf06...c837c3`), each with its `.sha256`, or the starter zip `sidecar-0.5.2-starter.zip` (`5979f83e...ce7394`); `BUILD-INFO-pi.txt` names the commit and both kernels |
 | User machines (Pi) | `sidecar-pi-plugins-0.5.2.zip` (`7c35460b...a742b9`): the user machines and effects |
 | Starter content | `sidecar-content-0.5.2.zip` (`634dcc01...5cf233`) |
@@ -136,7 +201,7 @@ If the Sidecar does not come back, power it off and on: it runs your old version
 |---|---|
 | Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.5.1.1.scu` (SHA-256 `a44091de...57b86a`), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or 0.5.1 |
 | SD card image (new card) | `sidecar-0.5.1.1-sd-800x480.img.zip` (`4d1082d8...cbdfb2`) and `sidecar-0.5.1.1-sd-1024x600.img.zip` (`6c155970...f0d6cf`), each with its `.sha256`: write one with Raspberry Pi Imager or balenaEtcher, without unzipping ([Install](/sidecar-expander/getting-started/install-pi/)) |
-| Release zip | `sidecar-0.5.1.1.zip` (`d77db1c7...bc8fc1`): both images, the card files for both sizes, the two Rytm `.elemod` files (no `.syx`), a quick start |
+| Release zip | `sidecar-0.5.1.1.zip` (`d77db1c7...bc8fc1`): both images, the card files for both sizes, the two Rytm `.elemod` files, a quick start |
 | Card files (copy by hand) | `sidecar-pi-sd-0.5.1.1-9e80f4e-800x480.zip` (`b767fd6f...5e42fa`) and `sidecar-pi-sd-0.5.1.1-9e80f4e-1024x600.zip` (`f9f49f01...0af88a`), each with its `.sha256`, or the starter zip `sidecar-0.5.1.1-starter.zip` (`5aee3ee5...434103`); `BUILD-INFO-pi.txt` names the commit and both kernels |
 | User machines (Pi) | `sidecar-pi-plugins-0.5.1.1.zip` (`479ebda2...1aee58`): the user machines and effects |
 | Starter content | `sidecar-content-0.5.1.1.zip` |

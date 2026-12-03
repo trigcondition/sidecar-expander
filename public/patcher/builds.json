@@ -3,25 +3,25 @@
   "stock_name": "Analog-Rytm_MKII_OS1.73.syx",
   "builds": [
     {
-      "tag": "rel0-5-2-os1.74",
-      "title": "rel0-5-2-os1.74: Sidecar 0.5.2 mods, OS 1.74 (default, recommended)",
-      "description": "The Rytm firmware 0.5.2, for OS 1.74 only: drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). The 0.5.1.1 mods plus the Rytm side of MORPH: the QUICK PERF knob's scene morph and scene edit on the Rytm's own pages (PAGE + T15 / T16 held, a turn locks the parameter, a knob press removes the lock), full effect names and further SEND FX pages for a user effect's parameters, the WAVETABLE labels (TBLB, POSB, MIX, FTYP) and table B's pool browser, and an answer to the Pi's re-hello. Pi 0.5.2 with Rytm 0.5.2 is the tested pair; the Pi 0.5.2 is built to keep working with the Rytm firmware 0.5.1.1, untested. Recovery is the stock OS file. Back up every project first. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.2-os1.74.elemod with version 1.74 (sha256 2e4ffe07...d1966). Goes with Sidecar 0.5.2 on the Pi.",
-      "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
-      "built": "Analog-Rytm_MKII_OS1.74_rel0-5-2.syx",
-      "elemods": {
-        "core-0.1-os1.74.elemod": "89c00065e8f83ce839978c45a32200e09879682b8b95cbff0bdb71ca09dc3c8a",
-        "rytm-sidecar-0.5.2-os1.74.elemod": "105391f18f6cd548a94d0c2ea65f3177a804f4b20ec3dfa2c7eecd0f03ad6600"
-      }
-    },
-    {
       "tag": "rel0-5-3-os1.74",
-      "title": "rel0-5-3-os1.74: Sidecar 0.5.3 mods, OS 1.74 (TEST build, not released yet)",
-      "description": "A TEST build of the Rytm firmware 0.5.3, for OS 1.74 only, for testers: it is not released yet and not the recommended build (that is rel0-5-2-os1.74). Drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). Back up every project first. Recovery is the stock OS file. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.3-os1.74.elemod with version 1.74 (sha256 13d04dfb...3f4b7). Goes with Sidecar 0.5.3 on the Pi.",
+      "title": "rel0-5-3-os1.74: Sidecar 0.5.3 mods, OS 1.74 (default, recommended)",
+      "description": "The Rytm firmware 0.5.3, for OS 1.74 only: drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). The 0.5.2 mods plus the lag fix for heavy projects (the Rytm's audio-block hooks skip their work when nothing is wanted, the stock sample player skips silent voices, the send FX report compares only the tracks that changed), the Rytm going quiet until a Sidecar says hello (it stops waiting on a Pi that is gone) and a guard on the stock USB queue. Pi 0.5.3 with Rytm 0.5.3 is the tested pair. Recovery is the stock OS file. Back up every project first. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.3-os1.74.elemod with version 1.74 (sha256 13d04dfb...3f4b7). Goes with Sidecar 0.5.3 on the Pi.",
       "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
       "built": "Analog-Rytm_MKII_OS1.74_rel0-5-3.syx",
       "elemods": {
         "core-0.1-os1.74.elemod": "89c00065e8f83ce839978c45a32200e09879682b8b95cbff0bdb71ca09dc3c8a",
         "rytm-sidecar-0.5.3-os1.74.elemod": "283261f853637d72621469d1331d03808e73595482a68602d1442649f7210537"
+      }
+    },
+    {
+      "tag": "rel0-5-2-os1.74",
+      "title": "rel0-5-2-os1.74: Sidecar 0.5.2 mods, OS 1.74 (older)",
+      "description": "The Rytm firmware 0.5.2, for OS 1.74 only: drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). The 0.5.1.1 mods plus the Rytm side of MORPH: the QUICK PERF knob's scene morph and scene edit on the Rytm's own pages (PAGE + T15 / T16 held, a turn locks the parameter, a knob press removes the lock), full effect names and further SEND FX pages for a user effect's parameters, the WAVETABLE labels (TBLB, POSB, MIX, FTYP) and table B's pool browser, and an answer to the Pi's re-hello. Pi 0.5.2 with Rytm 0.5.2 is the tested pair; the Pi 0.5.2 is built to keep working with the Rytm firmware 0.5.1.1, untested. Recovery is the stock OS file. Back up every project first. The same file elekloader builds from core-0.1-os1.74.elemod + rytm-sidecar-0.5.2-os1.74.elemod with version 1.74 (sha256 2e4ffe07...d1966). Goes with Sidecar 0.5.2 on the Pi. The Rytm firmware 0.5.3 is the newer build.",
+      "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
+      "built": "Analog-Rytm_MKII_OS1.74_rel0-5-2.syx",
+      "elemods": {
+        "core-0.1-os1.74.elemod": "89c00065e8f83ce839978c45a32200e09879682b8b95cbff0bdb71ca09dc3c8a",
+        "rytm-sidecar-0.5.2-os1.74.elemod": "105391f18f6cd548a94d0c2ea65f3177a804f4b20ec3dfa2c7eecd0f03ad6600"
       }
     },
     {

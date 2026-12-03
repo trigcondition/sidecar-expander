@@ -19,7 +19,7 @@ The Rytm side of Sidecar | Expander is a set of mods to the Analog Rytm MKII's O
 
 Open the patcher page: <https://trigcondition.github.io/sidecar-expander/patcher/>.
 
-1. Pick the mod build. For Sidecar 0.5.2: `rel0-5-2-os1.74` (OS 1.74 only, the default). A Rytm on OS 1.73 needs Elektron's stock OS 1.74 first; you can move between 1.73 and 1.74 in both directions with Elektron's stock files, and recovery is the stock file of the OS you want to be on. Back up every project first ([Patch and flash the Rytm](https://trigcondition.github.io/sidecar-expander/getting-started/patch-and-flash/)). Older builds: `rel0-5-1-1-os1.74` (Sidecar 0.5.1.1 and 0.5.1.2), `rel0-5-0-os1.74` (Sidecar 0.5.0 and 0.5.1), `rel0-4-4-os1.74` (OS 1.74) and `rel0-4-4` (OS 1.73, the last build for 1.73) for Sidecar 0.4.4; `rel0-4-0-os1.74` (OS 1.74) and `rel0-4-0` (OS 1.73) for Sidecar 0.4.0 to 0.4.3; all OS 1.73: `rel0-3-1` for Sidecar 0.3.1 and 0.3.2, `rel0-3-0` for Sidecar 0.3.0; for Sidecar 0.2.0, `rui1027d` (the mods plus the remote pages) or `sfx1021` (the same mods without them).
+1. Pick the mod build. For Sidecar 0.5.3: `rel0-5-3-os1.74` (OS 1.74 only, the default). A Rytm on OS 1.73 needs Elektron's stock OS 1.74 first; you can move between 1.73 and 1.74 in both directions with Elektron's stock files, and recovery is the stock file of the OS you want to be on. Back up every project first ([Patch and flash the Rytm](https://trigcondition.github.io/sidecar-expander/getting-started/patch-and-flash/)). Older builds: `rel0-5-2-os1.74` (Sidecar 0.5.2), `rel0-5-1-1-os1.74` (Sidecar 0.5.1.1 and 0.5.1.2), `rel0-5-0-os1.74` (Sidecar 0.5.0 and 0.5.1), `rel0-4-4-os1.74` (OS 1.74) and `rel0-4-4` (OS 1.73, the last build for 1.73) for Sidecar 0.4.4; `rel0-4-0-os1.74` (OS 1.74) and `rel0-4-0` (OS 1.73) for Sidecar 0.4.0 to 0.4.3; all OS 1.73: `rel0-3-1` for Sidecar 0.3.1 and 0.3.2, `rel0-3-0` for Sidecar 0.3.0; for Sidecar 0.2.0, `rui1027d` (the mods plus the remote pages) or `sfx1021` (the same mods without them).
 2. Drop your stock `.syx` on the page, or click to choose it. The page names the file the build needs.
 3. Press **Patch**, then **Save**.
 
@@ -29,7 +29,7 @@ The file is read and patched by JavaScript in the page itself. Nothing is upload
 
 Python 3.8 or newer, with no extra packages. From a copy of this repository:
 
-    python3 public/patcher/sidecar_patch.py ~/Downloads/Analog-Rytm_MKII_OS1.74.syx public/patcher/patches/sidecar-rel0-5-2-os1.74.json
+    python3 public/patcher/sidecar_patch.py ~/Downloads/Analog-Rytm_MKII_OS1.74.syx public/patcher/patches/sidecar-rel0-5-3-os1.74.json
 
 This writes `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` next to the stock file (use `-o` to choose another path). It takes a few seconds.
 
@@ -37,10 +37,11 @@ This writes `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` next to the stock file (use `
 
 Both patchers check the result themselves and save nothing if it is wrong. To check it yourself:
 
-    shasum -a 256 Analog-Rytm_MKII_OS1.74_rel0-5-2.syx
+    shasum -a 256 Analog-Rytm_MKII_OS1.74_rel0-5-3.syx
 
 | Build | Output file | SHA-256 |
 |---|---|---|
+| rel0-5-3-os1.74 | `Analog-Rytm_MKII_OS1.74_rel0-5-3.syx` | `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7` |
 | rel0-5-2-os1.74 | `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` | `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966` |
 | rel0-5-1-1-os1.74 | `Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx` | `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c` |
 | rel0-5-0-os1.74 | `Analog-Rytm_MKII_OS1.74_rel0-5-0.syx` | `17bcca0119c97676567018f1f42c5f1206948bf632f0444410dd69caa6649514` |
