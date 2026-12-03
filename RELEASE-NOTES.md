@@ -32,12 +32,12 @@ The Rytm firmware 0.5.3 is 0.5.2 plus:
 
 | Part | File |
 |---|---|
-| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.5.3.scu` (SHA-256 `b57822ec...51daa3`), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0, 0.5.1, 0.5.1.1, 0.5.1.2 or 0.5.2 |
-| SD card image (new card) | `sidecar-0.5.3-sd-800x480.img.zip` (`6758201c...8bc5b1`) and `sidecar-0.5.3-sd-1024x600.img.zip` (`008b0c1f...109757`), each with its `.sha256`: write one with Raspberry Pi Imager or balenaEtcher, without unzipping ([Install](https://trigcondition.github.io/sidecar-expander/getting-started/install-pi/)) |
-| Release zip | `sidecar-0.5.3.zip` (`4f9d66d4...89c23d`): both images, the card files for both sizes, the two Rytm `.elemod` files, a quick start |
-| Card files (copy by hand) | `sidecar-pi-sd-0.5.3-514cdad-800x480.zip` (`752a99e6...df20e9`) and `sidecar-pi-sd-0.5.3-514cdad-1024x600.zip` (`439d912b...35964f`), each with its `.sha256`, or the starter zip `sidecar-0.5.3-starter.zip` (`c025597a...0eea5f`); `BUILD-INFO-pi.txt` names the commit and both kernels |
-| User machines (Pi) | `sidecar-pi-plugins-0.5.3.zip` (`25dc8fde...328524`): the user machines and effects |
-| Starter content | `sidecar-content-0.5.3.zip` (`d2c93efc...1bd662`) |
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.5.3.scu` (SHA-256 `7d2d8ec7...239b46`), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0, 0.5.1, 0.5.1.1, 0.5.1.2 or 0.5.2 |
+| SD card image (new card) | `sidecar-0.5.3-sd-800x480.img.zip` (`4e5ca1e5...56ea02`) and `sidecar-0.5.3-sd-1024x600.img.zip` (`4f2d0147...489460`), each with its `.sha256`: write one with Raspberry Pi Imager or balenaEtcher, without unzipping ([Install](https://trigcondition.github.io/sidecar-expander/getting-started/install-pi/)) |
+| Release zip | `sidecar-0.5.3.zip` (`72d05403...b49339`): both images, the card files for both sizes, the two Rytm `.elemod` files, a quick start |
+| Card files (copy by hand) | `sidecar-pi-sd-0.5.3-4bebb76-800x480.zip` (`a9c07cca...3c6da6`) and `sidecar-pi-sd-0.5.3-4bebb76-1024x600.zip` (`10fcd1d6...ac0b76`), each with its `.sha256`, or the starter zip `sidecar-0.5.3-starter.zip` (`dcc80fb0...5b8346`); `BUILD-INFO-pi.txt` names the commit and both kernels |
+| User machines (Pi) | `sidecar-pi-plugins-0.5.3.zip` (`43e91a94...067901`): the user machines and effects |
+| Starter content | `sidecar-content-0.5.3.zip` (`f65dbd0c...e5e017`) |
 | Rytm firmware, OS 1.74 only | `rytm-sidecar-0.5.3-os1.74.elemod` (SHA-256 `283261f853637d72621469d1331d03808e73595482a68602d1442649f7210537`) with `core-0.1-os1.74.elemod` (unchanged, SHA-256 `89c00065e8f83ce839978c45a32200e09879682b8b95cbff0bdb71ca09dc3c8a`), or the build `rel0-5-3-os1.74` in the [patcher](https://trigcondition.github.io/sidecar-expander/patcher/) (the file it builds, version 1.74: `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7`; if yours differs, do not flash it) |
 | Checksums | `SHA256SUMS` on the release page |
 
