@@ -34,6 +34,7 @@ Planned, in no fixed order.
 - **An envelope follower** as a modulation source.
 - **LFOs on the Rytm's own sound parameters.**
 - **A new Monomachine-inspired user machine** (being evaluated).
+- **Any user machine or user effect in any kit:** pick from all the machines and effects on the card per sound, like plugins in a DAW, instead of five machine slots and four effect slots for the whole project. A kit change loads nothing, so it never drops out.
 
 ### Sequencer and performance
 
