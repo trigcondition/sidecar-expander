@@ -58,6 +58,7 @@ Planned, in no fixed order.
 
 ### Connections and tools
 
+- **USB audio interfaces as extra inputs:** plug a class-compliant USB audio interface into the Sidecar and play its inputs through LIVE IN tracks on the Rytm. First interface: the Zoom L-12 (14 inputs).
 - **A USB MIDI hub:** a routing matrix, per-device maps and filters, clock distribution.
 - **OSC output for visuals.**
 - **Two boxes on one Pi.**
