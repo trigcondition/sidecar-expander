@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidecar sample offload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600&family=Silkscreen&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111412;--band:#181c19;--card:#1f2420;--ink:#e9efe9;--mute:#9aa79c;--green:#7ee07e;--lav:#a8a2ff;--lavbg:#1a1640;--coral:#ff7a66;--line:#2c332d}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6f2;--band:#e7ece6;--card:#ffffff;--ink:#141a15;--mute:#55615a;--green:#1f8a3a;--lav:#5148d8;--lavbg:#1a1640;--coral:#c8402c;--line:#cfd8cf}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f3f6f2;--band:#e7ece6;--card:#ffffff;--ink:#141a15;--mute:#55615a;--green:#1f8a3a;--lav:#5148d8;--lavbg:#1a1640;--coral:#c8402c;--line:#cfd8cf}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,4vw,36px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:48px;border-top:1px solid var(--line)}
+section.band{background:var(--band)}
+.lead{font-size:18px;color:var(--mute);max-width:64ch}
+.note{font-size:13px;color:var(--mute)}
+.hero{padding-block:40px 48px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--green);border-radius:4px;padding:2px 8px;margin-bottom:14px}
+.layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:700px){.layers{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card.now{border-color:var(--green)}.card.next{border-color:var(--lav)}
+.card .k{font-size:13px;font-weight:600}.now .k{color:var(--green)}.next .k{color:var(--lav)}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+/* steps */
+.step{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:28px;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}}
+.step .n{font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:600;color:var(--green)}
+.step .txt{display:flex;flex-direction:column;gap:10px}
+.shots{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+/* Rytm OLED mock */
+.oled{background:#050505;border:6px solid #2a2a2a;border-radius:6px;width:260px;max-width:100%;aspect-ratio:2/1;padding:8px 10px;font-family:Silkscreen,monospace;color:#f2f2f2;font-size:11px;line-height:1.35;display:flex;flex-direction:column;gap:4px;flex:none}
+.oled .bar{background:#f2f2f2;color:#050505;padding:0 4px;display:flex;justify-content:space-between}
+.oled .big{font-size:15px;text-align:center;margin-top:4px}
+.oled .prog{border:1px solid #f2f2f2;height:9px;margin:2px 0}.oled .prog i{display:block;height:100%;background:#f2f2f2}
+.oled .c{text-align:center}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+/* touchscreen mock */
+.ts{background:var(--lavbg);border:6px solid #2a2a2a;border-radius:8px;width:100%;max-width:440px;aspect-ratio:5/3;padding:10px;color:#e6e4ff;font:600 11px/1.3 Inter,sans-serif;display:flex;flex-direction:column;gap:8px}
+.ts .top{display:flex;gap:6px;align-items:center}
+.ts .logo{font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.06em;margin-right:auto}
+.ts .badge{border:1.5px solid #a8a2ff;border-radius:4px;padding:2px 6px}
+.ts .badge.on{background:#a8a2ff;color:#1a1640}
+.ts .tabs{display:flex;gap:5px;flex-wrap:wrap}.ts .tabs span{border:1px solid #6a64c8;border-radius:4px;padding:3px 7px}.ts .tabs .on{background:#a8a2ff;color:#1a1640}
+.ts .panes{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.ts .pane{border:1px solid #4a4596;border-radius:6px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.ts .h{font-size:9px;color:#b7b2ff;letter-spacing:.05em}
+.ts .sw{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ts .sw span{border:1px solid #6a64c8;border-radius:4px;text-align:center;padding:4px}.ts .sw .on{background:#a8a2ff;color:#1a1640}.ts .sw.dim span{opacity:.4}
+.ts .big{font-size:13px}
+.ts .warn{color:#ffb19f}
+.ts .ok{color:#9ff09f}
+.ts .prog{height:8px;border:1px solid #a8a2ff;border-radius:3px}.ts .prog i{display:block;height:100%;background:#a8a2ff}
+.ts .list{display:flex;flex-direction:column;gap:3px;font-weight:400}.ts .list div{display:flex;justify-content:space-between;border-bottom:1px solid #2f2a6a;padding:2px 0}
+.ts .list .sel{background:#a8a2ff;color:#1a1640;padding:2px 4px;border-radius:3px}
+/* route bars */
+.routes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.route .lbl{display:flex;justify-content:space-between;font-size:14px}
+.route .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.route .track i{display:block;height:100%;border-radius:7px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.pill{display:inline-block;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:600}
+.p1{background:var(--line)}.p2{background:var(--green);color:#0d130e}.p3{background:var(--lav);color:#100d33}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+footer{padding-block:28px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="tag">Planned for 0.7.0, not built yet</span>
+      <h1>Sample offload: the sample layer of your Rytm tracks, played by Sidecar</h1>
+      <p class="lead">Every Rytm track is an analog machine with an optional sample layered on top (the SMPL page). Sample offload is only about that sample layer: the analog machines stay on the Rytm, untouched. One switch per project, like FX OFFLOAD. When it's on, Sidecar plays the sample layer of every track and the Rytm's own sample engine rests, so the Rytm has more room for everything else. Switch it off and the project is exactly stock again.</p>
+      <p class="note">The screens on this page are mock-ups. Names, numbers and layout can still change, and we'd like your opinion on them.</p>
+    </div>
+    <svg viewBox="0 0 520 300" role="img" aria-label="The Rytm sends its samples and its trigs to Sidecar over USB; Sidecar plays the samples and sends the sound back" style="width:100%;height:auto">
+      <rect x="10" y="60" width="190" height="180" rx="12" fill="#2a2a2a"/>
+      <rect x="28" y="78" width="110" height="56" rx="3" fill="#050505"/>
+      <text x="83" y="102" fill="#f2f2f2" font-family="Silkscreen,monospace" font-size="10" text-anchor="middle">SAMPLES</text>
+      <text x="83" y="120" fill="#f2f2f2" font-family="Silkscreen,monospace" font-size="10" text-anchor="middle">ON SIDECAR</text>
+      <g fill="#444">
+        <rect x="28" y="150" width="20" height="20" rx="3"/><rect x="56" y="150" width="20" height="20" rx="3"/><rect x="84" y="150" width="20" height="20" rx="3"/><rect x="112" y="150" width="20" height="20" rx="3"/>
+        <rect x="28" y="178" width="20" height="20" rx="3"/><rect x="56" y="178" width="20" height="20" rx="3"/><rect x="84" y="178" width="20" height="20" rx="3"/><rect x="112" y="178" width="20" height="20" rx="3"/>
+      </g>
+      <circle cx="165" cy="95" r="12" fill="#333"/><circle cx="165" cy="130" r="12" fill="#333"/><circle cx="165" cy="165" r="12" fill="#333"/>
+      <text x="105" y="228" fill="#9aa79c" font-family="Inter" font-size="13" text-anchor="middle">Analog Rytm</text>
+      <rect x="320" y="70" width="190" height="160" rx="12" fill="#1a1640" stroke="#a8a2ff" stroke-width="2"/>
+      <text x="415" y="105" fill="#e6e4ff" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="600" text-anchor="middle" letter-spacing="2">SIDECAR</text>
+      <rect x="345" y="122" width="140" height="34" rx="5" fill="#a8a2ff"/>
+      <text x="415" y="144" fill="#1a1640" font-family="Inter" font-size="13" font-weight="600" text-anchor="middle">plays the samples</text>
+      <text x="415" y="185" fill="#b7b2ff" font-family="Inter" font-size="12" text-anchor="middle">SD card: a copy of</text>
+      <text x="415" y="201" fill="#b7b2ff" font-family="Inter" font-size="12" text-anchor="middle">the project's samples</text>
+      <text x="415" y="252" fill="#9aa79c" font-family="Inter" font-size="13" text-anchor="middle">Sidecar</text>
+      <path d="M205 110 H312" stroke="#7ee07e" stroke-width="3" marker-end="url(#a)"/>
+      <text x="258" y="100" fill="#7ee07e" font-family="Inter" font-size="12" text-anchor="middle">samples (once)</text>
+      <path d="M205 150 H312" stroke="#7ee07e" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#a)"/>
+      <text x="258" y="142" fill="#7ee07e" font-family="Inter" font-size="12" text-anchor="middle">trigs</text>
+      <path d="M312 195 H210" stroke="#a8a2ff" stroke-width="3" marker-end="url(#b)"/>
+      <text x="258" y="215" fill="#a8a2ff" font-family="Inter" font-size="12" text-anchor="middle">sound</text>
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7ee07e"/></marker>
+        <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8a2ff"/></marker>
+      </defs>
+    </svg>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Two different things, kept apart on purpose</h2>
+    <p class="lead" style="margin-top:10px">Sample offload is for the sample layer on your stock tracks, in the projects you already have. A Sidecar sample track, the step after it, is something new you choose per track.</p>
+    <div class="layers">
+      <div class="card now">
+        <span class="k">First: SAMPLE OFFLOAD (0.7.0)</span>
+        <h3>Your stock project, played by Sidecar</h3>
+        <ul>
+          <li>One switch for the whole project, next to FX OFFLOAD (and it needs FX OFFLOAD on).</li>
+          <li>Only the sample layer on the SMPL page of the Rytm's tracks moves to Sidecar. The analog machine of each track keeps playing on the Rytm.</li><li>Uses the samples already in your kits and on the +Drive. Nothing to set up per track.</li>
+          <li>Sounds the same as stock. The point is freeing the Rytm, not changing the sound.</li>
+          <li>Switch it off: the Rytm plays its own samples again, straight away.</li>
+        </ul>
+      </div>
+      <div class="card next">
+        <span class="k">Later: SIDECAR SAMPLE TRACK</span>
+        <h3>A track that belongs to Sidecar</h3>
+        <ul>
+          <li>You turn a single track into a Sidecar sample player.</li>
+          <li>Browse Sidecar's SD card and load much longer samples than the Rytm can hold.</li>
+          <li>It's Sidecar's own sound, so it keeps playing when sample offload is off.</li>
+          <li>The screens always show which kind a track is.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Step by step</h2>
+
+    <div class="step">
+      <div class="txt">
+        <span class="n">1 · Turn it on</span>
+        <h3>A project switch, set while the Rytm is stopped</h3>
+        <p>On Sidecar's touchscreen: SET, then the Offload tab. FX OFFLOAD has to be on first; the sample switch says so if it isn't. The setting is saved with the project, so next time it loads that way.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="ts" aria-label="Touchscreen mock-up: the Offload tab with FX offload on and sample offload being switched on">
+            <div class="top"><span class="logo">SIDECAR</span><span class="badge on">FX: SC</span><span class="badge">SMP: RYTM</span></div>
+            <div class="tabs"><span>Sound</span><span>MIDI</span><span>Display</span><span>Pool</span><span class="on">Offload</span></div>
+            <div class="panes">
+              <div class="pane"><span class="h">FX OFFLOAD</span><div class="sw"><span>Off</span><span class="on">On</span></div><span class="big">FX engine: Sidecar</span><span class="ok">Ready</span></div>
+              <div class="pane"><span class="h">SAMPLE OFFLOAD</span><div class="sw"><span>Off</span><span class="on">On</span></div><span class="big">48 samples, 38 MB</span><span>Copies them when the project loads. Rytm must be stopped.</span></div>
+            </div>
+          </div>
+          <p class="cap">Touchscreen: SET › Offload</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="n">2 · The project loads</span>
+        <h3>Samples are copied once, then playback switches over</h3>
+        <p>Sidecar copies the samples it doesn't have yet. Samples already copied for another project are reused. Until every sample is there, the whole project simply plays on the Rytm as normal, never half and half.</p>
+        <div class="routes">
+          <div class="route"><div class="lbl"><span>Rytm stopped: fast route</span><b>38 MB in about 17 s</b></div><div class="track"><i style="width:100%;background:var(--green)"></i></div></div>
+          <div class="route"><div class="lbl"><span>Rytm playing: slow route</span><b>38 MB in about 3½ min</b></div><div class="track"><i style="width:8%;background:var(--lav)"></i></div></div>
+        </div>
+        <p class="note">Estimates. The fast route borrows the Overbridge audio channels while nothing plays; press PLAY during a copy and it carries on in the background over the slow route.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="oled" aria-label="Rytm screen mock-up while copying"><div class="bar"><span>SAMPLES</span><span>23/48</span></div><div class="c">COPYING TO SIDECAR</div><div class="prog"><i style="width:48%"></i></div><div class="c">18.2 / 38.0 MB</div><div class="c">PLAYS STOCK UNTIL DONE</div></div>
+          <p class="cap">Rytm screen while copying</p>
+        </div>
+        <div>
+          <div class="ts" style="max-width:300px" aria-label="Touchscreen mock-up while copying">
+            <div class="top"><span class="logo">SIDECAR</span><span class="badge on">FX: SC</span><span class="badge">SMP: COPY 48%</span></div>
+            <div class="pane" style="flex:1"><span class="h">SAMPLE OFFLOAD</span><span class="big">Copying 23 of 48</span><div class="prog"><i style="width:48%"></i></div><span>Fast route · about 9 s left</span><span class="warn">Playing on the Rytm until done</span></div>
+          </div>
+          <p class="cap">Touchscreen header and Offload tab</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="n">3 · Playing</span>
+        <h3>Sidecar plays the samples, the Rytm has room to spare</h3>
+        <p>The Rytm still runs the sequencer, the analog machines, its knobs and pages, exactly as you know them. Per track, the analog voice comes from the Rytm and the sample layer from Sidecar, mixed back together. The Rytm just doesn't render the samples any more. The header badge shows <b>SMP: SC</b> so you always know.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="oled" aria-label="Rytm screen mock-up: a normal sample page with a small SC marker"><div class="bar"><span>SAMPLE 3 · SC</span><span>BPM 124.0</span></div><div class="c">TUNE  FINE  SMP  BR</div><div class="c">+0    +0    012  OFF</div><div class="c">STRT  END   LOOP LEV</div><div class="c">0     120   OFF  100</div></div>
+          <p class="cap">Rytm SAMPLE page: "SC" in the title means Sidecar plays it</p>
+        </div>
+        <div>
+          <div class="ts" style="max-width:300px" aria-label="Touchscreen mock-up: both offloads on">
+            <div class="top"><span class="logo">SIDECAR</span><span class="badge on">FX: SC</span><span class="badge on">SMP: SC</span></div>
+            <div class="pane" style="flex:1"><span class="h">SAMPLE OFFLOAD</span><span class="big ok">All 48 samples on Sidecar</span><span>Rytm sample engine: resting</span><span>Off works any time, even while playing.</span></div>
+          </div>
+          <p class="cap">Both badges filled: FX and samples on Sidecar</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="n">4 · Loading a new sample</span>
+        <h3>A new sample from the +Drive, while offload is on</h3>
+        <p>Load it on the Rytm as always. Sidecar copies just that one: stopped, in a fraction of a second; while playing, about a second per 200 KB. Until it's there, the trigs on that track stay silent and the screen says so, then it plays.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="oled" aria-label="Rytm screen mock-up: a new sample being copied"><div class="bar"><span>SAMPLE 3 · SC</span><span>BPM 124.0</span></div><div class="big">COPYING SAMPLE</div><div class="prog"><i style="width:65%"></i></div><div class="c">T3 SILENT UNTIL READY</div></div>
+          <p class="cap">Short notice on the Rytm</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="n">5 · Switching off</span>
+        <h3>Back to stock, at once</h3>
+        <p>Switch SAMPLE OFFLOAD off (any time, also while playing) and the Rytm plays its own samples again from the next audio block. Nothing in your project changes: the copies on Sidecar's card just wait for next time. After a power-up the Rytm always starts in plain stock, and switches over again when the project loads.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="ts" style="max-width:300px" aria-label="Touchscreen mock-up: sample offload off">
+            <div class="top"><span class="logo">SIDECAR</span><span class="badge on">FX: SC</span><span class="badge">SMP: RYTM</span></div>
+            <div class="pane" style="flex:1"><span class="h">SAMPLE OFFLOAD</span><div class="sw"><span class="on">Off</span><span>On</span></div><span class="big">Rytm plays its samples</span><span>48 copies kept on Sidecar</span></div>
+          </div>
+          <p class="cap">Outline badge: the Rytm plays them</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What "off" does to each kind of track</h2>
+    <div class="scroll" style="margin-top:18px">
+      <table class="stack">
+        <thead><tr><th>Track</th><th>Offload on</th><th>Offload off</th><th>How you see it</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill p1">Analog machine</span></td><td>The Rytm plays it</td><td>The Rytm plays it</td><td>Never moves to Sidecar</td></tr>
+          <tr><td><span class="pill p1">Stock sample layer</span></td><td>—</td><td>The Rytm plays it</td><td>Normal Rytm page</td></tr>
+          <tr><td><span class="pill p2">Offloaded sample layer</span></td><td>Sidecar plays it</td><td>The Rytm plays it, sounds the same</td><td>"SC" in the page title, SMP: SC badge</td></tr>
+          <tr><td><span class="pill p3">Sidecar sample track</span> <span class="note">later</span></td><td>Sidecar plays it</td><td>Sidecar keeps playing it</td><td>Its own page and colour on the touchscreen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="step" style="border:0;padding-top:0">
+      <div class="txt">
+        <span class="n">Later · Sidecar sample track</span>
+        <h3>Long samples from Sidecar's own card</h3>
+        <p>The step after sample offload: pick a track, make it a Sidecar sample track, and browse Sidecar's SD card for anything up to minutes long: loops, stems, field recordings. It's Sidecar's own voice, so it doesn't depend on the offload switch. We'll share a separate sketch for it before we build it.</p>
+      </div>
+      <div class="shots">
+        <div>
+          <div class="ts" aria-label="Touchscreen mock-up: browsing long samples for a Sidecar sample track">
+            <div class="top"><span class="logo">SIDECAR</span><span class="badge on">T7: SC SAMPLE</span></div>
+            <div class="panes" style="grid-template-columns:1.3fr 1fr">
+              <div class="pane"><span class="h">SD CARD › LOOPS</span>
+                <div class="list"><div><span>dub_chord_124.wav</span><span>0:32</span></div><div class="sel"><span>tape_pad_long.wav</span><span>2:48</span></div><div><span>street_rain.wav</span><span>5:10</span></div><div><span>bass_stem_A.wav</span><span>1:16</span></div></div></div>
+              <div class="pane"><span class="h">TRACK 7</span><span class="big">tape_pad_long</span><span>2:48 · stereo</span><span class="ok">Plays with offload on or off</span></div>
+            </div>
+          </div>
+          <p class="cap">Sample file names are examples</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What we'd like to hear from you</h2>
+    <div class="qs" style="margin-top:18px">
+      <div class="q">Is it clear on these screens whether a sample is played by the Rytm or by Sidecar? What would you look at first?</div>
+      <div class="q">Is copying at project load (under half a minute for most projects while stopped) acceptable, or would you rather copy ahead, e.g. a whole set at once?</div>
+      <div class="q">A new sample stays silent for a moment until it's copied. Fine, or would you rather hear the previous sample meanwhile?</div>
+      <div class="q">What would you do with a Sidecar sample track: long loops, stems, whole tracks, something else?</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="note">Sidecar · planned feature, details may change. Questions and ideas: the Sidecar channel on Discord.</p>
+</footer>
+</body>
+</html>
