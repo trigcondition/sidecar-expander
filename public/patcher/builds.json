@@ -120,7 +120,7 @@
     {
       "tag": "a4-sa12",
       "title": "a4-sa12: Analog Four MKII, OS 1.56",
-      "description": "The A4 mod 0.12 for Sidecar 0.4.0. A track's sound can pick a Sidecar machine, whose audio comes back through that voice's analog filters, overdrive and amp; chords on any track, locks and LFOs on the machine's knobs, the Sidecar's pages on the A4's screen with UP + YES; with a Sidecar, UP and DOWN leave the keyboard's octave alone. The same file elekloader builds from core-0.3.elemod + sidecar-a4-0.12.elemod with the lock file a4156.lock.json and version SA12 (sha256 e9eab646...2a1d71). Needs Sidecar 0.4.0.",
+      "description": "The A4 mod 0.12, for Sidecar 0.4.0 and later (0.5.3 recommended). A track's sound can pick a Sidecar machine, whose audio comes back through that voice's analog filters, overdrive and amp; chords on any track, locks and LFOs on the machine's knobs, the Sidecar's pages on the A4's screen with UP + YES; with a Sidecar, UP and DOWN leave the keyboard's octave alone. The same file elekloader builds from core-0.3.elemod + sidecar-a4-0.12.elemod with the lock file a4156.lock.json and version SA12 (sha256 e9eab646...2a1d71). Needs Sidecar 0.4.0 or later.",
       "device": "Analog Four MKII",
       "stock_name": "Analog-Four_MKII_OS1.56.syx",
       "tool": "a4/tools/a4_patch.py",

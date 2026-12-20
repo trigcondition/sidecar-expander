@@ -5,7 +5,9 @@ sidebar:
   order: 30
 ---
 
-It has run on an A4 with a Pi 5 and with a Pi 4, besides the emulator suites and flash rehearsals. What may come next for the A4: the [Analog Four roadmap](/sidecar-expander/using/analog-four-roadmap/).
+New to the Sidecar on an A4? [Start here: Analog Four MKII](/sidecar-expander/getting-started/analog-four/) has the whole route on one page. This page is the reference.
+
+It has run on an A4 with a Pi 5 and with a Pi 4 on Sidecar 0.4.0, besides the emulator suites and flash rehearsals. Sidecar 0.5.3 has passed the same A4 checks in the emulator. What may come next for the A4: the [Analog Four roadmap](/sidecar-expander/using/analog-four-roadmap/).
 
 The Sidecar can drive an **Analog Four MKII** on OS 1.56. A track's sound picks a Sidecar machine; that track's trigs and knobs go to the Sidecar over USB, and the machine comes back over Overbridge, through stock's own track inputs, into that voice's analog path. So PLAITS or JUNO go through the A4's filters, overdrive, amp and FX. No audio code is patched.
 
@@ -13,7 +15,7 @@ With no Sidecar, or with every sound OFF, the A4 sounds and plays as stock. What
 
 ## What has run where
 
-| | <span class="sc-ok">on a real A4</span> | <span class="sc-test">emulator</span> |
+| | <span class="sc-ok">on a real A4</span> (Sidecar 0.4.0) | <span class="sc-test">emulator</span> (0.4.0; 0.5.3 the same, see [Start here](/sidecar-expander/getting-started/analog-four/#what-has-been-tested-where)) |
 |---|---|---|
 | Overbridge stream, machine through filter, drive and FX | Yes, 0 underruns, Pi 5 and Pi 4 | Yes |
 | The Sidecar's first start into `/.a4`, and a swap with a Rytm | Yes | Yes |
@@ -34,7 +36,7 @@ Not tried anywhere: a computer in Overbridge with a machine set, so keep every s
 
 - An Analog Four **MKII** on **OS 1.56**. Above 1.56 this is a downgrade: stop.
 - The stock `Analog-Four_MKII_OS1.56.syx`. We never distribute firmware, stock or modified.
-- A Sidecar on 0.4.0, on a Pi 5 or a Pi 4: both have run it.
+- A Sidecar on 0.4.0 or later, on a Pi 5 or a Pi 4: both have run it. 0.4.0 is the version that has run with an A4 on hardware; 0.5.3, the latest release, passed the same checks in the emulator and is the one to use. Since 0.5.0 the machines reach the A4 about 9 dB quieter than on 0.4.0 (the 0.5.0 level change).
 - Your projects backed up with Transfer, and a MIDI DIN interface in hand.
 
 ## Install

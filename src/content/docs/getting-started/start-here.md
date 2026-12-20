@@ -34,5 +34,5 @@ Back up first: use Transfer to back up your projects, kits, sounds and samples b
 - [Build it yourself](/sidecar-expander/getting-started/patch-and-flash/#advanced-build-it-with-elekloader): the same firmware with elekloader, and the hashes to check.
 - [Recovery to stock](/sidecar-expander/getting-started/recovery/): going back, and the STARTUP menu if the Rytm does not boot.
 - [User machines](/sidecar-expander/getting-started/install-pi/#starter-user-machines) and [Wi-Fi](/sidecar-expander/using/wifi/).
-- [Analog Four MKII](/sidecar-expander/using/analog-four/#install).
+- [Analog Four MKII](/sidecar-expander/getting-started/analog-four/): the whole route for an A4.
 - Something wrong? [Troubleshooting](/sidecar-expander/using/troubleshooting/), or ask on [Discord](/sidecar-expander/about/community/).
