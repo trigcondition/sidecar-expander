@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidecar meet-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root{color-scheme:dark light;
+--bg:light-dark(#ecebe7,#0c0c0e);--panel:light-dark(#ffffff,#17171b);--panel2:light-dark(#f5f4f0,#1f1f24);
+--ink:light-dark(#18181b,#ecebe7);--muted:light-dark(#5b5b63,#9b9ba5);--line:light-dark(#cfcdc6,#2e2e35);
+--accent:light-dark(#c8320f,#ff4b22);--accent-ink:light-dark(#a8290a,#ff6a45);--accent-soft:light-dark(#fbe3da,#3a1710)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;font-weight:600;letter-spacing:.02em;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.2em 0 .3em;text-transform:uppercase}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .6em;text-transform:uppercase}
+h3{font-size:1.2rem;margin:0 0 .35em}
+p{margin:0 0 .8em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{padding:28px 0 8px}
+header.top .eyebrow{padding-right:150px}
+.eyebrow{font:600 .8rem/1.3 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink)}
+.lede{font-size:1.12rem;max-width:64ch}
+.note{color:var(--muted);font-size:.92rem;max-width:70ch}
+section.block{padding:36px 0;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,textarea{font:inherit;color:inherit}
+.themebtn{position:absolute;top:14px;right:16px;min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:600 .8rem "Share Tech Mono",ui-monospace,monospace;letter-spacing:.08em}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card.hot{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.card .k{font:600 .72rem "Share Tech Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:2.4rem;font-weight:600;line-height:1;color:var(--accent-ink)}
+ol.friction{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+ol.friction li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px 58px;position:relative}
+ol.friction li::before{content:counter(f,decimal-leading-zero);position:absolute;left:16px;top:14px;font:600 1.4rem "Barlow Condensed","Arial Narrow",sans-serif;color:var(--accent-ink)}
+ol.friction p{color:var(--muted);font-size:.95rem;margin:0}
+ol.princ{padding-left:1.4em;columns:2 340px;column-gap:32px}
+ol.princ li{margin:0 0 .7em;break-inside:avoid}
+ol.princ li::marker{color:var(--accent-ink);font-weight:700}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.move{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.ba{grid-template-columns:1fr}}
+.ba>div{border-radius:8px;padding:10px 12px;font-size:.93rem}
+.ba .b{background:var(--panel2);border:1px dashed var(--line);color:var(--muted)}
+.ba .a{background:var(--accent-soft);border:1px solid var(--accent)}
+.tag{display:block;font:600 .7rem/1 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phase{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:16px}
+.phase .ver{font:600 1.8rem/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--accent-ink);margin:0 0 4px}
+.phase ul{padding-left:1.1em;margin:0}.phase li{margin:.3em 0;font-size:.95rem}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.q h3{font-size:1.3rem}
+.qn{display:inline-block;font:600 .85rem "Share Tech Mono",ui-monospace,monospace;background:var(--accent);color:#fff;border-radius:4px;padding:2px 7px;vertical-align:middle;margin-right:4px}
+.glabel{font:600 .72rem "Share Tech Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px;flex-basis:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;text-align:left;max-width:100%}
+.opt .ol{font:600 .8rem "Share Tech Mono",ui-monospace,monospace;color:var(--muted)}
+.opt .rec{font:600 .62rem/1 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent-ink);border-radius:3px;padding:3px 5px;white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[aria-pressed=true] .ol{color:var(--accent-ink)}
+.opt::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--muted)}
+.opts.multi .opt::before{border-radius:2px}
+.opt[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 6px var(--accent)}
+.follow{margin:12px 0 0;font-style:italic;color:var(--muted)}
+.nl{display:block;font:600 .72rem "Share Tech Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.notes{width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:10px;resize:vertical}
+.copybar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px);z-index:2}
+.btn{min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent-ink)}
+#copystatus{color:var(--muted);font-size:.9rem}
+#copyout{width:100%;min-height:160px;margin-top:10px;border-radius:8px;border:1px solid var(--accent);background:var(--panel);padding:10px;font:.85rem/1.4 "Share Tech Mono",ui-monospace,monospace}
+#copyout[hidden]{display:none}
+footer{padding:30px 0 50px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (max-width:420px){.wrap{padding:0 14px}ol.friction li{padding-left:50px}}
+</style>
+</head>
+<body>
+<button type="button" class="themebtn" id="themebtn" aria-label="Switch colour theme">THEME: AUTO</button>
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Sidecar &middot; tester meet-up &middot; December 2026</p>
+  <h1>Make it feel like the Rytm</h1>
+  <p class="lede"><b>What we found:</b> Sidecar grew one feature at a time, and each feature picked its own way in. The parts nobody asks about are the ones that sit behind a stock key: SEND FX behind SRC and SMPL, the sends behind AMP, LFO 2 behind LFO. Almost everything else needs a shortcut list.</p>
+  <p class="lede"><b>The direction:</b> every Sidecar feature moves behind the Rytm key that already means it. Press the key again for the next page, leave with any other key, the way the extra LFOs already moved into the stock LFO section. One menu lists the rest. The touchscreen becomes the Rytm's larger screen; the web app is for setup, the library and long editing.</p>
+  <div class="verdict">
+    <div class="card"><p class="k">Today</p><p class="big">7</p><p>different ways into Sidecar features, plus a key list of about 60 rows.</p></div>
+    <div class="card"><p class="k">Easy to find</p><p class="big">10 of 56</p><p>features are where a Rytm player would look first. Every one of them extends a stock key.</p></div>
+    <div class="card hot"><p class="k">Proposal</p><p class="big">1 rule</p><p>Press the stock key again. FLTR again for inserts and EQ, AMP again for routing and ducking, LFO for four LFOs.</p></div>
+  </div>
+  <p class="note">This is a proposal for discussion. Nothing here is decided or built, and we want your answers at the end.</p>
+</header>
+
+<section class="block" aria-labelledby="h-fr">
+  <h2 id="h-fr">Ten friction points, worst first</h2>
+  <ol class="friction"><li><h3>A hidden switch decides what you hear.</h3><p>Whether the Sidecar or the Rytm plays the Rytm&#x27;s delay and reverb is set per project, three levels deep in a page about project bundles, and it only changes while stopped. LFO 2 runs only when the Sidecar plays them; otherwise its page looks alive and stays silent. If the Sidecar restarts, both can change in the middle of a set. The first field report of 0.6.0, a kick dropping out, came from this corner. Our best guess is an LFO 2 setting left from earlier; that is not confirmed.</p></li><li><h3>Too many ways in, and leaving depends on how you came in.</h3><p>UP plus a trig key, UP plus a function key, a LEFT / RIGHT ring, a menu that leaves pages out, gestures inside pages, and a key list of about 60 rows. NO leaves some pages and goes back to another page from others.</p></li><li><h3>Sidecar pages do not look or feel like the Rytm.</h3><p>A text grid with a line of key hints at the bottom, where the Rytm shows dials, the track level and the pattern. The pattern number disappears. Knobs run three to five times faster than stock and step unevenly. Locked values do not show the lock look.</p></li><li><h3>Whole groups of features are invisible from the Rytm&#x27;s own keys.</h3><p>Insert effects, EQ, output routing, ducking, the master chain and the arpeggiator. Nothing on FLTR, AMP or FX hints that they exist, and the master chain is not even in the menu.</p></li><li><h3>Gestures nobody guesses.</h3><p>Push an encoder to edit a sample, hold PAGE with a trig key to edit a scene, YES twice for the output routing, RIGHT then DOWN for ducking.</p></li><li><h3>Musical settings that live only off the Rytm.</h3><p>Stem trim only in the web app, MIDI learn only in the console, XY setup only on the touchscreen, machine installs only in the web app.</p></li><li><h3>Names that collide with the Rytm&#x27;s own.</h3><p>FILL, SONG, SAMPLE, POOL, PROJECT and scenes all mean something else on a stock Rytm. And three LFOs are called LFO 2, SIDECAR LFO 2 and LFO B.</p></li><li><h3>Routing is four decisions on four pages.</h3><p>Send routing, track output, master source and the Rytm&#x27;s own ROUTE TO MAIN, plus a six-step recipe for STUTTER.</p></li><li><h3>The manual cannot be trusted at a glance.</h3><p>Pictures of older builds, two key tables that disagree, the 0.6 features missing, and version history in nearly every sentence.</p></li><li><h3>The touchscreen is a second product.</h3><p>Three themes, its own navigation and settings, Rytm shortcuts that only serve it, no LFO page, and it does not follow the page you press on the Rytm.</p></li></ol>
+</section>
+
+<section class="block" aria-labelledby="h-pr">
+  <h2 id="h-pr">Ten principles</h2>
+  <ol class="princ"><li><b>Behind the stock key that already means it.</b> Press the key again for the next page: filter and tone on FLTR, level and routing on AMP, modulation on LFO, notes on TRIG, the mix bus on the FX track.</li><li><b>Stock look, or it is not finished.</b> Dials in two rows of four, the kit name on top, the track level and pattern at the bottom. No hint lines.</li><li><b>Stock feel.</b> Knobs at stock speed with stock acceleration; held trigs show the lock look; FUNC + turn is coarse.</li><li><b>No page takes the keys away.</b> Leave a Sidecar page with any other page key, as on a stock page. NO, UP, DOWN, LEFT, RIGHT stay the Rytm&#x27;s.</li><li><b>No gesture is the only way.</b> Anything reached by a push or a key pair is also a page or a menu row.</li><li><b>A mode shows where it acts.</b> If a setting changes what a page does, that page says so and offers the switch.</li><li><b>One list for everything else.</b> The SIDECAR menu, built like the stock GLOBAL menu, lists every page.</li><li><b>One name per thing.</b> The same name everywhere, and never a stock word for a different thing.</li><li><b>The Rytm is complete on its own.</b> The touchscreen makes it bigger; the web app is for setup, files and long editing; the console is for diagnosis.</li><li><b>Fewer, not more.</b> When a feature moves, its old shortcut stays one release marked OLD, then goes.</li></ol>
+</section>
+
+<section class="block" aria-labelledby="h-mv">
+  <h2 id="h-mv">The big moves</h2>
+  <p class="note">The rule to learn once: page 2 of FLTR is the insert of whatever the track is; the later pages of AMP are where its level goes next. On the FX track, that means the buses and the master chain.</p>
+  <div class="moves"><div class="move"><h3>Inserts and EQ on FLTR</h3><div class="ba"><div class="b"><span class="tag">Before</span>UP + FX opens a separate insert page; RIGHT inside it for the EQ.</div><div class="a"><span class="tag">After</span>FLTR again: INSERT. Once more: EQ.</div></div></div><div class="move"><h3>Output and ducking on AMP</h3><div class="ba"><div class="b"><span class="tag">Before</span>UP + AMP, or UP + FX then YES twice; ducking behind RIGHT then DOWN.</div><div class="a"><span class="tag">After</span>AMP: sends, then OUT, then DUCK, as pages 2 to 4.</div></div></div><div class="move"><h3>The master chain on the FX track</h3><div class="ba"><div class="b"><span class="tag">Before</span>Only on a LEFT / RIGHT ring after UP + YES; stem trim only in the web app.</div><div class="a"><span class="tag">After</span>FX track, AMP again: MASTER, MASTER EQ (with stem trim), MASTER DUCK, next to the compressor.</div></div></div><div class="move"><h3>Four LFOs on the LFO key</h3><div class="ba"><div class="b"><span class="tag">Before</span>LFO 2, SIDECAR LFO 1 / 2, LFO A / B, UP + LFO: several names, several entrances.</div><div class="a"><span class="tag">After</span>LFO 1 to 4, one key, numbered in order.</div></div></div><div class="move"><h3>Notes and arpeggiator on TRIG</h3><div class="ba"><div class="b"><span class="tag">Before</span>Poly page on TRIG only for poly tracks, UP + TRIG to make one; ARP on UP + FLTR.</div><div class="a"><span class="tag">After</span>TRIG again: NOTES. Once more: ARP.</div></div></div><div class="move"><h3>Sample editing on SMPL</h3><div class="ba"><div class="b"><span class="tag">Before</span>Push encoder B (or B to H) on the machine view.</div><div class="a"><span class="tag">After</span>SMPL again: EDIT.</div></div></div><div class="move"><h3>The FX engine, named and visible</h3><div class="ba"><div class="b"><span class="tag">Before</span>&#x27;FX OFFLOAD&#x27; deep in the bundles page; LFO 2 silent with no explanation.</div><div class="a"><span class="tag">After</span>FX ENGINE: RYTM / SIDECAR in a PROJECT SETUP row. LFO 2 shows why it is off. A pop-up on every engine change, also the ones you did not ask for.</div></div></div><div class="move"><h3>One SIDECAR menu</h3><div class="ba"><div class="b"><span class="tag">Before</span>Seven entrances and a 60-row key list.</div><div class="a"><span class="tag">After</span>UP + YES opens one menu: RECORD, LIBRARY, PROJECT SETUP, MORPH, SCOPE, SYSTEM. Every page has a row. The key list fits one screen.</div></div></div><div class="move"><h3>A touchscreen that follows you</h3><div class="ba"><div class="b"><span class="tag">Before</span>Its own pages, its own shortcuts, stays put when you change page.</div><div class="a"><span class="tag">After</span>The Rytm, larger: it shows the page you just pressed. Display settings only.</div></div></div><div class="move"><h3>Names that do not collide</h3><div class="ba"><div class="b"><span class="tag">Before</span>FILL, SONG, POOL, PROJECT, scenes, V1 to V8.</div><div class="a"><span class="tag">After</span>GEN, SONG TAKE, a new name for POOL (your call), PROJECTS, MORPH 1 to 12, and tracks by their own names (BD, BD INS A, BUS 3).</div></div></div></div>
+</section>
+
+<section class="block" aria-labelledby="h-ph">
+  <h2 id="h-ph">The plan</h2>
+  <p class="note">Every change to the Rytm itself means a firmware update through our web flasher, so Rytm changes ride along with updates already planned. Everything else comes as a Sidecar update.</p>
+  <div class="phases"><div class="phase"><p class="ver">0.6.1</p><h3>Clearer now</h3><p>A Sidecar update and a better manual; no new Rytm firmware beyond what the test builds already have.</p><ul><li>Knobs at stock speed, the pattern number back, LFO 2 visible.</li><li>Say the FX engine in words: who plays delay and reverb, on the notice, on status, in a pop-up on every change.</li><li>A direct menu row for it instead of a page inside the bundles page.</li><li>The SIDECAR menu becomes the complete index, MASTER included; UP + YES lands on it.</li><li>The key list fits one screen.</li><li>Stem trim on the Rytm, on the master EQ page.</li><li>MIDI learn rows on the MIDI page, so you never need the console.</li><li>The manual: pages for the FX engine and the four LFOs, one key table, new pictures, history moved to the release notes.</li><li>Web app: the FX engine choice moves to Settings; the LFO cards merge per track.</li></ul></div><div class="phase"><p class="ver">0.7.0</p><h3>Samples on the Sidecar</h3><p>The Sidecar can play the samples too, chosen in the same PROJECT SETUP page as the FX engine (a second row, no new place to look). The Rytm update for it can carry the new pages.</p><ul><li>FLTR pages INSERT and EQ, AMP pages OUT and DUCK on voice tracks; BUS INSERT, BUS EQ and the MASTER pages on the FX track.</li><li>LFO 3 and LFO 4 as names; LFO 2 hatched with its reason when it cannot run.</li><li>TRIG pages NOTES and ARP and the SMPL page EDIT, if the groundwork is done in time; otherwise the next step.</li><li>GEN (today&#x27;s FILL) in the track menu.</li><li>A Rytm-side pop-up when the FX falls back to the Rytm.</li><li>Old shortcuts stay as aliases marked OLD.</li><li>Whether the new pages ship in the first 0.7.0 test build or in 0.7.1 depends on the release freeze: new features are not added late.</li></ul></div><div class="phase"><p class="ver">After</p><h3>Clean up and go further</h3><p>Once the new pages have been lived with:</p><ul><li>Remove the old shortcuts, the ring and the touchscreen-only keys.</li><li>Installed machines appear in the Rytm&#x27;s own machine list; the user-slot page goes.</li><li>The touchscreen follows the Rytm&#x27;s page; themes cut to two; its settings reduced to Display.</li><li>Morph scenes on the Rytm&#x27;s own scene mode, if that turns out possible.</li><li>STUTTER becomes a master slot instead of a six-step recipe.</li><li>Later features follow this map with no new entrances.</li></ul></div></div>
+</section>
+
+<section class="block" aria-labelledby="h-q">
+  <h2 id="h-q">Twelve questions for you</h2>
+  <p class="note">Tick what fits you. Your choices stay in this browser only. Tap a choice again to clear it. "Our pick" marks what the proposal recommends; disagreeing is the useful part.</p>
+  <article class="q" data-q="q1" id="q1">
+<h3><span class="qn">Q1</span> <span class="qt">Where do you look first for a track&#x27;s insert effects?</span></h3>
+<div class="opts" role="group" aria-label="Where do you look first for a track&#x27;s insert effects? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">FLTR pressed again</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">AMP pressed again</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">The FX key held with the track</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">UP + FX, as today</span></button></div>
+<label class="nl" for="q1-notes">Notes</label>
+<textarea id="q1-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q2" id="q2">
+<h3><span class="qn">Q2</span> <span class="qt">The master chain: where should it live?</span></h3>
+<div class="opts" role="group" aria-label="The master chain: where should it live? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">FX track, AMP pressed again, next to the compressor</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">Its own key combo</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">Only in a menu; it is set-and-forget</span></button></div>
+<label class="nl" for="q2-notes">Notes</label>
+<textarea id="q2-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q3" id="q3">
+<h3><span class="qn">Q3</span> <span class="qt">How many pages behind one key before it annoys you?</span></h3>
+<div class="opts" role="group" aria-label="How many pages behind one key before it annoys you? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">2</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">3</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">4, as LFO has now, with the key always re-entering on page 1</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">No limit, if the title shows the page number</span></button></div><p class="follow">Would FUNC + the key for &#x27;back one page&#x27; help?</p>
+<label class="nl" for="q3-notes">Notes</label>
+<textarea id="q3-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q4" id="q4">
+<h3><span class="qn">Q4</span> <span class="qt">&#x27;FX OFFLOAD&#x27;: which wording tells you what it does?</span></h3>
+<div class="opts" role="group" aria-label="&#x27;FX OFFLOAD&#x27;: which wording tells you what it does? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">FX ENGINE: RYTM / SIDECAR</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">DELAY+REVERB ON: RYTM / SIDECAR</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">LEAN MODE ON / OFF</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">Keep FX OFFLOAD</span></button></div><div class="opts" role="group" aria-label="&#x27;FX OFFLOAD&#x27;: which wording tells you what it does? Pick one: knew LFO 2 depends on it" data-group="knew LFO 2 depends on it" data-multi="0"><p class="glabel">Pick one: knew LFO 2 depends on it</p><button type="button" class="opt" data-val="yes" aria-pressed="false"><span class="otext">I knew LFO 2 depends on it</span></button><button type="button" class="opt" data-val="no" aria-pressed="false"><span class="otext">I did not know</span></button></div>
+<label class="nl" for="q4-notes">Notes</label>
+<textarea id="q4-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q5" id="q5">
+<h3><span class="qn">Q5</span> <span class="qt">LFO 2 while it cannot run: what should the page do?</span></h3>
+<div class="opts" role="group" aria-label="LFO 2 while it cannot run: what should the page do? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">Show it hatched, say why, offer the switch</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">Hide the page</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">Stay as now: editable and silent</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">Switch the FX engine by itself when you set a destination (while stopped)</span></button></div>
+<label class="nl" for="q5-notes">Notes</label>
+<textarea id="q5-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q6" id="q6">
+<h3><span class="qn">Q6</span> <span class="qt">The four LFOs on the LFO key: what should they be called?</span></h3>
+<div class="opts" role="group" aria-label="The four LFOs on the LFO key: what should they be called? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">LFO 1, 2, 3, 4</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">LFO 1, LFO 2, SIDECAR LFO A, SIDECAR LFO B</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">As now</span></button></div><p class="follow">Is it clear that 3 and 4 reach Sidecar parameters, and 1 and 2 the Rytm&#x27;s?</p>
+<label class="nl" for="q6-notes">Notes</label>
+<textarea id="q6-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q7" id="q7">
+<h3><span class="qn">Q7</span> <span class="qt">Which UP + key shortcuts do you really use?</span></h3>
+<div class="opts multi" role="group" aria-label="Which UP + key shortcuts do you really use? Tick all you use" data-group="used" data-multi="1"><p class="glabel">Tick all you use</p><button type="button" class="opt" data-val="YES" aria-pressed="false"><span class="otext">UP + YES</span></button><button type="button" class="opt" data-val="TRIG" aria-pressed="false"><span class="otext">UP + TRIG</span></button><button type="button" class="opt" data-val="SRC" aria-pressed="false"><span class="otext">UP + SRC</span></button><button type="button" class="opt" data-val="LFO" aria-pressed="false"><span class="otext">UP + LFO</span></button><button type="button" class="opt" data-val="FX" aria-pressed="false"><span class="otext">UP + FX</span></button><button type="button" class="opt" data-val="AMP" aria-pressed="false"><span class="otext">UP + AMP</span></button><button type="button" class="opt" data-val="FLTR" aria-pressed="false"><span class="otext">UP + FLTR</span></button><button type="button" class="opt" data-val="RIGHT" aria-pressed="false"><span class="otext">UP + RIGHT</span></button><button type="button" class="opt" data-val="T6" aria-pressed="false"><span class="otext">UP + T6</span></button><button type="button" class="opt" data-val="T7" aria-pressed="false"><span class="otext">UP + T7</span></button><button type="button" class="opt" data-val="T9" aria-pressed="false"><span class="otext">UP + T9</span></button><button type="button" class="opt" data-val="T10" aria-pressed="false"><span class="otext">UP + T10</span></button><button type="button" class="opt" data-val="T11" aria-pressed="false"><span class="otext">UP + T11</span></button><button type="button" class="opt" data-val="T12" aria-pressed="false"><span class="otext">UP + T12</span></button><button type="button" class="opt" data-val="T13" aria-pressed="false"><span class="otext">UP + T13</span></button><button type="button" class="opt" data-val="T14" aria-pressed="false"><span class="otext">UP + T14</span></button></div><div class="opts" role="group" aria-label="Which UP + key shortcuts do you really use? Pick one: future" data-group="future" data-multi="0"><p class="glabel">Pick one: future</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">Keep all</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">Keep UP + YES and the UP + trig pages; drop the rest once pages sit behind their keys</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">Drop all but UP + YES</span></button></div>
+<label class="nl" for="q7-notes">Notes</label>
+<textarea id="q7-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q8" id="q8">
+<h3><span class="qn">Q8</span> <span class="qt">Leaving a Sidecar page: how should it work?</span></h3>
+<div class="opts" role="group" aria-label="Leaving a Sidecar page: how should it work? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">Any page key leaves, like stock; NO does nothing special</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">NO always leaves</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">As now</span></button></div>
+<label class="nl" for="q8-notes">Notes</label>
+<textarea id="q8-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q9" id="q9">
+<h3><span class="qn">Q9</span> <span class="qt">Do you have a touchscreen, and what do you use it for?</span></h3>
+<div class="opts" role="group" aria-label="Do you have a touchscreen, and what do you use it for? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">No touchscreen</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">Overview only</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">Piano roll and editing</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">XY and performance</span></button></div><div class="opts" role="group" aria-label="Do you have a touchscreen, and what do you use it for? Pick one: behaviour" data-group="behaviour" data-multi="0"><p class="glabel">Pick one: behaviour</p><button type="button" class="opt" data-val="follow" aria-pressed="false"><span class="otext">It should follow the page I press on the Rytm</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="stay" aria-pressed="false"><span class="otext">It should stay where I put it</span></button></div>
+<label class="nl" for="q9-notes">Notes</label>
+<textarea id="q9-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q10" id="q10">
+<h3><span class="qn">Q10</span> <span class="qt">Touchscreen themes: which one do you run?</span></h3>
+<div class="opts" role="group" aria-label="Touchscreen themes: which one do you run? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">OLED</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">SIDECAR</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">GRID</span></button><button type="button" class="opt" data-val="d" aria-pressed="false"><span class="ol">d</span><span class="otext">A contrast variant</span></button></div><p class="follow">Would you miss the others if only two stayed?</p>
+<label class="nl" for="q10-notes">Notes</label>
+<textarea id="q10-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q11" id="q11">
+<h3><span class="qn">Q11</span> <span class="qt">What do you still open the web app or the console for while making music?</span></h3>
+<p class="follow">Open answer. We expect things like stem trim, MIDI learn, machine installs, checking LFO 2. Every answer is a page we owe you.</p>
+<label class="nl" for="q11-notes">Notes</label>
+<textarea id="q11-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+<article class="q" data-q="q12" id="q12">
+<h3><span class="qn">Q12</span> <span class="qt">Names that collide with the Rytm&#x27;s own (FILL, SONG, POOL, PROJECT, scenes): rename them?</span></h3>
+<div class="opts" role="group" aria-label="Names that collide with the Rytm&#x27;s own (FILL, SONG, POOL, PROJECT, scenes): rename them? Pick one" data-group="answer" data-multi="0"><p class="glabel">Pick one</p><button type="button" class="opt" data-val="a" aria-pressed="false"><span class="ol">a</span><span class="otext">Yes: GEN, SONG TAKE, BANKS, PROJECTS, MORPH 1 to 12</span><span class="rec">our pick</span></button><button type="button" class="opt" data-val="b" aria-pressed="false"><span class="ol">b</span><span class="otext">Only FILL</span></button><button type="button" class="opt" data-val="c" aria-pressed="false"><span class="ol">c</span><span class="otext">Keep them, we are used to them</span></button></div><p class="follow">For POOL: SAMPLE LIST or BANKS, or something else?</p>
+<label class="nl" for="q12-notes">Notes</label>
+<textarea id="q12-notes" class="notes" rows="2" placeholder="Anything to add?"></textarea>
+</article>
+  <div class="copybar">
+    <button type="button" class="btn" id="copybtn">Copy my answers</button>
+    <span id="copystatus" role="status" aria-live="polite"></span>
+    <textarea id="copyout" readonly hidden aria-label="Your answers as text"></textarea>
+  </div>
+</section>
+
+<footer>Sidecar tester meet-up &middot; a proposal, not a promise. Thank you for testing.</footer>
+</div>
+
+<script>{
+  const root = document.documentElement;
+  const tbtn = document.getElementById('themebtn');
+  const themes = ['auto','dark','light'];
+  let theme = 'auto';
+  try { theme = localStorage.getItem('sidecar-meetup-theme') || 'auto'; } catch (e) {}
+  const applyTheme = () => {
+    if (theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
+    tbtn.textContent = 'THEME: ' + theme.toUpperCase();
+  };
+  applyTheme();
+  tbtn.addEventListener('click', () => {
+    theme = themes[(themes.indexOf(theme) + 1) % themes.length];
+    try { localStorage.setItem('sidecar-meetup-theme', theme); } catch (e) {}
+    applyTheme();
+  });
+
+  const KEY = 'sidecar-meetup-answers-v1';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  const qs = Array.from(document.querySelectorAll('.q'));
+  qs.forEach(q => {
+    const id = q.dataset.q;
+    const st = state[id] = state[id] || {};
+    q.querySelectorAll('.opts').forEach(g => {
+      const name = g.dataset.group, multi = g.dataset.multi === '1';
+      const btns = Array.from(g.querySelectorAll('.opt'));
+      const paint = () => btns.forEach(b => {
+        const v = st[name];
+        const on = multi ? Array.isArray(v) && v.includes(b.dataset.val) : v === b.dataset.val;
+        b.setAttribute('aria-pressed', String(on));
+      });
+      btns.forEach(b => b.addEventListener('click', () => {
+        const val = b.dataset.val;
+        if (multi) {
+          const arr = Array.isArray(st[name]) ? st[name] : [];
+          st[name] = arr.includes(val) ? arr.filter(x => x !== val) : arr.concat(val);
+        } else {
+          st[name] = st[name] === val ? null : val;
+        }
+        paint(); save();
+      }));
+      paint();
+    });
+    const ta = q.querySelector('.notes');
+    ta.value = st.notes || '';
+    ta.addEventListener('input', () => { st.notes = ta.value; save(); });
+  });
+
+  const buildText = () => {
+    const lines = ['Sidecar meet-up: my answers', ''];
+    qs.forEach(q => {
+      const id = q.dataset.q, st = state[id] || {};
+      lines.push(q.querySelector('.qn').textContent + '. ' + q.querySelector('.qt').textContent);
+      q.querySelectorAll('.opts').forEach(g => {
+        const name = g.dataset.group, v = st[name];
+        const label = val => {
+          const b = g.querySelector('.opt[data-val="' + val + '"]');
+          return b ? (val.length === 1 ? val + ') ' : '') + b.querySelector('.otext').textContent : val;
+        };
+        let txt = '-';
+        if (Array.isArray(v) && v.length) txt = v.map(label).join(', ');
+        else if (typeof v === 'string' && v) txt = label(v);
+        lines.push('  ' + (name === 'answer' ? 'Answer' : name.charAt(0).toUpperCase() + name.slice(1)) + ': ' + txt);
+      });
+      if (st.notes && st.notes.trim()) lines.push('  Notes: ' + st.notes.trim().replace(/\n/g, ' / '));
+      lines.push('');
+    });
+    return lines.join('\n');
+  };
+
+  const out = document.getElementById('copyout');
+  const status = document.getElementById('copystatus');
+  const fallback = text => {
+    out.hidden = false; out.value = text; out.focus(); out.select();
+    status.textContent = 'Copying was blocked here. The text is selected below: copy it with your keyboard or the menu.';
+  };
+  document.getElementById('copybtn').addEventListener('click', () => {
+    const text = buildText();
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          status.textContent = 'Copied. Paste it wherever you share answers.';
+          out.hidden = true;
+        }, () => fallback(text));
+      } else { fallback(text); }
+    } catch (e) { fallback(text); }
+  });
+}</script>
+
+</body>
+</html>
