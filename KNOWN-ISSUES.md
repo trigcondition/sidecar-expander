@@ -7,10 +7,13 @@ Sidecar 0.6.0 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.6.0, built with ele
 ## New in 0.6.0
 
 - **FX OFFLOAD is on for new projects** when the Rytm can take it; the first time, the PROJECT page opens with a notice (NO keeps the Rytm's own effects). The default and the notice were tried on a unit with a release candidate; the rest is in testing. The Rytm's own effects stay muted for 2 to 4 seconds when they come back, and a ringing tail can sound once.
-- **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi works with older Rytm firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Going back to 0.5.3 can lose SEND FX locks set with 0.6.0 (not tested).
+- **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi works with older Rytm firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Going back to an older OS loses scene locks and PERF depths on the Sidecar's own parameters (SFX1, SFX2, SEND FX P2..P5) in whatever the older OS saves; loading alone is safe (not tested).
 - **A kit takes LFO 2 rows only from its own file;** rows set only on a project's default LFO file no longer play.
-- **QUICK PERF locks on the SEND FX values are refused;** scene locks play (emulator only so far).
-- **Not tried on a unit:** the XY page's second finger, the scene locks on the SEND FX values, and the fix for page lights that stayed lit after a poly track (its cause was not reproduced).
+- **Scene locks and PERF play on the SEND FX values** (emulator only so far). TYPE, ROUTE, BASE and WIDTH take no scene, PERF or trig lock, and pages 2 and 3 of a plugin effect take no scene, trig lock or LFO; the Rytm says so. A kit sent as a SysEx dump leaves the SFX1 / SFX2 depths out: save the project to keep them. SFX1 / SFX2 depths that a 0.6.0 test version saved never played and do now.
+- **SAMPLE OFFLOAD is not available.** The OFFLOAD tab shows it greyed out.
+- **The Rytm keeps disconnecting?** Often a ground problem: see [The Rytm keeps disconnecting](https://trigcondition.github.io/sidecar-expander/using/troubleshooting/#the-rytm-keeps-disconnecting). The Pi no longer restarts after many disconnects.
+- **The spectrum view needs the Rytm's Overbridge audio.**
+- **Not tried on a unit:** the XY page's second finger, the scene locks and PERF on the SEND FX values, paired tracks with their own sends, the spectrum view, the OFFLOAD tab, the louder FX return, the Rytm's lights and NO key on the SEQ page, and the fix for page lights that stayed lit after a poly track (its cause was not reproduced).
 - **The looper is not in 0.6.0.** The 0.5.3 items below still apply.
 
 ## New in 0.5.3

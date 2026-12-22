@@ -13,7 +13,7 @@ Back up first: use Transfer to back up your projects, kits, sounds and samples. 
 
 ## The Rytm firmware 0.6.0: patch it in your browser
 
-Sidecar 0.6.0 comes with the Rytm firmware 0.6.0, for **OS 1.74 only**. It is 0.5.3 on a leaner base, plus the Rytm side of FX OFFLOAD, a second LFO per track (LFO 2), SEND FX 1 and 2 as lockable fields with scene locks that play, and a fix for page lights that stayed lit after a poly track ([Release notes](/sidecar-expander/release-notes/#sidecar-060)). **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi 0.6.0 works with a Rytm on older firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Back up your projects first.
+Sidecar 0.6.0 comes with the Rytm firmware 0.6.0, for **OS 1.74 only**. It is 0.5.3 on a leaner base, plus the Rytm side of FX OFFLOAD, a second LFO per track (LFO 2), SEND FX 1 and 2 as lockable fields with scene locks and PERF that play, paired tracks that use their own sends, the Rytm's lights and keys on the SEQ page, and a fix for page lights that stayed lit after a poly track ([Release notes](/sidecar-expander/release-notes/#sidecar-060)). **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi 0.6.0 works with a Rytm on older firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Back up your projects first.
 
 The Rytm firmware 0.5.3, which 0.6.0 builds on, is the 0.5.2 firmware plus the lag fix for heavy projects (the Rytm's audio-block hooks skip their work when nothing is wanted, the stock sample player skips silent voices, the send FX report compares only the tracks that changed), the Rytm going quiet until a Sidecar says hello, and a guard on the stock USB queue ([Release notes](/sidecar-expander/release-notes/#sidecar-053)). **Pi 0.5.3 with Rytm 0.5.3 is the tested pair.** The Pi 0.5.3 is built to keep working with a Rytm still on 0.5.2, but that pair was not tested on hardware, and the lag fix and the quiet need these files. Back up your projects first.
 
@@ -33,7 +33,7 @@ The result is bit-identical to the elekloader build we tested ([below](#advanced
 
 | Build | Saved file | SHA-256 |
 |---|---|---|
-| `rel0-6-0-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-6-0.syx` | `4873c7b2fe878cd6679d3f6ec806647e19aa6995be21d8f8c1a456890053a3f4` |
+| `rel0-6-0-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-6-0.syx` | `{{TODO-HASH rel0-6-0-os1.74 .syx sha256}}` |
 | `rel0-5-3-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-3.syx` | `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7` |
 | `rel0-5-2-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` | `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966` |
 | `rel0-5-1-1-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx` | `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c` |

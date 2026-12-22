@@ -18,7 +18,6 @@ Planned, in no fixed order.
 
 - **Sample offload:** the Pi plays the Rytm's samples, so heavy sample projects lean on the Pi. FX OFFLOAD came first (0.6.0).
 - **Sidecar parameters that look like stock dials** on the Rytm's pages, including p-locked values.
-- **QUICK PERF locks on the SEND FX values** (SFX1, SFX2, P2..P5). Scene locks play in 0.6.0.
 
 ### Sounds and machines
 
@@ -72,8 +71,10 @@ Planned, in no fixed order.
 - **[FX OFFLOAD](/sidecar-expander/using/fx-offload/):** the Pi plays the Rytm's delay and reverb. On by default for new projects, with a one-time question on the Rytm.
 - **LFO 2:** a second Rytm-style LFO per track on the LFO key ([The LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages)); it runs with FX OFFLOAD.
 - **A lighter Rytm firmware** and a **load meter** on the web page ([Rytm load](/sidecar-expander/using/web-ui/#rytm-load)).
-- **SEND FX 1 and 2 lock on their own,** and scene locks on them play ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
-- **On the Pi:** slower knobs, the Rytm's pattern in the bottom bar, two fingers on the XY page, a fix for a 4 GB Pi 5 that restarted.
+- **SEND FX 1 and 2 lock on their own,** and scene locks and PERF on them play ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
+- **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB): every hit uses the sends and pan of the track that played it ([FX OFFLOAD](/sidecar-expander/using/fx-offload/#paired-tracks)).
+- **A spectrum view** (VOICE > Scope > View), **the OFFLOAD tab** with the FX badge, and **a louder FX return** ([The touchscreen](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)).
+- **On the Pi:** slower knobs, the Rytm's pattern in the bottom bar, two fingers on the XY page, fixes for a 4 GB Pi 5 that restarted, for the SEQ page closing at the start of a pattern and for a Pi that restarted after many Rytm USB disconnects.
 - **Fix:** page lights that stayed lit after you left a poly track.
 
 ## Released: 0.5.3

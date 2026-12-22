@@ -14,7 +14,7 @@ This page is for a Sidecar that already runs. For a new one, use [Set up Sidecar
 
 The 0.5.3 change still applies if you come from 0.5.2 or earlier: a PRE send FX and the computer's audio outputs 2/3 are no longer polarity-inverted against the Rytm.
 
-Back up every project before you flash. Going back to 0.5.3 can lose the SEND FX locks set with 0.6.0 (not tested).
+Back up every project before you flash. Going back to an older OS loses scene locks and PERF depths on the Sidecar's own parameters ([Going back](#going-back); not tested).
 
 ## From 0.5.0 or later to 0.6.0 (the easy way)
 
@@ -32,7 +32,7 @@ The new touchscreen themes are not switched on by the update: the display stays 
 
 1. **Back up the Rytm's projects** with Transfer. The Rytm must run **OS 1.74**. If it runs an older OS, install Elektron's stock OS 1.74 first ([Recovery to stock](/sidecar-expander/getting-started/recovery/) has the stock files).
 2. **Flash the Rytm firmware 0.6.0** with the patcher ([Patch and flash the Rytm](/sidecar-expander/getting-started/patch-and-flash/)).
-3. **Download the card files for your screen size** (800x480 or 1024x600) from the Sidecar 0.6.0 release, and check them against their `.sha256`. The card files are `sidecar-pi-sd-0.6.0-f45fd9f-800x480.zip` and the same for 1024x600; the release zip `sidecar-0.6.0.zip` holds them too, under "Card files".
+3. **Download the card files for your screen size** (800x480 or 1024x600) from the Sidecar 0.6.0 release, and check them against their `.sha256`. The card files are `sidecar-pi-sd-0.6.0-{{TODO-HASH commit}}-800x480.zip` and the same for 1024x600; the release zip `sidecar-0.6.0.zip` holds them too, under "Card files".
 4. **Switch the Pi off, put its SD card in your computer, unzip the card files and copy everything over the card's top level, replacing files.**
    - This includes the **hidden folder `.rytm`**. The Mac's Finder hides it: press Cmd+Shift+. to show it. On Windows turn on "Hidden items" in the Explorer's View menu.
    - Your samples, recordings, `/Plugins/` and the settings in `/.rytm` stay. The new `/.rytm/www-next` folder (the new web page) is added.
@@ -47,7 +47,7 @@ A Rytm that stays on the Rytm firmware 0.4.4 works with the 0.6.0 card, without 
 
 ## Then: the Rytm, flash 0.6.0
 
-The Rytm firmware 0.6.0 (OS 1.74 only) is 0.5.3 on a leaner base, plus the Rytm side of FX OFFLOAD, LFO 2, SEND FX 1 and 2 as lockable fields with scene locks that play, and the poly page lights fix ([Release notes](/sidecar-expander/release-notes/#sidecar-060)). To flash it: **back up your projects first** (never flash without a backup), then open the web flasher, choose the build `rel0-6-0-os1.74`, drop in your own stock OS 1.74 and send the result to the Rytm ([Patch and flash the Rytm](/sidecar-expander/getting-started/patch-and-flash/)). A Rytm that stays on 0.5.3 keeps working with the Pi 0.6.0, without FX OFFLOAD, LFO 2 and the load meter.
+The Rytm firmware 0.6.0 (OS 1.74 only) is 0.5.3 on a leaner base, plus the Rytm side of FX OFFLOAD, LFO 2, SEND FX 1 and 2 as lockable fields with scene locks and PERF that play, paired tracks that use their own sends, the Rytm's lights and keys on the SEQ page, and the poly page lights fix ([Release notes](/sidecar-expander/release-notes/#sidecar-060)). To flash it: **back up your projects first** (never flash without a backup), then open the web flasher, choose the build `rel0-6-0-os1.74`, drop in your own stock OS 1.74 and send the result to the Rytm ([Patch and flash the Rytm](/sidecar-expander/getting-started/patch-and-flash/)). A Rytm that stays on 0.5.3 keeps working with the Pi 0.6.0, without FX OFFLOAD, LFO 2 and the load meter.
 
 ## From 0.6.0 onward
 
@@ -63,3 +63,5 @@ The new web page is **not part of the kernel**. It is a set of files on the SD c
 ## Going back
 
 To go back to 0.4.4, flash the Rytm firmware 0.4.4 and copy the 0.4.4 card files back ([Recovery to stock](/sidecar-expander/getting-started/recovery/)). A 0.4.4 Sidecar does not read the new LFO files: see the known issues in the [release notes](/sidecar-expander/release-notes/). After a web update, the **Back to** button on the Update card returns to the version before it.
+
+**Going back from 0.6.0 to an older Rytm firmware or OS.** Scene locks and PERF depths on the Sidecar's own parameters (SFX1, SFX2, SEND FX P2..P5) are **lost in whatever the older OS saves**. Loading a project with the older OS, without saving it, is safe. Back up your projects before you flash, and do not save over a project you want to keep.

@@ -135,10 +135,35 @@ The bottom bar of the Sidecar's pages shows the Rytm's **active pattern** at the
 **SFX1** and **SFX2** (each track's sends) and the FX track's **P2..P5** of both effects are fields of their own: a lock on one never locks another.
 
 - **Scene locks play.** Hold a scene's pad and turn one of these knobs: the lock is stored and plays when the scene is on, and the knob shows the lock's box and value as for a stock parameter.
-- **QUICK PERF locks do not play.** They are refused on these knobs: with a performance pad held the knob does nothing.
-- **TYPE, ROUTE, BASE and WIDTH take no scene or QUICK PERF lock** (a trig lock is refused there too). They belong to the kit or to the Sidecar.
+- **PERF plays on them too** (new in 0.6.0), just like scenes. Hold PERF and a pad and turn the knob: the box shows the depth, and LOCKS counts it. Then the pads in PERF mode, QUICK PERF and the encoders of a MIDI controller move the value, as they do for any stock parameter. Several macros can move one parameter; the last one you touch wins, as on the Rytm. QUICK PERF keeps its value when the kit changes, and the new kit's depths follow it at once. FUNC + QUICK PERF mutes them all.
+- **A scene or a trig lock sets the value, and PERF moves it from there.**
+- **The Sidecar must be connected to make a depth.** Without it the Rytm says `NO PERF LOCK HERE`.
+- **TYPE, ROUTE, BASE and WIDTH take no scene, PERF or trig lock.** They belong to the kit or to the Sidecar.
+- **Pages 2 and 3 of a plugin effect take no scene, no trig lock and no LFO** (nor PERF). Press SRC or SMPL under a held pad and the Rytm says `PAGE 2+: NO LOCKS`.
+- **A refused lock says so.** A popup tells you what was refused, once for each hold: `NO PERF LOCK HERE` (PERF held, on TYPE, ROUTE, BASE or WIDTH, or when no Sidecar is connected), `NO SCENE LOCK HERE` (a scene's pad held, on TYPE, ROUTE, BASE or WIDTH) and `PAGE 2+: NO LOCKS` (pages 2 and 3 of a plugin effect). Nothing is said when the lock is accepted.
 
-The scene locks are <span class="sc-test">in testing</span>: they passed the emulator tests, and have not been tried on a unit.
+![The Rytm's popup NO PERF LOCK HERE](../../../assets/rytm/nolock-perf.png)
+![The Rytm's popup NO SCENE LOCK HERE](../../../assets/rytm/nolock-scene.png)
+![The Rytm's popup PAGE 2+: NO LOCKS](../../../assets/rytm/nolock-page2.png)
+
+<small>Screenshots: the Rytm firmware 0.6.0 in the emulator.</small>
+
+Good to know:
+
+- **Depths saved in a 0.6.0 test version now play.** SFX1 and SFX2 depths that a test version of 0.6.0 saved never did anything. They play now. If a kit sounds different with PERF, turn those depths to 0.
+- **A kit sent as a SysEx dump leaves these depths out.** Save the project to keep them.
+- **Going back to an older OS loses them.** Scene locks and PERF depths on the Sidecar's own parameters are lost in whatever an older OS saves ([Going back](/sidecar-expander/getting-started/upgrading/#going-back)). Loading a project with an older OS, without saving, is safe.
+
+The scene locks and PERF on these values are <span class="sc-test">in testing</span>: they passed the emulator tests, and have not been tried on a unit.
+
+## The Rytm's lights and keys on the SEQ page
+
+<span class="sc-test">in testing</span> (0.6.0, emulator; the lights are still to be checked on a unit)
+
+- **The next pattern is right after a chain.** The SEQ page shows the next pattern of the Rytm's own chain, also after a chain has run, and the Sidecar plans a poly track's first steps by it.
+- **BANK and the other stock selections show the Rytm's own trig lights.** While BANK is held or tapped (its menu), or SCALE, TRIG MUTE, ACCENT, SWING, SLIDE, QPER held or the sound browser is open, the trig keys, the PAGE lights and TRIG are the Rytm's, and the keys act as on a stock Rytm. Holding BANK and a trig now picks a pattern on a poly track too. Ours come back when you leave.
+- **The four PAGE lights show the page you are on**, in the Rytm's own reds: the viewed page brightest, the playing page blinking. TRIG is lit blue while the trig keys are the Sidecar's steps.
+- **NO leaves step recording.** When NO closes the SEQ page, GRID REC goes off too, as if you had pressed RECORD. With live recording on, NO only closes the page and recording goes on. A question, a menu, NOTE EDIT or a held step's locks still take the first NO.
 
 ## The double stop
 
