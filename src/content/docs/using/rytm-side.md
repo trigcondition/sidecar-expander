@@ -137,10 +137,11 @@ The bottom bar of the Sidecar's pages shows the Rytm's **active pattern** at the
 - **Scene locks play.** Hold a scene's pad and turn one of these knobs: the lock is stored and plays when the scene is on, and the knob shows the lock's box and value as for a stock parameter.
 - **PERF plays on them too** (new in 0.6.0), just like scenes. Hold PERF and a pad and turn the knob: the box shows the depth, and LOCKS counts it. Then the pads in PERF mode, QUICK PERF and the encoders of a MIDI controller move the value, as they do for any stock parameter. Several macros can move one parameter; the last one you touch wins, as on the Rytm. QUICK PERF keeps its value when the kit changes, and the new kit's depths follow it at once. FUNC + QUICK PERF mutes them all.
 - **A scene or a trig lock sets the value, and PERF moves it from there.**
+- **To clear one macro's performance:** in PERF mode hold FUNC and the macro's pad and press PLAY (RECORD copies it, STOP pastes it). **To remove one depth,** hold the macro's pad and turn the knob back to 0.
 - **The Sidecar must be connected to make a depth.** Without it the Rytm says `NO PERF LOCK HERE`.
-- **TYPE, ROUTE, BASE and WIDTH take no scene, PERF or trig lock.** They belong to the kit or to the Sidecar.
+- **TYPE, ROUT, BASE and WIDTH take no scene, PERF or trig lock.** They belong to the kit or to the Sidecar.
 - **Pages 2 and 3 of a plugin effect take no scene, no trig lock and no LFO** (nor PERF). Press SRC or SMPL under a held pad and the Rytm says `PAGE 2+: NO LOCKS`.
-- **A refused lock says so.** A popup tells you what was refused, once for each hold: `NO PERF LOCK HERE` (PERF held, on TYPE, ROUTE, BASE or WIDTH, or when no Sidecar is connected), `NO SCENE LOCK HERE` (a scene's pad held, on TYPE, ROUTE, BASE or WIDTH) and `PAGE 2+: NO LOCKS` (pages 2 and 3 of a plugin effect). Nothing is said when the lock is accepted.
+- **A refused lock says so.** A popup tells you what was refused, once for each hold, under a held scene or PERF pad: `NO PERF LOCK HERE` (PERF held, on TYPE, ROUT, BASE or WIDTH, or when no Sidecar is connected), `NO SCENE LOCK HERE` (a scene's pad held, on TYPE, ROUT, BASE or WIDTH) and `PAGE 2+: NO LOCKS` (pages 2 and 3 of a plugin effect). Nothing is said when the lock is accepted.
 
 ![The Rytm's popup NO PERF LOCK HERE](../../../assets/rytm/nolock-perf.png)
 ![The Rytm's popup NO SCENE LOCK HERE](../../../assets/rytm/nolock-scene.png)

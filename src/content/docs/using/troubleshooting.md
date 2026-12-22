@@ -59,23 +59,24 @@ On a Pi 5 the Sidecar drives the fan header itself (AUTO, ON or OFF): see [The P
 
 ## The Rytm keeps disconnecting
 
-You may see it as: the pairing code keeps appearing, the Sidecar freezes when the Rytm connects, or the Rytm drops off the Pi again and again. A cable that is not seated is the first thing to check. If the cable is fine, the cause is often **a ground problem**: the Pi and the Rytm sit on different earth levels, and the USB cable carries the difference.
+You may see it as: the pairing code keeps appearing, the Sidecar freezes when the Rytm connects, or the Rytm drops off the Pi again and again. A cable that is not seated is the first thing to check. **In the case we could trace, it was a ground problem** between the Pi's power supply and the gear on the Rytm's outputs: it was stable with only the Pi's supply, the Rytm and headphones, came back with the main outs plugged in, and was stable again with the Pi on a power bank. A bad cable, port or supply can do the same.
 
-**Test it first.** Unplug everything except the Pi's own supply, the Rytm and headphones on the Rytm: no audio cables, no mixer, no computer, no other USB device. If the Rytm stays connected now, it is a ground problem and not the Sidecar. Then put things back one at a time and see which one brings it back.
+**Test it first.** Unplug everything except the Pi's own supply, the Rytm and headphones on the Rytm: no audio cables, no mixer, no computer, no other USB device. If the Rytm stays connected now, a ground problem is likely. Then put things back one at a time and see which one brings it back.
 
-**What helps, from the cheapest:**
+**What can help**, from the cheapest:
 
 1. **Plug the Pi's supply into the same power strip as the Rytm's.**
 2. **Power the Pi from a power bank** for a quick test. A battery has no link to the mains earth. If the problem goes away, you know where it is.
 3. **Try another supply** for the Pi.
 4. **Use balanced cables** (TRS or XLR) from the Rytm to your mixer or interface.
 5. **Put a stereo line isolator with transformers** in the audio cables.
+6. **A powered USB hub** between the Rytm and the Pi (we have not tested this).
 
 **Never remove or cover the ground pin of a plug.** It is there for your safety.
 
 **Do not buy a cheap USB isolator.** They are too slow for the Rytm's USB connection.
 
-**Sidecar 0.6.0 fixes one related fault:** after many disconnects (about 70 to 135 on a Pi 5, sooner on a Pi 4) the Pi could restart. That no longer happens. The disconnects themselves still need one of the fixes above.
+**Sidecar 0.6.0 fixes one related fault:** after many disconnects (about 70 to 135 on a Pi 5; a Pi 4 should get there sooner: calculated, not measured) the Pi could restart. It is fixed and tested on a Pi 5 with 1200 automatic disconnects; not yet on a Pi 4. {{TODO-CHECK Pi 4 and cable pulls}} The disconnects themselves still need one of the fixes above.
 
 **If it keeps happening, send a log.** Download the black box right after the problem and before you restart ([the black box](#the-black-box)), and say about when it happened and what was plugged in. Also save `http://sidecar.local/log` and `/status` ([Reporting](#reporting)). The black box has no password or pairing code in it.
 

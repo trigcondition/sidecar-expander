@@ -1,6 +1,6 @@
 ---
 title: FX OFFLOAD
-description: "The Pi plays the Rytm's own delay and reverb so the Rytm has time to spare: what changes in the sound, how to turn it on and off (the badge and OFFLOAD tab on the touchscreen, the PROJECT page, the web page, the console), the default for new projects and its one-time notice, why it only changes while the Rytm is stopped, the louder return, what LFO 2 needs, and OVERBRIDGE (usb=mirror)."
+description: "The Pi plays the Rytm's own delay and reverb so the Rytm has time to spare: what changes in the sound, how to turn it on and off (the badge and OFFLOAD tab on the touchscreen, the PROJECT page, the web page, the console), the default for new projects and its one-time notice, why it only changes while the Rytm is stopped, more headroom for the effects return, what LFO 2 needs, and OVERBRIDGE (usb=mirror)."
 sidebar:
   order: 2.3
 ---
@@ -16,16 +16,17 @@ It is a switch **per project**. It is separate from the Sidecar's own [send effe
 - **The Pi plays the Rytm's delay and reverb.** It follows each track's DEL and REV send (for a pair of tracks that share a voice, see [Paired tracks](#paired-tracks)), the DELAY and REVERB settings, and the effects' routing. The return comes back into the Rytm over USB, before or after the master distortion and compressor, as each effect is routed on the Rytm.
 - **Everything else stays the Rytm's.** The analog tracks, their filters, the overdrive, the master distortion and the compressor still run on the Rytm. A dry analog sound never goes through the Pi.
 - **It is not the same code as the Rytm's effects.** The Pi's delay and reverb are made to follow the Rytm's. Compare by ear before a gig.
-- **The return is louder than the Rytm's stock return,** so the effects do not sit quiet beside the dry voices ([The louder return](#the-louder-return)). In OVERBRIDGE the stock level is used.
+- **The return has 12 dB more headroom,** so loud effects clip less ([More headroom for the effects return](#more-headroom-for-the-effects-return)). In OVERBRIDGE the stock level stays.
 - **Paired tracks use the sends of the track that played.** RS/CP, MT/HT, CH/OH and CY/CB share one voice on the Rytm. Every hit follows the DEL, REV and PAN of the track that played it, and a muted track does not count ([Paired tracks](#paired-tracks)).
-- **Loud send settings can clip.** One voice at a full send is fine. Several tracks with high sends, high delay FEEDBACK or the delay's overdrive can clip the return, most easily at the stock level (in OVERBRIDGE). If the effects crackle, turn the sends or the feedback down.
+- **Loud send settings can still clip.** One voice at a full send is fine. Several tracks with high sends, high delay FEEDBACK or the delay's overdrive can clip the return, most easily at the stock level (in OVERBRIDGE). If the effects crackle, turn the sends or the feedback down.
 
 ## Paired tracks
 
 RS/CP, MT/HT, CH/OH and CY/CB share one voice on the Rytm. With the Rytm firmware 0.6.0, **every hit uses the DEL, REV and PAN of the track that played it**, so a closed hat with no delay stays dry beside an open hat with a long one. A track that is muted, or silenced by a solo, does not count: while the other track of the pair is heard, only it decides.
 
 - A change of owner is smoothed, so there is no click.
-- It needs the Rytm firmware 0.6.0. With an older Rytm firmware the pair is heard as one sound with the send of the louder track, and a muted track can still set the level.
+- Every hit using its own track's sends needs the Rytm firmware 0.6.0 and the Pi 0.6.0. With an older Rytm firmware the pair sends at the louder of its two tracks; a muted track, or one silenced by a solo, does not count.
+- A Sidecar voice routed to PRE or POST keeps the louder-of-the-two rule.
 - The same rule applies to the Sidecar's own [send effects](/sidecar-expander/using/send-effects/).
 - <span class="sc-test">in testing</span> (emulator; not tried on a unit)
 
@@ -68,9 +69,9 @@ The answer is saved with the project, so the notice never asks again for that pr
 Each of these changes the project of the Rytm that is loaded.
 
 - **On the touchscreen:** tap the badge at the top of the screen (**FX: SC** or **FX: RYTM**), then **Off** or **On** on the OFFLOAD tab ([The OFFLOAD tab](/sidecar-expander/using/touchscreen/#the-offload-tab-and-the-fx-badge)).
-- **On the Rytm:** **UP + T12** opens the [PROJECT page](/sidecar-expander/using/projects-bundles/#the-rytm-the-project-page) (or pick PROJECT in the SIDECAR MENU: UP + YES, then YES). **T6** opens **OFFLOAD**, with SAMPLE OFFLOAD and FX OFFLOAD. **T2** switches FX OFFLOAD. **NO** goes back.
+- **On the Rytm:** **UP + T12** opens the [PROJECT page](/sidecar-expander/using/projects-bundles/#the-rytm-the-project-page) (or pick PROJECT in the SIDECAR MENU: UP + YES, then YES). **T6** opens **OFFLOAD**, with FX OFFLOAD and SAMPLE OFFLOAD (greyed out: not available yet). **T2** switches FX OFFLOAD. **NO** goes back.
 - **On the web page:** **Library > Offload**, the **FX offload** box.
-- **On the console:** `scmode=fx` turns FX OFFLOAD on and SAMPLE OFFLOAD off, `scmode=on` turns both on, `scmode=off` turns both off. `scmode` alone prints the state.
+- **On the console:** `scmode=fx` turns FX OFFLOAD on, `scmode=off` turns it off. `scmode` alone prints the state.
 
 The Sidecar saves the switch with the project, a second after the last change.
 
@@ -84,14 +85,14 @@ Switching it **off** hands the effects back to the Rytm. The Pi keeps playing it
 
 If the Pi stops answering, the Rytm takes its own effects back by itself after about ten seconds. The effects are heard again from the Rytm, and **LFO 2 stops** (see below). When the Sidecar is back, FX OFFLOAD comes on again at the next stop of the Rytm.
 
-## The louder return
+## More headroom for the effects return
 
-The Sidecar plays the Rytm's delay and reverb back **louder than the Rytm's stock return**, so the effects no longer sit quiet next to the dry voices. It is automatic: the louder return is used unless the USB-C port is in mirror (OVERBRIDGE) mode, where the stock return stays at its normal level.
+The Pi plays the Rytm's delay and reverb back with 12 dB more headroom, so loud effects clip less. Automatic, except in USB mode OVERBRIDGE (mirror), where the stock level stays.
 
 - Each time you switch FX OFFLOAD on or off while something sounds, the Sidecar fades the Rytm's four USB audio channels out for a few tens of milliseconds, switches, and fades back in. There is no click and no jump in level.
-- `stockfx4x=0` in `cmdline.txt` turns the louder return off. `stockfx4x=1` always uses it and refuses FX OFFLOAD in OVERBRIDGE.
+- `stockfx4x=0` in `cmdline.txt` turns the extra headroom off. `stockfx4x=1` always uses it and refuses FX OFFLOAD in OVERBRIDGE.
 - It needs the Rytm firmware 0.6.0. With an older Rytm firmware the switch waits 3 seconds and then plays at the stock level.
-- <span class="sc-test">in testing</span> (emulator; the level and the fade are still to be checked on a unit)
+- <span class="sc-test">in testing</span> (emulator; the fade is still to be checked on a unit)
 
 ## LFO 2 needs FX OFFLOAD
 
@@ -119,9 +120,9 @@ A kick that is cut only while FX OFFLOAD is on is usually an LFO 2 row on that t
 
 ## OVERBRIDGE (usb=mirror)
 
-[OVERBRIDGE](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar) (`usb=mirror`) passes the Rytm through to the computer. FX OFFLOAD works with it. In OVERBRIDGE the computer's audio reaches the Rytm directly, so the Sidecar cannot make the return louder there: it plays at the stock level. The advice on loud sends above applies.
+[OVERBRIDGE](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar) (`usb=mirror`) passes the Rytm through to the computer. FX OFFLOAD works with it. In OVERBRIDGE the computer's audio reaches the Rytm directly, so the Sidecar cannot add the headroom there: the stock level stays. The advice on loud sends above applies.
 
-The louder return is the default everywhere else. If you set `stockfx4x=1` in `cmdline.txt` (always louder), it cannot be set while OVERBRIDGE is on, so **FX OFFLOAD is refused there** and the Rytm says `NEEDS USB: NOT MIRROR`. Leave the option at its default if you use OVERBRIDGE.
+The extra headroom is the default everywhere else. If you set `stockfx4x=1` in `cmdline.txt` (always on), it cannot be set while OVERBRIDGE is on, so **FX OFFLOAD is refused there** and the Rytm says `NEEDS USB: NOT MIRROR`. Leave the option at its default if you use OVERBRIDGE.
 
 ## When it will not switch on
 

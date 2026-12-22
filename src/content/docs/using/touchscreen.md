@@ -142,7 +142,7 @@ The badge at the top of the screen says who plays the Rytm's delay and reverb: *
 - **The same switch** as the PROJECT page on the Rytm, the web page and the console. It is saved with the project.
 - **Two taps from any page** (the badge, then Off or On) in the SIDECAR and GRID themes and the high-contrast looks, where the badge sits in the header on every page. In the OLED theme the badge is on HOME and the settings pages only: press SET first on another page.
 - **SAMPLE OFFLOAD** on the tab is greyed out: it is not available. Nothing there can be switched.
-- After a change, a short popup says `FX ENGINE: SIDECAR` or `FX ENGINE: RYTM` (not at boot).
+- After a change the Rytm's screen briefly shows `FX ENGINE: SIDECAR` or `FX ENGINE: RYTM` (not at boot).
 
 ![Settings > Offload (OLED): FX OFFLOAD with Off and On, SAMPLE OFFLOAD greyed out](../../../assets/touch/oled-offload.png)
 ![Settings > Offload (SIDECAR)](../../../assets/touch/sidecar-offload.png)

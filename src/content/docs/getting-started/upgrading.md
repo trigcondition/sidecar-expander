@@ -14,7 +14,7 @@ This page is for a Sidecar that already runs. For a new one, use [Set up Sidecar
 
 The 0.5.3 change still applies if you come from 0.5.2 or earlier: a PRE send FX and the computer's audio outputs 2/3 are no longer polarity-inverted against the Rytm.
 
-Back up every project before you flash. Going back to an older OS loses scene locks and PERF depths on the Sidecar's own parameters ([Going back](#going-back); not tested).
+Back up every project before you flash. Going back to an older OS loses scene locks and PERF depths on the Sidecar's own parameters ([Going back](#going-back)).
 
 ## From 0.5.0 or later to 0.6.0 (the easy way)
 
@@ -64,4 +64,4 @@ The new web page is **not part of the kernel**. It is a set of files on the SD c
 
 To go back to 0.4.4, flash the Rytm firmware 0.4.4 and copy the 0.4.4 card files back ([Recovery to stock](/sidecar-expander/getting-started/recovery/)). A 0.4.4 Sidecar does not read the new LFO files: see the known issues in the [release notes](/sidecar-expander/release-notes/). After a web update, the **Back to** button on the Update card returns to the version before it.
 
-**Going back from 0.6.0 to an older Rytm firmware or OS.** Scene locks and PERF depths on the Sidecar's own parameters (SFX1, SFX2, SEND FX P2..P5) are **lost in whatever the older OS saves**. Loading a project with the older OS, without saving it, is safe. Back up your projects before you flash, and do not save over a project you want to keep.
+**Going back from 0.6.0 to an older Rytm firmware or OS.** Scene locks and PERF depths on the Sidecar's own parameters (SFX1, SFX2, SEND FX P2..P5) are **lost in whatever the older OS saves**. Loading a project with the older OS, without saving it, is safe (tested in the emulator with saved data). Back up your projects before you flash, and do not save over a project you want to keep.

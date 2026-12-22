@@ -73,7 +73,7 @@ Planned, in no fixed order.
 - **A lighter Rytm firmware** and a **load meter** on the web page ([Rytm load](/sidecar-expander/using/web-ui/#rytm-load)).
 - **SEND FX 1 and 2 lock on their own,** and scene locks and PERF on them play ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
 - **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB): every hit uses the sends and pan of the track that played it ([FX OFFLOAD](/sidecar-expander/using/fx-offload/#paired-tracks)).
-- **A spectrum view** (VOICE > Scope > View), **the OFFLOAD tab** with the FX badge, and **a louder FX return** ([The touchscreen](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)).
+- **A spectrum view** (VOICE > Scope > View), **the OFFLOAD tab** with the FX badge, and **more headroom for the FX return** ([The touchscreen](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)).
 - **On the Pi:** slower knobs, the Rytm's pattern in the bottom bar, two fingers on the XY page, fixes for a 4 GB Pi 5 that restarted, for the SEQ page closing at the start of a pattern and for a Pi that restarted after many Rytm USB disconnects.
 - **Fix:** page lights that stayed lit after you left a poly track.
 
