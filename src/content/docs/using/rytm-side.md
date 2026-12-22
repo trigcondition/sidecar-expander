@@ -118,6 +118,28 @@ Knobs that pick from a list step **one item per detent**, like the Rytm's own FI
 
 Knobs with a number inside a zone (RINGS' model with its structure, say) stay continuous.
 
+## Slower knobs on the Sidecar's pages
+
+Tried on a unit with a release candidate of 0.6.0.
+
+On the pages the Sidecar draws, a knob that sets a number moves **one unit for every three counts** of the encoder, as the Rytm's own pages do. Your first count after a pause still moves one unit at once, so a slow turn is not lost, and a turn the other way starts counting again. A knob that does not move a whole unit changes nothing and takes no lock.
+
+It applies to the number knobs of the voice pages (the values, not the lists), the LFO pages' fade, depth and free rate, INSERT FX, MASTER FX, LOOP, POLY, REC, MORPH's values and CHOP's and AUTO's number knobs. Knobs that pick from a list are unchanged.
+
+## The pattern in the bottom bar
+
+The bottom bar of the Sidecar's pages shows the Rytm's **active pattern** at the right, as A01 to H16, once the Sidecar knows it (not with an Analog Four). A long prompt in the bar hides it.
+
+## Locks on the SEND FX values
+
+**SFX1** and **SFX2** (each track's sends) and the FX track's **P2..P5** of both effects are fields of their own: a lock on one never locks another.
+
+- **Scene locks play.** Hold a scene's pad and turn one of these knobs: the lock is stored and plays when the scene is on, and the knob shows the lock's box and value as for a stock parameter.
+- **QUICK PERF locks do not play.** They are refused on these knobs: with a performance pad held the knob does nothing.
+- **TYPE, ROUTE, BASE and WIDTH take no scene or QUICK PERF lock** (a trig lock is refused there too). They belong to the kit or to the Sidecar.
+
+The scene locks are <span class="sc-test">in testing</span>: they passed the emulator tests, and have not been tried on a unit.
+
 ## The double stop
 
 Press **STOP** twice and the Rytm cuts its delay and reverb tails. With the mods it also tells the Sidecar (an "all sound off"): both send effects fade out in about 5 ms and clear, and STUTTER drops back to the dry mix.
@@ -151,7 +173,7 @@ The remote UI lets the Sidecar draw its own pages on the Rytm's screen. The Rytm
 |---|---|---|
 | **SIDECAR** | UP + T10 | the eight voices by track with their machines, FX1 and FX2 with TYPE and PRE / POST |
 | **SYSTEM** | | the user slots U1..U5, the recorder, the Overbridge stream and underruns, the render cores' load, the network |
-| **LFO** | UP + LFO | the Sidecar's [LFOs](/sidecar-expander/using/lfo/) and the DESIGN view |
+| **LFO** | the LFO key (before 0.6.0: UP + LFO) | the Rytm's LFO, LFO 2 ([FX OFFLOAD](/sidecar-expander/using/fx-offload/)), then the Sidecar's [LFOs](/sidecar-expander/using/lfo/#the-lfo-keys-pages) and the DESIGN view |
 | **REC** | UP + T7 | the [recorder](/sidecar-expander/using/recorder/#the-rec-page-on-the-rytm): record, arm, play a take back |
 | **SCOPE** | UP + T9 | a scope of the output, a track or the inputs, with a meter per track |
 | **SAMPLE**, **AUTO** | UP + T11, again | the [sampler and the auto-sampler](/sidecar-expander/using/sampling/) |

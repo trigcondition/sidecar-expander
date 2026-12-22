@@ -61,6 +61,12 @@ A column of keys on the right in the OLED theme, and in the SIDECAR theme a row 
 
 The sampler and the auto-sampler (UP + T11) open on the Rytm's screen; the touchscreen has no pages for them, nor for the LFOs and Wi-Fi (those are on the Rytm and the web page). The touch test lives on Settings > Display; it leaves HOME after the first tap.
 
+### The XY page: two fingers
+
+<span class="sc-test">in testing</span> (0.6.0, not tried on a unit)
+
+The XY page takes **two fingers**. One finger drags the pad. The other can press HOLD, SETUP, a slider or a picker at the same time. The pad follows the finger that touched it first: a second finger landing on the pad is ignored until the first one lifts, and then it takes over the drag. Switching HOLD while a finger is on the pad works. The pad starts a little lower than before, so the title has room. The other pages stay single touch (the SEQ page's two-finger pinch is as before). A touchscreen that reports only one finger stays single touch.
+
 When the Rytm is away, VOICE, INSERT FX and PAT keep the last data and say `NO RYTM: SHOWING LAST`.
 
 ### SEQ: the piano roll

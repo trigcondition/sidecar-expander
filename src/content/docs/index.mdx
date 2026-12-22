@@ -233,6 +233,10 @@ import mfxTouch from '../../assets/touch/oled-mfx-through.png';
   <p>The XY pad, MIDI learn and poly-track p-locks can now move the Rytm's own filter, amp, LFO, synth, sample and FX parameters, on top of the knob's value: a kit you save keeps the knob. The Sidecar's LFOs cannot do this yet (a later version). There are 26 LFOs on the Pi, <a href="/sidecar-expander/using/lfo/">two more on each Rytm track</a>, aiming at Sidecar targets, and an XY pad on the touchscreen with up to four targets per axis.</p>
 </Feature>
 
+<Feature flip kicker="FX OFFLOAD · 0.6.0" title="The Pi plays the Rytm's delay and reverb" href="/sidecar-expander/using/fx-offload/" more="FX OFFLOAD" shots={[]}>
+  <p>The Pi can play the Rytm's own delay and reverb, so the Rytm has time to spare. It is on by default for new projects in 0.6.0, with a one-time question on the Rytm, and you switch it on the PROJECT page, the web page or the console. It also gives the Rytm's LFO key a second Rytm-style LFO, <a href="/sidecar-expander/using/lfo/#the-lfo-keys-pages">LFO 2</a>. <span class="sc-test">in testing</span></p>
+</Feature>
+
 <Feature flip kicker="Setup and updates · 0.5.0" title="Set up in one page, update from the browser" href="/sidecar-expander/getting-started/setup/" more="Set up Sidecar" shots={[]}>
   <p>A ready-made <b>SD card image</b> for your screen size replaces formatting and copying, and the <a href="/sidecar-expander/getting-started/setup/">Set up Sidecar</a> page walks through everything: the shopping list, the patcher, the image and the card config editor. Update the Pi from its <a href="/sidecar-expander/using/web-ui/#updating-from-the-web-page-050">web page</a>, with an automatic fallback if the new version does not start. The web page is new and faster, with a live WebSocket API, and the Pi 5 can serve it over the USB-C cable.</p>
 </Feature>

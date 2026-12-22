@@ -1,7 +1,66 @@
 ---
 title: Release notes
-description: "Sidecar 0.5.3 (the fixes release: heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot, PRE send FX in phase; with a new Rytm firmware), Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
+description: "Sidecar 0.6.0 (a leaner Rytm: FX OFFLOAD on by default with a one-time notice, LFO 2, slower knobs, the pattern in the bottom bar, two fingers on the XY page, scene locks on the SEND FX values, a 4 GB Pi 5 fix; with a new Rytm firmware), Sidecar 0.5.3 (the fixes release: heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot, PRE send FX in phase; with a new Rytm firmware), Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
 ---
+
+## Sidecar 0.6.0
+
+**A leaner Rytm, FX OFFLOAD and a second LFO.** Sidecar 0.6.0 is a Pi and Rytm release, and the first one that takes work off the Rytm: the Pi can play the Rytm's own delay and reverb. The Pi update comes first; the Rytm part (two files, a flash) completes it. Update **both**. The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. **The looper is still not in it.** The release before it is 0.5.3.
+
+### What's new on the Pi
+
+- **[FX OFFLOAD](/sidecar-expander/using/fx-offload/) is on by default** for a project that has never answered, when the Rytm can take it. The first time, the Rytm's PROJECT page opens by itself with a notice: YES keeps it, NO goes back to the Rytm's own effects. The answer is saved with the project. The switch changes only while the Rytm is stopped. The default and the notice were tried on a unit with a release candidate; the rest is <span class="sc-test">in testing</span>.
+- **LFO 2** is the Rytm's second LFO per track, on the LFO key: press LFO to step from the Rytm's LFO to LFO 2, SIDECAR LFO 1 and SIDECAR LFO 2 ([The LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages)). It runs only while FX OFFLOAD is on. The web page, the PROJECT notice and the black box now say which rows run. **A kit takes LFO 2 rows only from its own file**, not from the project's default LFO file: a kit that has none of its own no longer plays rows that were only set on the default. <span class="sc-test">in testing</span>
+- **Slower knobs on the Sidecar's pages:** a number knob moves a unit for every three counts, as on the Rytm's own pages ([Slower knobs](/sidecar-expander/using/rytm-side/#slower-knobs-on-the-sidecars-pages)).
+- **The Rytm's pattern in the bottom bar** (A01 to H16), at the right.
+- **The XY page takes two fingers** (one on the pad, one on HOLD, SETUP or a slider), and its pad starts a little lower ([The XY page](/sidecar-expander/using/touchscreen/#the-xy-page-two-fingers)). Not tried on a unit.
+- **[Rytm load](/sidecar-expander/using/web-ui/#rytm-load)** on the web page: the Rytm's mean and longest audio block, and the longest gap, with a button to copy the numbers for a report. Off until you switch it on.
+- **The Sidecar LFOs take the track's own targets** by default, with LINK for all of them, and a FADE knob ([LFOs](/sidecar-expander/using/lfo/#own-track-and-link-060)).
+- **Fixed: a 4 GB Raspberry Pi 5 that restarted by itself** on the test builds of this release. The fix is in the Pi's memory set-up. It ran 2 hours 10 minutes without a restart in a test on a test build, and a tester's first session on an earlier 0.6.0 build with the fix ended without a restart. That is one session on a second 4 GB unit, so please tell us if yours still restarts.
+
+### The Rytm part (the Rytm firmware 0.6.0, OS 1.74 only)
+
+The Rytm firmware 0.6.0 is 0.5.3 on a leaner base, plus:
+
+- **A leaner Rytm:** the mods sit on elekloader's core 0.23, the per-block work is trimmed (parameters at rest, silent voices and idle sample and FX stages skip their work), and the Rytm can measure its own load for the Sidecar. The load meter and an optional instruction-cache lock are off after every boot and switched on only by the Sidecar. In our emulator tests a busy project takes no more of the Rytm than on 0.5.3.
+- **The Rytm side of FX OFFLOAD:** the Rytm's own delay and reverb stop and the Pi's return comes in on the USB line. It is off after every boot, switches only while the Rytm is stopped, and the Rytm takes its effects back by itself about ten seconds after the Sidecar stops asking. When the Rytm's own effects come back they stay muted for 2 to 4 seconds, and a tail that was ringing when they stopped can sound once after that. A Rytm without a Sidecar behaves as stock.
+- **A second LFO per track** (LFO 2) with its own page.
+- **SEND FX 1 and 2 lock on their own:** SFX1 and SFX2 are separate lockable fields (a lock on one no longer locks the other), and old projects convert when they load. The SEND FX pages show full parameter names. **Scene locks on SFX1, SFX2 and the FX track's P2..P5 now play**, with the lock box and value drawn as for a stock parameter ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)). TYPE, ROUTE, BASE and WIDTH, and **all QUICK PERF locks on these values**, are refused. <span class="sc-test">in testing</span> (emulator only)
+- **Fixed: page lights staying lit after you leave a poly track.** After a poly track the SMPL, FLTR, AMP and LFO key lights could keep the Sidecar's page colours until you pressed a key. The Rytm now hands the lights back twice. We could not make the fault happen in the emulator, so this is a likely cause and the fix is tested in the emulator only: please tell us if the lights still stick.
+- Everything from 0.5.3 carries over: the heavy-project lag fix, the quiet until a Sidecar says hello, the guard on the stock USB queue.
+
+### Good to know
+
+- **Back up every project before flashing.** An older Rytm firmware does not know the new SEND FX lock fields, so going back to 0.5.3 can lose locks set with 0.6.0 (not tested).
+- **Update both.** Pi 0.6.0 with Rytm 0.6.0 is the tested pair. The Pi 0.6.0 works with a Rytm that still has older firmware, without FX OFFLOAD (the Rytm page says NEEDS A NEWER RYTM BUILD), LFO 2 and the load meter. A Rytm 0.6.0 on an older Pi was not tested.
+- **FX OFFLOAD is on for new projects.** If you would rather keep the Rytm's own effects, answer NO to the notice, or switch it off on the PROJECT page.
+- **Not in 0.6.0:** the Pi playing the Rytm's samples (sample offload), LFOs on the Rytm's own sound parameters, Sidecar dials that look like stock dials, and QUICK PERF locks on the SEND FX values. They are on the [roadmap](/sidecar-expander/roadmap/).
+- **Tried on a unit** (a release candidate of this Pi): the FX OFFLOAD default and its notice, and the slower knobs. **Not tried on a unit:** the XY page's second finger, the scene locks on the SEND FX values and the poly lights fix. The Rytm suite results for the final Rytm build: [confirm].
+
+| Part | File |
+|---|---|
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `d09e1c843301777d955d03cb855feaf9e11f0ee2db540b9b36db2cdffd8e0094`, 12,572,577 bytes), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| SD card images, card files, release zip | named like 0.5.3's, with 0.6.0; each with its `.sha256` on the release page |
+| Rytm firmware, OS 1.74 only | the build `rel0-6-0-os1.74` in the [web flasher](/sidecar-expander/patcher/) (the file it builds, version 1.74: `4873c7b2fe878cd6679d3f6ec806647e19aa6995be21d8f8c1a456890053a3f4`; if yours differs, do not flash it) |
+| Checksums | `SHA256SUMS` on each release page |
+
+Downloads: the [sidecar-firmware 0.6.0 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0) and the [sidecar-mods 0.6.0 release](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.6.0). We ship no OS file: you build it from your own stock OS.
+
+### Upgrading
+
+Full steps: [Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgrading/).
+
+1. **The Pi first.** Download `sidecar-0.6.0.scu`. In the Sidecar's web page open **Settings > Update**, pick the file, and wait for the trial boot (about 20 seconds until it says the update is permanent). If the Sidecar does not come back, power it off and on: it runs the old version again.
+2. **Then the Rytm.** Back up your projects. Open the [web flasher](/sidecar-expander/patcher/), choose the build `rel0-6-0-os1.74`, drop in your own stock OS 1.74 and send the result to the Rytm ([Patch and flash](/sidecar-expander/getting-started/patch-and-flash/)). Never share the file you build: it holds Elektron's firmware.
+
+### Known issues (still open)
+
+- The looper is not in this release (no LOOP page; a `loop.txt` on the card is left alone). The LFO and MIDI-learn target lists still show LOOP:BAL and LOOP:LEV: they do nothing.
+- After a rollback to an older Sidecar build the LFOs show OFF (going back to 0.5.0 brings them back).
+- The CHOP editor's audition ignores GATE (trigs and pads obey it).
+- SONG Restore still uses the old write: a fill that a SONG Restore removed comes back after a power-off.
+- The Pi's own touchscreen on an A4 still shows Rytm pages ([Analog Four](/sidecar-expander/getting-started/analog-four/)).
+- The FX OFFLOAD notice opens the PROJECT page by itself when a project loads; if the Rytm's remote page is not live then, the question waits on the PROJECT page.
 
 ## Sidecar 0.5.3
 

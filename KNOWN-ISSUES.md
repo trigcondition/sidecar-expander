@@ -2,7 +2,16 @@
 
 > Also on the documentation site: <https://trigcondition.github.io/sidecar-expander/>
 
-Sidecar 0.5.3 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.5.3, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+Sidecar 0.6.0 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.6.0, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+
+## New in 0.6.0
+
+- **FX OFFLOAD is on for new projects** when the Rytm can take it; the first time, the PROJECT page opens with a notice (NO keeps the Rytm's own effects). The default and the notice were tried on a unit with a release candidate; the rest is in testing. The Rytm's own effects stay muted for 2 to 4 seconds when they come back, and a ringing tail can sound once.
+- **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi works with older Rytm firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Going back to 0.5.3 can lose SEND FX locks set with 0.6.0 (not tested).
+- **A kit takes LFO 2 rows only from its own file;** rows set only on a project's default LFO file no longer play.
+- **QUICK PERF locks on the SEND FX values are refused;** scene locks play (emulator only so far).
+- **Not tried on a unit:** the XY page's second finger, the scene locks on the SEND FX values, and the fix for page lights that stayed lit after a poly track (its cause was not reproduced).
+- **The looper is not in 0.6.0.** The 0.5.3 items below still apply.
 
 ## New in 0.5.3
 

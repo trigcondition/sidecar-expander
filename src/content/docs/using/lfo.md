@@ -1,6 +1,6 @@
 ---
 title: LFOs
-description: "The Sidecar's 26 LFOs (A and B on every Rytm track): targets on the voices, the send effects, the insert chains, the OUT route and the master (Sidecar targets only in 0.5.0: the Rytm's own parameters are coming in a later version); the target list; the LFO page on the Rytm (UP + LFO) and the DESIGN wave."
+description: "The four LFO pages behind the Rytm's LFO key (the Rytm's own LFO, LFO 2 with FX OFFLOAD, and the Sidecar's two LFOs), and the Sidecar's 26 LFOs (A and B on every Rytm track): targets on the voices, the send effects, the insert chains, the OUT route and the master, own track and LINK, fade, the target list and the DESIGN wave."
 sidebar:
   order: 3
 ---
@@ -13,6 +13,8 @@ The Sidecar has its own LFOs: **26** on the Sidecar (Pi), **4** on the Sidecar M
 
 - **A and B** aim at the Sidecar's own targets only: the voices, the send effects, the inserts, the master, the sends and the OUT routes. In 0.5.0 no LFO can move the Rytm's own parameters ([below](#lfos-on-the-rytms-parameters-later)).
 - The **Sidecar Mini keeps its 4 LFOs**, numbered 1 to 4 as before.
+
+**The LFO key has four pages on a track in 0.6.0.** Only the first is the Rytm's own LFO; **LFO 2** belongs to [FX OFFLOAD](/sidecar-expander/using/fx-offload/); the last two are the Sidecar's LFOs from this page ([The LFO key's pages](#the-lfo-keys-pages)).
 
 Since 0.3.0 they follow the Rytm's kit **SAVE** and **RELOAD** (YES + KIT / NO + KIT, or the KIT menu), the way poly patterns follow pattern SAVE and RELOAD: change an LFO, reload the kit, and the saved LFO comes back ([Saving and reloading](/sidecar-expander/using/key-combinations/#saving-and-reloading-the-rytms-own-keys)).
 
@@ -45,13 +47,58 @@ Two LFOs on one parameter add up. Selectors that are read only at a trig (6-OP F
 - **Retrig:** FREE, TRIG (the target's trig) or PLAY (the Rytm's start).
 - **Depth:** -64 to +63 steps around the Rytm's value; negative inverts the wave.
 
-## The LFO page on the Rytm
+## The LFO key's pages
 
-Hold **UP** and press **LFO** to open the remote pages straight on the LFO page, or pick LFO in the SIDECAR MENU (UP + YES, then YES).
+Press the Rytm's **LFO** key on a track (a sound track or the FX track). Each press steps to the next page. After the last page it is the Rytm's own again.
 
-- **UP + LFO shows the selected track's two LFOs** (A and B) in 0.5.0. **LEFT / RIGHT** go between A and B (the same as knob A). **FUNC + A** steps to another track and the page stays there until the Rytm selects a track again. The FX track's pair is reached with FUNC + A.
-- **The page replaces the Rytm's page** like SRC: no page dots and no siblings. In the design view LEFT / RIGHT step the design step. Leave with **NO** (from the design view, NO goes to the main view first) or **UP + LFO** again; leaving drops the design view.
-- **Main view:** the wave over one cycle with a dot at the phase. A **LFO** (which one), B **TGT** (the [target list](#the-target-list-050), with I1..I8, B1..B3 and O1..O8 since 0.3), C **PAR** (by name), D **DEP**, E **WAVE**, F **RATE** (FUNC: steps of 8), G **SYNC** (FREE / CLK), H **TRIG** (FREE / TRIG / PLAY).
+| Press | Title on the Rytm | What it is | Runs |
+|---|---|---|---|
+| 1 | **LFO** | the Rytm's own LFO of the track: LFO 1 | always |
+| 2 | **LFO 2** | a second Rytm-style LFO, with the same knobs and destinations as the stock one | only with [FX OFFLOAD](/sidecar-expander/using/fx-offload/) on |
+| 3 | **SIDECAR LFO 1** | the track's first Sidecar LFO (A in the files) | always |
+| 4 | **SIDECAR LFO 2** | the track's second Sidecar LFO (B in the files) | always |
+
+Pages 2 to 4 are new in 0.6.0. Coming back to the LFO key from another page always starts on the Rytm's own LFO. Leave a page with another page key.
+
+- **The Rytm's own LFO (page 1)** is the stock page. Nothing changes there.
+- **LFO 2 (page 2)** looks and works like the stock LFO page: MUL, WAV, MOD, DST, SPD, FAD, SPH and DEP. DST lists the same destinations as the stock LFO on that track (the synth, sample, filter and amp words, the delay and reverb sends, and on the FX track the delay, reverb, distortion and compressor), or None. LFO 2 **runs only while FX OFFLOAD is on**: [the Rytm's FX gate has to be closed](/sidecar-expander/using/fx-offload/#lfo-2-needs-fx-offload). With FX OFFLOAD off the page still shows and saves, and LFO 2 does nothing. It is saved with the kit, and the Sidecar sends it to the Rytm. It has no p-locks, scenes or PERF.
+- **The Sidecar LFOs (pages 3 and 4)** are the LFOs of the rest of this page: they move the Sidecar's own parameters. They need no FX OFFLOAD.
+
+With the Rytm firmware and the Sidecar of 0.6.0 and later, **the LFO key is the only way in**: UP + LFO is no shortcut any more. Older Rytm firmware has one LFO page and keeps UP + LFO.
+
+### The names, in each place
+
+The screens do not use one set of names yet.
+
+| Place | Rytm's own | LFO 2 | Sidecar LFOs |
+|---|---|---|---|
+| The Rytm's screen | LFO | LFO 2 | SIDECAR LFO 1, SIDECAR LFO 2 |
+| The web page, Voices > Modulation | (not shown) | Rytm LFO 2 | T3 LFO 1, T3 LFO 2 (a track's pair) |
+| Files and the console (`lfo=`) | (not shown) | `lf2=T3:...` | `T3A`, `T3B` |
+
+The web page's **Rytm LFO 2** card sits under the track's pair. A line on it names the rows that run, for example `LFO 2 active on T1 (VOL), FX (MIX)`, or says that rows are saved and run only with FX OFFLOAD on. The Rytm's own LFO 1 is not on the web page.
+
+### LFO 2 on the console
+
+`lf2` prints which tracks have an LFO 2 running. `lf2=T1` and `lf2=FX` print the rows of that track. `lf2=T1:dep:-30` sets a field (MUL, WAV, MOD, DST, SPD, FAD, SPH or DEP), and `lf2=T1:off` switches the track's LFO 2 off (its DST becomes None). The black box lists each active row at a kit load and when the gate closes.
+
+A kit takes its LFO 2 rows only from its own file, not from the project's default LFO file: [LFO 2 and your kits](/sidecar-expander/using/fx-offload/#lfo-2-and-your-kits).
+
+### Own track and LINK (0.6.0)
+
+A track's two Sidecar LFOs take **the track's own targets** by default: its Sidecar voice, the voice's inserts and OUT route, its sends. **LINK** gives them every target again. Set it with **FUNC + H** on the Sidecar LFO page, with the **Link to all tracks** box in the track's header on the web page, or `lfo=T3:link:1` on the console. LINK is saved per kit. Turning it off is refused while an LFO of the track is on another track's target.
+
+### Fade (0.6.0)
+
+Knob A of the Sidecar LFO page is **FADE**, -64 to +63 as on the Rytm's own LFO: negative fades the depth in, positive fades it out, 0 is off. Use TRIG or PLAY to restart the fade (FREE starts it only when you edit it or load the kit).
+
+## The Sidecar LFO page on the Rytm
+
+The Sidecar's two LFOs are pages 3 and 4 of the [LFO key](#the-lfo-keys-pages). On Rytm firmware before 0.6.0, hold **UP** and press **LFO** to open the page. The SIDECAR MENU's LFO row (UP + YES, then YES) opens it too.
+
+- **The LFO key shows the selected track's LFO**: page 3 is its first, page 4 its second. The page follows the track you select on the Rytm. With the Rytm's older firmware, **LEFT / RIGHT** go between the two and **FUNC + A** steps to another track.
+- **The page replaces the Rytm's page** like SRC: no page dots and no siblings. In the design view LEFT / RIGHT step the design step. The footer says `YES: DESIGN  LFO: NEXT`. Leave with the LFO key (it steps on) or another page key; from the design view, NO goes to the main view first.
+- **Main view:** the wave over one cycle with a dot at the phase. A **FADE** (0.6.0; knob A was the LFO's number before), B **TGT** (the [target list](#the-target-list-050), with I1..I8, B1..B3 and O1..O8 since 0.3), C **PAR** (by name), D **DEP**, E **WAVE**, F **RATE** (FUNC: steps of 8), G **SYNC** (FREE / CLK), H **TRIG** (FREE / TRIG / PLAY). FUNC + H is LINK.
 - **YES** opens the **design view**: the 16 steps with the playhead. The trig keys **T1..T16** pick a step, B sets its value, C its shape, D applies a preset. YES or NO goes back.
 
 ![The LFO page: LFO 1 on voice 3's TIM, a sine synced to 1/8, retrig on the trig](../../../assets/rytm/remote-lfo.png)

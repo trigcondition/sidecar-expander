@@ -1,6 +1,6 @@
 ---
 title: "Start here: Analog Four MKII"
-description: "Everything for a Sidecar with an Analog Four MKII on one page: which versions to use (the A4 firmware a4-sa12 with Sidecar 0.5.3 on the Pi), patching and flashing the A4, connecting, picking a machine, the Sidecar's pages, what has been tested where, the limits and going back to stock."
+description: "Everything for a Sidecar with an Analog Four MKII on one page: which versions to use (the A4 firmware a4-sa12 with Sidecar 0.5.3 or 0.6.0 on the Pi), patching and flashing the A4, connecting, picking a machine, the Sidecar's pages, what has been tested where, the limits and going back to stock."
 sidebar:
   order: 1.5
 ---
@@ -15,9 +15,9 @@ This page is the whole route for an A4. The full reference for the pages and kno
 |---|---|---|
 | The A4 | Analog Four **MKII** on **OS 1.56** | Above 1.56 this would be a downgrade: stop |
 | The A4 firmware | **a4-sa12** (A4 mod 0.12), built on our [patcher](/sidecar-expander/patcher/) | The only A4 build. It has not changed since Sidecar 0.4.0: every Sidecar from 0.4.0 on uses the same one |
-| The Sidecar (Pi) | **The latest release, 0.5.3** | On a Pi 5 or a Pi 4B. The same card and the same updates as for a Rytm |
+| The Sidecar (Pi) | **0.5.3 or the latest release, 0.6.0** | On a Pi 5 or a Pi 4B. The same card and the same updates as for a Rytm |
 
-**Why 0.5.3 and not 0.4.0:** 0.4.0 is the version that has run with an A4 on hardware. For 0.5.3 we ran the whole A4 test set again in the emulator (the A4's own firmware with the Sidecar 0.5.3 engine): every check passed, nothing in the A4 session changed, and none of the Rytm-only features of 0.5.x reaches the A4. So use the latest Sidecar, with the one difference below in mind. Already on 0.4.0 with an A4 that works? It is fine to stay there, or to update with the [web update](/sidecar-expander/getting-started/upgrading/).
+**Why 0.5.3 or 0.6.0, not only 0.4.0:** 0.4.0 is the version that has run with an A4 on hardware. For 0.5.3 we ran the whole A4 test set again in the emulator (the A4's own firmware with the Sidecar 0.5.3 engine): every check passed, nothing in the A4 session changed, and none of the Rytm-only features of 0.5.x reaches the A4. **0.6.0** has had a smaller emulator run (a 0.6.0 build with the A4's firmware: the end-to-end test and 86 checks of the Sidecar pages, link, octave, unplug and restart passed, and the Rytm-only messages of 0.6.0, such as FX OFFLOAD, are stopped before the A4); it has not been run with an A4 itself. Either works as far as we know; use the version you want for the Rytm side, with the one difference below in mind. Already on 0.4.0 with an A4 that works? It is fine to stay there, or to update with the [web update](/sidecar-expander/getting-started/upgrading/).
 
 **One difference since 0.5.0: the machines are about 9 dB quieter.** 0.5.0 lowered every Sidecar voice by about 9 dB and added a soft limit at the top, for the Rytm. It applies to the A4 too: a machine reaches the A4's voice about 9 dB lower than on 0.4.0. Turn the machine's level or the A4's amp up to match. We may raise it again for the A4 in a later release.
 
@@ -67,7 +67,7 @@ While a Sidecar is connected, UP and DOWN don't change the keyboard's octave on 
 
 ## What has been tested where
 
-| | real A4, Sidecar 0.4.0 | emulator, Sidecar 0.4.0 | emulator, Sidecar 0.5.3 |
+| | real A4, Sidecar 0.4.0 | emulator, Sidecar 0.4.0 | emulator, Sidecar 0.5.3 and 0.6.0 |
 |---|---|---|---|
 | Overbridge stream, machine through filter, drive and FX | Yes, 0 underruns, Pi 5 and Pi 4 | Yes | Yes (about 9 dB lower, see above) |
 | First start into `/.a4` | Yes | Yes | Yes |
@@ -80,6 +80,8 @@ While a Sidecar is connected, UP and DOWN don't change the keyboard's octave on 
 | UP + YES, the Sidecar's pages and MENU, the octave left alone | Yes | Yes | Yes |
 | None of the Rytm-only messages reach the A4 | Yes | Yes | Yes |
 | Going back to stock | Not on record | Rehearsed, no machine set | Same A4 firmware as 0.4.0 |
+
+The full test set ran on 0.5.3; for 0.6.0 the chords, MCH, OS2 and locks rows rest on the end-to-end test, the rest on the 86 checks. Neither ran on an A4 itself.
 
 Not tried anywhere: a computer in Overbridge with a machine set, so keep every sound OFF for computer sessions. Tried it on hardware with 0.5.3? Tell us on [Discord](/sidecar-expander/about/community/); the table grows with your reports.
 

@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: What comes in 0.6.0, what is planned after it, and what each release brought. No dates.
+description: What is planned after 0.6.0 and what each release brought. No dates.
 tableOfContents: true
 ---
 
@@ -10,20 +10,15 @@ This roadmap has no dates on purpose. Items move up when they are ready and test
 The [Sidecar roadmap board](https://github.com/users/trigcondition/projects/1) on GitHub shows what is planned, in progress and in testing right now. Comment or 👍 on an item to tell us what matters to you.
 :::
 
-## Next: 0.6.0
-
-Being built and tested now. The theme is **a lean Rytm**: more headroom on the Rytm, so heavy projects with Sidecar machines run as smoothly as stock, and room for what comes after.
-
-- **A lighter Rytm firmware.** Less work in every audio block, with the sound kept bit for bit the same: unused code paths trimmed, parameter work skipped while nothing moves, and the busiest audio code kept in the fast cache.
-- **A built-in load meter.** The web page shows how hard the Rytm is working (average and worst audio block, per state), with a "copy my numbers" button for reports. It measures only while you look.
-- **The Pi takes over work from the Rytm.** Sample playback first, so heavy sample projects lean on the Pi instead of the Rytm; the Rytm's delay and reverb follow, recreated to sound the same.
-- **Sidecar LFOs in the Rytm's own LFO menu.** Press LFO again to reach the track's two Sidecar LFOs, and LFO targets on the track's own channel by default (a per-track setting links them to all channels).
-- **Sidecar parameters that look like stock dials** on the Rytm's pages, including p-locked values.
-- **Fix:** a sample uploaded or recorded while the Sidecar runs plays on a SAMPLER track at once (it showed EMPTY SLOT until a restart).
-
 ## After 0.6.0
 
 Planned, in no fixed order.
+
+### The Pi takes over more from the Rytm
+
+- **Sample offload:** the Pi plays the Rytm's samples, so heavy sample projects lean on the Pi. FX OFFLOAD came first (0.6.0).
+- **Sidecar parameters that look like stock dials** on the Rytm's pages, including p-locked values.
+- **QUICK PERF locks on the SEND FX values** (SFX1, SFX2, P2..P5). Scene locks play in 0.6.0.
 
 ### Sounds and machines
 
@@ -70,6 +65,16 @@ Planned, in no fixed order.
 
 - **The next Elektron boxes:** Digitakt mk1, Digitone, Digitakt II, Digitone II, Octatrack.
 - **More for the Analog Four MKII:** sample machines, the looper, scenes, sequencer locks, and the A4 and the Rytm on one Sidecar at once.
+
+## Released: 0.6.0
+([Release notes](/sidecar-expander/release-notes/#sidecar-060)) A leaner Rytm, with the Rytm firmware 0.6.0 (OS 1.74 only):
+
+- **[FX OFFLOAD](/sidecar-expander/using/fx-offload/):** the Pi plays the Rytm's delay and reverb. On by default for new projects, with a one-time question on the Rytm.
+- **LFO 2:** a second Rytm-style LFO per track on the LFO key ([The LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages)); it runs with FX OFFLOAD.
+- **A lighter Rytm firmware** and a **load meter** on the web page ([Rytm load](/sidecar-expander/using/web-ui/#rytm-load)).
+- **SEND FX 1 and 2 lock on their own,** and scene locks on them play ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
+- **On the Pi:** slower knobs, the Rytm's pattern in the bottom bar, two fingers on the XY page, a fix for a 4 GB Pi 5 that restarted.
+- **Fix:** page lights that stayed lit after you left a poly track.
 
 ## Released: 0.5.3
 ([Release notes](/sidecar-expander/release-notes/#sidecar-053)) A fixes release, with the Rytm firmware 0.5.3 (OS 1.74 only):
