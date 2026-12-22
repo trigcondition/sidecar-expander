@@ -38,7 +38,7 @@ The Rytm firmware 0.6.0 is 0.5.3 on a leaner base, plus:
 
 | Part | File |
 |---|---|
-| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `d09e1c843301777d955d03cb855feaf9e11f0ee2db540b9b36db2cdffd8e0094`, 12,572,577 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `79d1de60b94bff6993646450b25b152d38a45fedfaff3f2ac8afa4000d4db5a6`, 12,572,579 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
 | SD card images, card files, release zip | named like 0.5.3's, with 0.6.0; each with its `.sha256` on the release page |
 | Rytm firmware, OS 1.74 only | the build `rel0-6-0-os1.74` in the [web flasher](https://trigcondition.github.io/sidecar-expander/patcher/) (the file it builds, version 1.74: `4873c7b2fe878cd6679d3f6ec806647e19aa6995be21d8f8c1a456890053a3f4`; if yours differs, do not flash it) |
 | Checksums | `SHA256SUMS` on each release page |
