@@ -35,7 +35,7 @@ The Rytm firmware 0.6.0 is 0.5.3 on a leaner base, plus:
 - **Update both.** Pi 0.6.0 with Rytm 0.6.0 is the tested pair. The Pi 0.6.0 works with a Rytm that still has older firmware, without FX OFFLOAD (the Rytm page says NEEDS A NEWER RYTM BUILD), LFO 2 and the load meter. A Rytm 0.6.0 on an older Pi was not tested.
 - **FX OFFLOAD is on for new projects.** If you would rather keep the Rytm's own effects, answer NO to the notice, or switch it off on the PROJECT page.
 - **Not in 0.6.0:** the Pi playing the Rytm's samples (sample offload), LFOs on the Rytm's own sound parameters, Sidecar dials that look like stock dials, and QUICK PERF locks on the SEND FX values. They are on the [roadmap](/sidecar-expander/roadmap/).
-- **Tried on a unit** (a release candidate of this Pi): the FX OFFLOAD default and its notice, and the slower knobs. **Not tried on a unit:** the XY page's second finger, the scene locks on the SEND FX values and the poly lights fix. The Rytm suite results for the final Rytm build: [confirm].
+- **Tried on a unit** (a release candidate of this Pi): the FX OFFLOAD default and its notice, and the slower knobs. **Not tried on a unit:** the XY page's second finger, the scene locks on the SEND FX values and the poly lights fix. The final Rytm build passed the emulator test suites, apart from the failures known from earlier builds, and four flash rehearsals in the emulator.
 
 | Part | File |
 |---|---|
