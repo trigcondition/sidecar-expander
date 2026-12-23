@@ -160,4 +160,4 @@ Use the **Tester report** form under [Issues](https://github.com/trigcondition/s
 - **The log:** `http://sidecar.local/log`, also open without pairing. It holds about the last 25 seconds: save it soon after the problem.
 - **After a crash or a dropped Rytm link:** the black box from the card ([above](#the-black-box)).
 - **After a restart by itself:** `/.rytm/prevboot.txt` from the card ([above](#after-an-unexpected-restart)).
-- **If the Rytm's screen froze:** the Rytm firmware 0.3.0 reports where its screen got stuck. The Sidecar's log then has a line with `FREEZE PROBE`: save the log at once.
+- **If the Rytm's screen froze:** the Rytm firmware reports where its screen got stuck (from 0.6.0 with the place and who called it). The Sidecar's log then has a line with `FREEZE PROBE`: save the log at once, and the black box. Leave the Rytm on until you have them. If the Rytm's MIDI OUT socket was in use (OUTPUT TO with MIDI, CLOCK SEND and TRANSPORT SEND on), see [the MIDI OUT fault](/sidecar-expander/release-notes/#the-midi-out-fault-and-its-fix); on a version before 0.6.0, OUTPUT TO on USB avoids it if you do not use MIDI OUT.

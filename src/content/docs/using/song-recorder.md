@@ -18,7 +18,7 @@ The SONG pages say what is missing (`! ENCODER DEST INT, OUTPUT CH AUTO`); **CFG
 
 ## Record
 
-1. **Arm:** the touchscreen's **SONG** page, **ARM**; or the Rytm's remote **SONG** page, **T1**. Arming reads the Rytm's start state (working kit, pattern, settings).
+1. **Arm:** the touchscreen's **SONG** page, **ARM**; or the Rytm's remote **SONG** page, **T1**. Arming reads the Rytm's start state (working kit, pattern, settings). If you load another project after arming, the arm ends (`another project: ARM again`): arm again in the new project. <span class="sc-test">in testing</span>
 2. Press **PLAY** on the Rytm and perform. **T3** drops a marker.
 3. **STOP** on the Rytm ends the take: `/.rytm/songs/<project>/take-NNN.json`. A take cut by a power loss is recovered the next time the Rytm names that project.
 

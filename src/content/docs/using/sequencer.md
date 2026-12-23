@@ -285,9 +285,9 @@ In the BANK menu you can copy, paste and clear a pattern without going to it: ho
 
 ### While a project loads
 
-When you pick another project, the Rytm is already on the new one while the Sidecar is still loading it, and a rename or a slot question on the PROJECT page can keep the old project there for up to 2 minutes. In that time the Sidecar refuses edits to the poly tracks, so they cannot land in the old project:
+When you pick another project, the Rytm is already on the new one while the Sidecar is still loading it, and a rename or a slot question on the PROJECT page can keep the old project there for up to 2 minutes. In that time the Sidecar refuses edits to the poly tracks, so they cannot land in the old project (the Sidecar's other settings are refused too: see [While a project loads](/sidecar-expander/using/projects-bundles/#while-a-project-loads)):
 
-- It refuses the Rytm's own copy, paste, clear and undo, your edits on the Sidecar's screens, live recording and the POLY CONFIG settings. The bottom bar says why: `PROJECT LOADING`, `ANSWER THE PROJECT PAGE` (a question is open on the PROJECT page) or `PROJECT CHANGING: TRY AGAIN` (the project's files are being moved or switched).
+- It refuses the Rytm's own copy, paste, clear and undo, your edits on the Sidecar's screens, live recording and the POLY CONFIG settings. The bottom bar says why (the Rytm's screen shows the same line on its other pages): `PROJECT LOADING`, `ANSWER THE PROJECT PAGE` (a question is open on the PROJECT page) or `PROJECT CHANGING: TRY AGAIN` (the project's files are being moved or switched).
 - A pattern copy (the Rytm's COPY) made while the project loads is not refused: it is taken once the project has loaded. With a question open or a switch under way it is refused too.
 - A note undo says `PROJECT LOADING`, and so does the question about keeping notes (`PROJECT LOADING: NOTES KEPT`).
 - The refusal asks again each time, so it ends by itself when the load ends, the question is answered or it times out.
