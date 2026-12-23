@@ -68,6 +68,7 @@ Full steps: [Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgr
 
 ### Known issues (still open)
 
+- **One SD card for each Rytm.** The Sidecar cannot tell two Rytms apart yet: a project in the same slot on another Rytm uses the same Sidecar data.
 - The looper is not in this release (no LOOP page; a `loop.txt` on the card is left alone). The LFO and MIDI-learn target lists still show LOOP:BAL and LOOP:LEV: they do nothing.
 - After a rollback to an older Sidecar build the LFOs show OFF (going back to 0.5.0 brings them back).
 - The CHOP editor's audition ignores GATE (trigs and pads obey it).

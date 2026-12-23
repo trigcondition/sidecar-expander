@@ -26,6 +26,8 @@ The two images differ only in the HDMI mode in `config.txt`. The Pi 5 scales the
 
 ## Make the SD card
 
+**Use one SD card for each Rytm.** The Sidecar cannot tell two Rytms apart yet ([why](/sidecar-expander/using/projects-bundles/#projects-belong-to-the-rytms-slot)).
+
 **The easiest way (from Sidecar 0.5.0): write the SD card image with Raspberry Pi Imager.** The release has a ready card image for each screen size: `sidecar-0.6.0-sd-800x480.img.zip` (an 800x480 HDMI display, a DSI display or none) and `sidecar-0.6.0-sd-1024x600.img.zip` (a 1024x600 HDMI display). One image boots both the Pi 4B and the Pi 5. Both are also in the release zip `sidecar-0.6.0.zip`. Use a microSD card of 4 GB or more: its contents are replaced, and nothing has to be formatted first.
 
 1. **Download** the image for your screen size from the release, and check it against its `.sha256`. Do not unzip it.

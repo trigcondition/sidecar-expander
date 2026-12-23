@@ -13,6 +13,8 @@ The Sidecar keeps each project's own files on its card: the poly tracks, the POO
 
 The Rytm has 128 project slots. The Sidecar files each project under its slot number, not its name.
 
+**The Sidecar cannot tell two Rytms apart yet.** It files a project under its slot number only, with nothing that names the unit. A project in the same slot on another Rytm would use the same Sidecar data. Use one SD card for each Rytm.
+
 | On the Rytm | What happens to the Sidecar's files |
 |---|---|
 | **RENAME** a project | nothing: the files stay with the slot |
@@ -156,6 +158,7 @@ After the import the page says where it went: `IMPORTED TO SLOT 005`.
 ## Limitations
 
 - Sidecar (Pi) only.
+- One SD card for each Rytm: the Sidecar cannot tell two Rytms apart yet, so the same slot on another Rytm uses the same Sidecar data.
 - Export to a USB stick is off in 0.3.0.
 - The project list's size counts the project's Sidecar files only, not the samples it uses.
 - The Rytm project file is taken from the card's `/Bundles/Rytm` only.
