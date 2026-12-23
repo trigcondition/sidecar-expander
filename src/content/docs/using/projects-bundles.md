@@ -41,6 +41,8 @@ NO: ANOTHER SLOT MAY
 
 If a slot's name changes without the Rytm saying why, the PROJECT page asks `SLOT 005: A NEW NAME ... KEEP ITS SIDECAR FILES?`: **YES** keeps them, **NO** moves them to the trash.
 
+If you renamed the project on the Rytm while the Sidecar was off, and it was the last project in use, the Sidecar asks the same question once at power-on (the same happens if another project now sits in that slot). **YES** keeps the Sidecar files for that slot: nothing is lost. **NO** moves them to the trash. Nothing moves before you answer, edits are refused until you do, and with no answer in 2 minutes the files are kept and it asks again next time. <span class="sc-test">in testing</span>
+
 ## The project trash
 
 A cleared or deleted project's Sidecar files go to the **trash**. It keeps the newest **64** entries; when a 65th comes, the oldest is removed for good. Samples are never in the trash: they stay on the card.
