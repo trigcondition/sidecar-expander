@@ -14,14 +14,14 @@
       }
     },
     {
-      "tag": "rel0-6-0-rc3-os1.74",
-      "title": "rel0-6-0-rc3-os1.74: Sidecar 0.6.0-rc3 mods, OS 1.74 (TEST build, not released yet)",
-      "description": "A TEST build of the Rytm firmware 0.6.0-rc3 (a release candidate), for OS 1.74 only, for testers: it is not released yet and not the recommended build (that is rel0-5-3-os1.74). Drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). Back up every project first. Recovery is the stock OS file. The same file elekloader builds from core-0.23.elemod + rytm-sidecar-0.6.0-rc3-os1.74.elemod with version 1.74 (sha256 b846ad98...781b5). Goes with Sidecar 0.6.0-rc3 on the Pi.",
+      "tag": "rel0-6-0-os1.74",
+      "title": "rel0-6-0-os1.74: Sidecar 0.6.0 mods, OS 1.74 (TEST build, not released yet)",
+      "description": "A TEST build of the Rytm firmware 0.6.0, for OS 1.74 only, for testers: it is not released yet and not the recommended build (that is rel0-5-3-os1.74). Drop the stock Analog-Rytm_MKII_OS1.74.syx (a Rytm on OS 1.73 needs Elektron's OS 1.74 first). Back up every project first: going back to an older version loses scene locks and PERF depths on the Sidecar's own parameters. Recovery is the stock OS file. The same file elekloader builds from core-0.23.elemod + rytm-sidecar-0.6.0-os1.74.elemod with version 1.74 (sha256 fc82626a...082da). Goes with Sidecar 0.6.0 (78a13bd) on the Pi.",
       "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
-      "built": "Analog-Rytm_MKII_OS1.74_rel0-6-0-rc3.syx",
+      "built": "Analog-Rytm_MKII_OS1.74_rel0-6-0.syx",
       "elemods": {
         "core-0.23.elemod": "b779f4e8fe4b42e6ab63771b91ba6d92c6447be2d196462de4c5dc576839eeff",
-        "rytm-sidecar-0.6.0-rc3-os1.74.elemod": "ffe935fc4f3501861ddbaa5060a69ae3bd356cca0e4c6d660dc0698af56ad791"
+        "rytm-sidecar-0.6.0-os1.74.elemod": "e8f569ca98fb5a5b43024a06aab964b7e6d3e9f38533315e86368fef09427e65"
       }
     },
     {
