@@ -33,7 +33,7 @@ The result is bit-identical to the elekloader build we tested ([below](#advanced
 
 | Build | Saved file | SHA-256 |
 |---|---|---|
-| `rel0-6-0-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-6-0.syx` | `{{TODO-HASH rel0-6-0-os1.74 .syx sha256}}` |
+| `rel0-6-0-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-6-0.syx` | `fc82626a0544a685c56b8742d8a3a5b4afde6ca77a91bc3cfda6d8f9ce9082da` |
 | `rel0-5-3-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-3.syx` | `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7` |
 | `rel0-5-2-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` | `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966` |
 | `rel0-5-1-1-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx` | `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c` |
