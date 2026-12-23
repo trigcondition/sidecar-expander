@@ -280,8 +280,8 @@ In the BANK menu you can copy, paste and clear a pattern without going to it: ho
 
 - **Copy and paste.** The Sidecar follows them on the other pattern's own saved steps. The pattern you are in, its playing and its undo are not touched. A paste to several patterns is written to the card one pattern at a time.
 - **No undo.** The Rytm has no undo for a BANK edit, and the Sidecar has none either. A BANK edit of a pattern also ends an older undo of that same pattern, so old steps cannot come back onto the new ones.
-- **The Rytm reports 8 pastes at most at a time.** If you paste to more than 8 patterns in one go, the Sidecar misses the rest. Paste to 8 or fewer, then paste again.
-- **Clear is not followed.** The Rytm firmware 0.6.0 does not say which pattern it cleared, so the Sidecar does nothing. The poly tracks of that pattern stay, and the bottom bar says `POLY TRACKS NOT CLEARED`. Clear the pattern with FUNC + PLAY, in the pattern itself. (Before 0.6.0 the Sidecar could clear the poly tracks of the pattern you were in instead: that is fixed.)
+- **Up to 16 patterns at once.** The Rytm firmware 0.6.0 reports every target of one BANK paste or clear (up to the 16 trig keys), and the Sidecar writes them one by one.
+- **Clear is followed.** The Rytm firmware 0.6.0 says which pattern a BANK clear cleared, and the Sidecar clears the poly tracks of that pattern, not of the one you are in. FUNC + PLAY clears the pattern you are in, as before. (Before 0.6.0 the Sidecar cleared the poly tracks of the pattern you were in instead: that is fixed.) The Rytm does not report the clear it makes while it builds a +Drive; the Sidecar does nothing then.
 
 ### While a project loads
 
@@ -414,7 +414,7 @@ Trig held + FUNC + RECORD / STOP / PLAY, from the 0.3 test builds, still works. 
 - The files belong to the Rytm's project slot. A rename needs nothing; SAVE AS and copy / paste of a project take them along ([Projects by slot](/sidecar-expander/using/projects-bundles/#projects-belong-to-the-rytms-slot)).
 - The SEQ page's playhead moves at most 4 times a second, to keep the Rytm's UI responsive.
 - First hardware use on a Pi 4. Nothing is confirmed on a Pi 5 yet.
-- **BANK menu edits** (see [above](#bank-menu-copy-paste-and-clear-another-pattern)): clear is not followed, more than 8 pastes at once are missed, and there is no undo.
+- **BANK menu edits** (see [above](#bank-menu-copy-paste-and-clear-another-pattern)) have no undo.
 - **Edits made while a project loads are refused**, not kept for the new project (a pattern copy is the one exception).
 
 ## More sequencer pages: direction, speed, scale, random, ratchets, slides, FX column
