@@ -75,6 +75,7 @@ Full steps: [Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgr
 - SONG Restore still uses the old write: a fill that a SONG Restore removed comes back after a power-off.
 - The Pi's own touchscreen on an A4 still shows Rytm pages ([Analog Four](/sidecar-expander/getting-started/analog-four/)).
 - The FX OFFLOAD notice opens the PROJECT page by itself when a project loads; if the Rytm's remote page is not live then, the question waits on the PROJECT page.
+- When the Sidecar's sample memory is full, the first hit of a sample that is not in memory yet can come a few milliseconds late, together with the other trigs of that moment; with thousands of very short samples loaded it can be more. (estimated, not measured on a unit)
 
 ## Sidecar 0.5.3
 
