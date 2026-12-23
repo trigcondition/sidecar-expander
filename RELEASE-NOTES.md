@@ -71,8 +71,8 @@ What we know, and how sure we are:
 
 | Part | File |
 |---|---|
-| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `2ccad4aa5dcf7dd208a741549461086f8d8d7da2aeeb5fdd57360f0925a996fd`, 12705218 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
-| SD card images, card files, release zip | named like 0.5.3's, with 0.6.0; each with its `.sha256` on the release page |
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `4e02ec1b5ba1701296bafa7717bfe8139f048d7dd9dc06f753d58159a7241e0c`, 12705445 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| SD card images, card files, release zip | `sidecar-0.6.0-sd-800x480.img.zip` (`09342ef2...e27592`) and `sidecar-0.6.0-sd-1024x600.img.zip` (`a1619ea5...18333c`), each with its `.sha256`; the release zip `sidecar-0.6.0.zip` (`5d7d7403...681b60`); the starter zip `sidecar-0.6.0-starter.zip` (`1262cc67...4fd071`); the card files `sidecar-pi-sd-0.6.0-78a13bd-800x480.zip` (`d93d7892...c6304c`) and `sidecar-pi-sd-0.6.0-78a13bd-1024x600.zip` (`06a516b9...c74112`), each with its `.sha256`; `sidecar-pi-plugins-0.6.0.zip` (`d28a31ca...ae6413`) and `sidecar-content-0.6.0.zip` (`cd7665f4...991753`). Built from Pi commit 78a13bd |
 | Rytm firmware, OS 1.74 only | the build `rel0-6-0-os1.74` in the [web flasher](https://trigcondition.github.io/sidecar-expander/patcher/) (the file it builds, version 1.74: `fc82626a0544a685c56b8742d8a3a5b4afde6ca77a91bc3cfda6d8f9ce9082da`; if yours differs, do not flash it) |
 | Checksums | `SHA256SUMS` on each release page |
 
