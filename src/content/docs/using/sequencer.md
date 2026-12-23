@@ -276,7 +276,7 @@ Paste on another pattern: select it (BANK + trig), then paste, as on the Rytm. P
 
 <span class="sc-test">in testing</span> (0.6.0; the Pi's half is tested on the Mac, the Rytm's half in the emulator, and the two have not been tried together on a unit)
 
-In the BANK menu you can copy, paste and clear a pattern without going to it: hold BANK, then a trig key for the pattern, then RECORD (copy), STOP (paste) or PLAY (clear).
+In the BANK menu you can copy, paste and clear a pattern without going to it: hold BANK, hold the pattern's trig key as well, and then **hold** RECORD (copy), STOP (paste) or PLAY (clear) too. The Rytm asks first (`PASTE PATTERN?`, `CLEAR 1 PATTERN?`) and does it when you keep holding the keys for about a second. A short tap does nothing. These are the Rytm's own keys.
 
 - **Copy and paste.** The Sidecar follows them on the other pattern's own saved steps. The pattern you are in, its playing and its undo are not touched. A paste to several patterns is written to the card one pattern at a time.
 - **No undo.** The Rytm has no undo for a BANK edit, and the Sidecar has none either. A BANK edit of a pattern also ends an older undo of that same pattern, so old steps cannot come back onto the new ones.
