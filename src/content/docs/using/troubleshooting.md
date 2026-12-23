@@ -76,7 +76,9 @@ You may see it as: the pairing code keeps appearing, the Sidecar freezes when th
 
 **Do not buy a cheap USB isolator.** They are too slow for the Rytm's USB connection.
 
-**Sidecar 0.6.0 fixes one related fault:** after many disconnects (about 70 to 135 on a Pi 5; a Pi 4 should get there sooner: calculated, not measured) the Pi could restart. It is fixed and tested on a Pi 5 with 1200 automatic disconnects; not yet on a Pi 4. {{TODO-CHECK Pi 4 and cable pulls}} The disconnects themselves still need one of the fixes above.
+**Sidecar 0.6.0 fixes one related fault:** after many disconnects (about 70 to 135 on a Pi 5; a Pi 4 should get there sooner: calculated, not measured) the Pi could restart. It is fixed and tested on a Pi 5 with 1200 automatic disconnects.
+
+**Cable pulls by hand, on 0.6.0.** We pulled the Rytm's USB cable on both boards, slowly and quickly: 10 times on a Pi 4 and 13 times on a Pi 5. After every pull the number of USB requests in use stayed the same, the Pi did not restart and the audio had no underruns (on the Pi 5 we also heard no clicks). The 0.5.3 Pi lost 7 to 16 requests a pull. You can watch the number: the log's link-up line reads `link up, N drops since the boot, M USB requests in use`, and the Pi writes one warning, `USB requests in use of 256: a leak`, once the count passes three quarters of the pool. The disconnects themselves still need one of the fixes above.
 
 **If it keeps happening, send a log.** Download the black box right after the problem and before you restart ([the black box](#the-black-box)), and say about when it happened and what was plugged in. Also save `http://sidecar.local/log` and `/status` ([Reporting](#reporting)). The black box has no password or pairing code in it.
 
