@@ -274,7 +274,7 @@ Paste on another pattern: select it (BANK + trig), then paste, as on the Rytm. P
 
 ### BANK menu: copy, paste and clear another pattern
 
-<span class="sc-test">in testing</span> (0.6.0; the Pi's half is tested on the Mac, the Rytm's half in the emulator, and the two have not been tried together on a unit)
+<span class="sc-ok">hardware</span> (0.6.0: copy, paste and clear of a pattern with poly tracks, tried on a Pi 5 with the final Rytm image; a paste to several patterns and the report of up to 16 targets are tested on the Mac and in the emulator)
 
 In the BANK menu you can copy, paste and clear a pattern without going to it: hold BANK, hold the pattern's trig key as well, and then **hold** RECORD (copy), STOP (paste) or PLAY (clear) too. The Rytm asks first (`PASTE PATTERN?`, `CLEAR 1 PATTERN?`) and does it when you keep holding the keys for about a second. A short tap does nothing. These are the Rytm's own keys.
 

@@ -155,7 +155,7 @@ Good to know:
 - **A kit sent as a SysEx dump leaves these depths out.** Save the project to keep them.
 - **Going back to an older OS loses them.** Scene locks and PERF depths on the Sidecar's own parameters are lost in whatever an older OS saves ([Going back](/sidecar-expander/getting-started/upgrading/#going-back)). Loading a project with an older OS, without saving, is safe.
 
-The scene locks and PERF on these values are <span class="sc-test">in testing</span>: they passed the emulator tests, and have not been tried on a unit.
+The scene locks and PERF on these values are <span class="sc-test">in testing</span>: they passed the emulator tests. Removing a PERF depth by pushing the knob was tried on a unit (<span class="sc-ok">hardware</span>); the rest has not been tried on a unit.
 
 ## The Rytm's lights and keys on the SEQ page
 

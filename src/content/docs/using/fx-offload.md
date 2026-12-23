@@ -5,7 +5,7 @@ sidebar:
   order: 2.3
 ---
 
-<span class="sc-test">in testing</span> New in 0.6.0, **on by default for new projects** (the default and its notice were tried on a unit with a release candidate; the rest of FX OFFLOAD is still in testing). It needs the Sidecar and the Rytm firmware of the same version.
+<span class="sc-ok">hardware</span> New in 0.6.0, **on by default for new projects**. Tried on a unit (a Pi 5 with the final Rytm image): the default and its notice, a restart of the Rytm, pulling the Rytm's cable (its own effects came back after 10 to 12 seconds, with no thump), delay and reverb knobs turned while the Rytm was stopped, kit loads, and the heaviest project without a dropout. Not checked on this image: the reverb decay set by a CC after a kit load. The paired tracks, the extra headroom and LFO 2 below are still <span class="sc-test">in testing</span>. It needs the Sidecar and the Rytm firmware of the same version.
 
 **FX OFFLOAD** hands the Rytm's own **delay and reverb** to the Sidecar. The Rytm stops computing them, and the Pi plays them instead, following the same settings. You set the effects on the Rytm as always: the DELAY and REVERB pages, and each track's DEL and REV sends. The Rytm gains the time it no longer spends on its effects, and some features use that time ([LFO 2](#lfo-2-needs-fx-offload)).
 
