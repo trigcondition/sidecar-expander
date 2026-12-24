@@ -137,6 +137,7 @@
       $('save').onclick = () => { const a = document.createElement('a'); a.href = url; a.download = doc.output.name; a.click(); };
       $('out-name').textContent = doc.output.name;
       $('done').hidden = false;
+      window.sidecarCount?.('patched/' + b.tag);   // that a patch was made and for which version, nothing about the file (stats.js)
       detail('Build', b.tag);
       detail('SHA-256 of the new file', sha);
       detail('SHA-256 of your stock file', doc.stock.syx_sha256);

@@ -21,6 +21,7 @@ export default defineConfig({
       components: { SiteTitle: './src/components/SiteTitle.astro' },
       // the picture and its text in a link preview (Discord, forums): every page
       head: [
+        { tag: 'script', attrs: { src: '/sidecar-expander/stats.js', defer: true } },   // visitor counts, no cookies (about/privacy)
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://trigcondition.github.io/sidecar-expander/share.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
