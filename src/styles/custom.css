@@ -28,8 +28,8 @@
   :root { --sl-text-h1: 2.75rem; --sl-text-h2: 1.875rem; --sl-text-h3: 1.4375rem; --sl-text-h4: 1.1875rem; }
 }
 
-/* the dark theme (the default), and the homepage in both themes (its drawing and screenshots are dark) */
-:root, ::backdrop, :root:root:has(.hp) {
+/* the dark theme (the default) */
+:root, ::backdrop {
   --sl-color-white: #eeedff;
   --sl-color-gray-1: #e3e1fb;
   --sl-color-gray-2: #d6d3f5;
@@ -68,40 +68,37 @@
   --sc-logo-rim: #bdb9e8; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
 }
 :root[data-theme='light'], [data-theme='light'] ::backdrop {
-  --sl-color-white: #14122e;
-  --sl-color-gray-1: #211e45;
-  --sl-color-gray-2: #2f2b58;
-  --sl-color-gray-3: #4a4678;
-  --sl-color-gray-4: #7772ab;
-  --sl-color-gray-5: #d3d0ee;
-  --sl-color-gray-6: #eae8fb;
-  --sl-color-gray-7: #f1f0fd;
-  --sl-color-black: #f8f7ff;
-  --sl-color-accent-low: #e2e0fd;
-  --sl-color-accent: #4a45d6;
-  --sl-color-accent-high: #322da8;
+  /* white, ink and neutral greys; violet and coral only as accents (no tinted grounds) */
+  --sl-color-white: #0f0e1a;
+  --sl-color-gray-1: #1c1b29;
+  --sl-color-gray-2: #2b2a38;
+  --sl-color-gray-3: #555464;
+  --sl-color-gray-4: #7b7a89;
+  --sl-color-gray-5: #dcdce2;
+  --sl-color-gray-6: #f0f0f3;
+  --sl-color-gray-7: #f7f7f9;
+  --sl-color-black: #ffffff;
+  --sl-color-accent-low: #e8e8f2;
+  --sl-color-accent: #3d37cf;
+  --sl-color-accent-high: #2a259f;
   --sl-color-text: var(--sl-color-gray-2);
-  --sl-color-text-accent: #443fcc;
+  --sl-color-text-accent: #3a34c8;
   --sl-color-text-invert: #ffffff;
-  --sl-color-bg: #f8f7ff;
-  --sl-color-bg-nav: #f1f0fd;
-  --sl-color-bg-sidebar: #f8f7ff;
-  --sl-color-bg-inline-code: #e8e6fb;
-  --sl-color-hairline-light: #d3d0ee;
-  --sl-color-hairline: #d3d0ee;
-  --sl-color-hairline-shade: #d3d0ee;
-  --sl-color-backdrop-overlay: rgb(47 43 88 / .5);
-  --sl-color-blue-low: #ebe9ff;   --sl-color-blue: #4a45d6;   --sl-color-blue-high: #322da8;
-  --sl-color-green-low: #ebe9ff;  --sl-color-green: #4a45d6;  --sl-color-green-high: #322da8;
-  --sl-color-purple-low: #f8eafe; --sl-color-purple: #a13ccb; --sl-color-purple-high: #72208f;
-  --sl-color-orange-low: #fdf1d8; --sl-color-orange: #b87400; --sl-color-orange-high: #6e4500;
-  --sl-color-red-low: #ffece7;    --sl-color-red: #c2411f;    --sl-color-red-high: #8f2c12;
-  --sc-header:
-    radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
-    radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
-    radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
-    radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
-  --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-bg-inline-code: #eeeef2;
+  --sl-color-hairline-light: #dcdce2;
+  --sl-color-hairline: #dcdce2;
+  --sl-color-hairline-shade: #dcdce2;
+  --sl-color-backdrop-overlay: rgb(15 14 26 / .5);
+  --sl-color-blue-low: #f3f3f7;   --sl-color-blue: #3d37cf;   --sl-color-blue-high: #2a259f;
+  --sl-color-green-low: #f3f3f7;  --sl-color-green: #3d37cf;  --sl-color-green-high: #2a259f;
+  --sl-color-purple-low: #f6f2f8; --sl-color-purple: #8a2fb3; --sl-color-purple-high: #661d86;
+  --sl-color-orange-low: #fbf5e6; --sl-color-orange: #b87400; --sl-color-orange-high: #6e4500;
+  --sl-color-red-low: #fbf0ec;    --sl-color-red: #c2411f;    --sl-color-red-high: #8f2c12;
+  --sc-header: radial-gradient(rgb(15 14 26 / .06) 1px, transparent 1.2px) 0 0 / 8px 8px #ffffff;
+  --sc-logo-rim: #8f8da3; --sc-logo-ring: #4a45d6; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #3d37cf;
 }
 
 /* the header: one for the homepage and the manual (logo, search and version stay where they are from page to page) */
