@@ -1,0 +1,11 @@
+---
+// One of the Rytm's own screens (128 x 64, stored at 9 pixels a dot with the display's grid), with a title and a line.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; title: string }
+const { src, alt, title } = Astro.props;
+---
+<figure class="hp-screen">
+  <Image src={src} alt={alt} format="png" loading="lazy" />
+  <figcaption><strong>{title}</strong><span><slot /></span></figcaption>
+</figure>

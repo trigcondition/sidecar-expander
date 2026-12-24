@@ -1,0 +1,21 @@
+---
+// A closer look: one large screenshot beside a heading, a few lines and a link. phone: another shot for a narrow screen.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; phone?: ImageMetadata; alt: string; label: string; title: string; href: string; more: string }
+const { src, phone, alt, label, title, href, more } = Astro.props;
+const small = phone && await getImage({ src: phone, format: 'webp' });
+const widths = [480, 720, 1024, 1440].filter((w) => w <= src.width);
+---
+<article class="hp-look">
+  <picture>
+    {small && phone && <source media="(max-width: 40rem)" srcset={small.src} type="image/webp" width={phone.width} height={phone.height} />}
+    <Image src={src} alt={alt} widths={widths} sizes="(max-width: 56rem) calc(100vw - 2.5rem), 45rem" loading="lazy" />
+  </picture>
+  <div class="hp-look-text">
+    <span class="hp-pill">{label}</span>
+    <h3>{title}</h3>
+    <p><slot /></p>
+    <a class="hp-link" href={href}>{more}</a>
+  </div>
+</article>
