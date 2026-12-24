@@ -1,0 +1,112 @@
+/* The patcher page: the site's colours, type and header (src/styles/custom.css). The fonts lie beside the page. */
+@font-face { font-family: 'Space Grotesk'; font-weight: 400 500; font-display: swap; src: url('fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
+:root {
+  color-scheme: dark;
+  --bg: #08071a; --card: #110f28; --raised: #1a1738; --line: #2c2950; --edge: #7a74b3; --text: #eeedff; --soft: #bdb9e8;
+  --violet: #9a97ff; --link: #a9a6ff; --on: #08071a; --coral: #ff7a5c; --bad: #ffb9a8; --bad-bg: #33161a; --ok-bg: #17143a;
+  --header:
+    radial-gradient(rgb(197 195 255 / .1) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(59 43 209 / .42), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(194 36 90 / .26), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(75 47 224 / .4), transparent) #08071a;
+  --sc-logo-rim: #bdb9e8; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8f7ff; --card: #ffffff; --raised: #f1f0fd; --line: #d3d0ee; --edge: #7772ab; --text: #14122e; --soft: #4a4678;
+  --violet: #4a45d6; --link: #443fcc; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #ffece7; --ok-bg: #ebe9ff;
+  --header:
+    radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
+  --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #f8f7ff; --card: #ffffff; --raised: #f1f0fd; --line: #d3d0ee; --edge: #7772ab; --text: #14122e; --soft: #4a4678;
+    --violet: #4a45d6; --link: #443fcc; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #ffece7; --ok-bg: #ebe9ff;
+    --header:
+      radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
+      radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
+      radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
+      radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
+    --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+a { color: var(--link); text-underline-offset: .17em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* the header: the site's, same height and logo */
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; padding: 0 1rem; background: var(--header); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-size: 1.1875rem; line-height: 1; font-weight: 500; letter-spacing: .28em; white-space: nowrap; }
+.logo svg { display: block; width: 2.5rem; height: auto; }
+.top nav { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); }
+.top select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--edge); border-radius: .5rem; min-height: 2.25rem; padding: 0 .4rem; }
+.embedded .top { display: none; }
+
+main { max-width: 47rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+.embedded main { padding: 1rem 1rem 1.5rem; }
+.embedded :is(h1, .sub) { display: none; }   /* the guide says it around the frame */
+h1 { margin: 0 0 .5rem; font-size: 2.125rem; line-height: 1.15; letter-spacing: -.02em; }
+.sub { margin: 0 0 2rem; color: var(--soft); text-wrap: pretty; }
+
+/* the steps: the current one stands out, one to do is dim and its buttons are off */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; }
+.step h2 { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -.01em; }
+.step p { margin: .75rem 0 0; text-wrap: pretty; }
+.n { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1.5px solid var(--edge); border-radius: 50%; color: var(--soft); font-size: 1rem; line-height: 1; }
+.step[data-state='current'] { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet); }
+.step[data-state='current'] .n { background: var(--violet); border-color: var(--violet); color: var(--on); }
+.step[data-state='done'] .n { border-color: var(--violet); color: var(--link); font-size: 0; }
+.step[data-state='done'] .n::before { content: ''; width: .4rem; height: .75rem; margin-top: -.2rem; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.step[data-state='todo'] { background: transparent; }
+.step[data-state='todo'] h2 { color: var(--soft); }
+.small { font-size: .9375rem; line-height: 1.5; color: var(--soft); }
+#desc { white-space: pre-line; }
+
+#patch { width: 100%; min-height: 3rem; padding: 0 .75rem; font: inherit; font-weight: 700; color: var(--text); background: var(--raised); border: 1px solid var(--edge); border-radius: .625rem; text-overflow: ellipsis; }
+#drop { display: block; width: 100%; min-height: 6.5rem; padding: 1.25rem 1rem; font: inherit; color: var(--text); background: var(--raised); border: 2px dashed var(--edge); border-radius: .75rem; cursor: pointer; overflow-wrap: anywhere; }
+#drop:hover:enabled, #drop.over { border-color: var(--violet); }
+#drop.over { background: var(--ok-bg); }
+.step[data-state='done'] #drop { min-height: 3.25rem; padding: .75rem 1rem; border-style: solid; border-width: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { min-height: 3rem; padding: 0 1.75rem; font: inherit; font-weight: 700; color: var(--text); background: transparent; border: 1px solid var(--edge); border-radius: 99rem; cursor: pointer; }
+.btn.main { color: var(--on); background: var(--violet); border-color: var(--violet); }
+.btn:hover:enabled { border-color: var(--text); }
+:is(button, select):disabled { cursor: not-allowed; }
+.btn:disabled, #drop:disabled { color: var(--soft); background: transparent; border-color: var(--line); }
+
+progress { display: block; width: 100%; height: .5rem; margin-top: 1.25rem; accent-color: var(--violet); }
+.msg { border-radius: .625rem; padding: .75rem 1rem; }
+.step .msg { margin-top: 1rem; }
+.msg.ok { background: var(--ok-bg); }
+.msg.bad { background: var(--bad-bg); color: var(--bad); }
+.msg p:first-child { margin-top: 0; }
+.msg .small { margin-top: .35rem; }
+details { margin-top: 1rem; font-size: .9375rem; color: var(--soft); }
+summary { cursor: pointer; display: list-item; width: fit-content; padding-block: .4rem; }
+#log p { margin: .4rem 0 0; }
+
+footer { margin-top: 2rem; font-size: .9375rem; color: var(--soft); }
+footer p { margin: 0 0 .5rem; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+
+@media (min-width: 50rem) {
+  .top { height: 4rem; padding: 0 1.5rem; }
+  .step { padding: 1.5rem 1.75rem 1.75rem; }
+  h1 { font-size: 2.75rem; }
+}
+@media (max-width: 24rem) { .logo span { letter-spacing: .16em; } .step { padding: 1rem; } .embedded main { padding-inline: .5rem; } }
+@media (prefers-reduced-motion: reduce) { progress { appearance: none; background: var(--violet); border-radius: 1rem; } }
