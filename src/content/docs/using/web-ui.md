@@ -68,7 +68,7 @@ The page has a new look in 0.5.0: the same "UV night" style as the touchscreen's
 A banner says so when the page is from a newer release than the Sidecar it talks to. The choice buttons are **segmented toggles that show the device's own state**: a click shows the choice as pending until the Sidecar confirms it, and a refused change is put back. <span class="sc-ok">hardware</span>
 
 ![The Seq tab: the piano roll of a poly track with a note selected, the note inspector (VELOCITY, LENGTH, MICRO TIMING) and the SETTINGS block with the Poly settings](../../../assets/ui/web-seq.png)
-![The Mix tab: the mixer strips V1..V8, B1..B3 and M, the selected strip's POST EQ with its spectrum, INSERT A and B, OUTPUT and SENDS](../../../assets/ui/web-mix.png)
+![The Mix tab: the mixer strips BD to CY/CB in the Rytm's track order, the buses B1..B3 and the master, BD selected](../../../assets/home/web-mix.png)
 ![The Voices tab: the selected track's machine, its knobs and the 6-OP FM algorithm, and the eight voices](../../../assets/ui/web-voices.png)
 ![The Rec tab: the recorder with its channels](../../../assets/ui/web-rec.png)
 ![The Library tab: the Pool with its states EXACT, CHANGED and MISSING](../../../assets/ui/web-library.png)

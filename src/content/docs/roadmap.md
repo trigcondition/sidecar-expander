@@ -46,8 +46,7 @@ Planned, in no fixed order.
 
 ### Screens and pages
 
-- **Touch slicing on the Pi's display:** waveform, slice markers, auditioning, auto-slice.
-- **Spectrum and tuner views** on the touchscreen.
+- **A tuner view** on the touchscreen (the spectrum came with 0.6.0).
 - **A common look for all the pages the Sidecar draws on the Rytm's screen.**
 - **Send FX BASE and WIDTH drawn like the stock filter graphic.**
 
@@ -68,14 +67,18 @@ Planned, in no fixed order.
 ## Released: 0.6.0
 ([Release notes](/sidecar-expander/release-notes/#sidecar-060)) A leaner Rytm, with the Rytm firmware 0.6.0 (OS 1.74 only):
 
-- **[FX OFFLOAD](/sidecar-expander/using/fx-offload/):** the Pi plays the Rytm's delay and reverb. On by default for new projects, with a one-time question on the Rytm.
-- **LFO 2:** a second Rytm-style LFO per track on the LFO key ([The LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages)); it runs with FX OFFLOAD.
+- **[FX OFFLOAD](/sidecar-expander/using/fx-offload/):** the Pi plays the Rytm's delay and reverb. On by default for new projects, with a one-time question on the Rytm, an **OFFLOAD tab** and an FX badge on the touchscreen, and more headroom for the effects return.
+- **LFO 2:** a second Rytm LFO per track on the LFO key ([The LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages)); it runs with FX OFFLOAD.
+- **The Sidecar's LFOs on their own track:** they take the track's own targets by default, LINK gives them all, and there is a FADE knob ([Own track and LINK](/sidecar-expander/using/lfo/#own-track-and-link-060)).
 - **A lighter Rytm firmware** and a **load meter** on the web page ([Rytm load](/sidecar-expander/using/web-ui/#rytm-load)).
-- **SEND FX 1 and 2 lock on their own,** and scene locks and PERF on them play ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
-- **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB): every hit uses the sends and pan of the track that played it ([FX OFFLOAD](/sidecar-expander/using/fx-offload/#paired-tracks)).
-- **A spectrum view** (VOICE > Scope > View), **the OFFLOAD tab** with the FX badge, and **more headroom for the FX return** ([The touchscreen](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)).
-- **On the Pi:** slower knobs, the Rytm's pattern in the bottom bar, two fingers on the XY page, fixes for a 4 GB Pi 5 that restarted, for the SEQ page closing at the start of a pattern and for a Pi that restarted after many Rytm USB disconnects.
-- **Fix:** page lights that stayed lit after you left a poly track.
+- **SEND FX 1 and 2 lock on their own,** and scene locks and PERF work on them and on most SEND FX knobs ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
+- **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB): every hit uses the sends and pan of the track that played it ([Paired tracks](/sidecar-expander/using/fx-offload/#paired-tracks)).
+- **BANK menu copy, paste and clear** of other patterns take the poly tracks along ([BANK menu edits](/sidecar-expander/using/sequencer/#bank-menu-copy-paste-and-clear-another-pattern)).
+- **A spectrum view** on the touchscreen ([The spectrum](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)), two fingers on the XY page, slower knobs, and the Rytm's pattern in the bottom bar.
+- **The web page names the tracks** in the Rytm's track order.
+- **Loading samples while you play** no longer makes every voice drop out.
+- **Your settings stay in their project:** edits while a project loads are refused, and SAVE AS, a first save and a rename take everything along.
+- **Fixes:** the Rytm's MIDI OUT code on OS 1.74 ([the fault and its fix](/sidecar-expander/release-notes/#the-midi-out-fault-and-its-fix)), a Pi that restarted after many Rytm USB disconnects, a 4 GB Pi 5 that restarted, PLAITS WAVETABLE going silent on high notes, the SEQ page closing at the start of a pattern, and page lights that stayed lit after a poly track.
 
 ## Released: 0.5.3
 ([Release notes](/sidecar-expander/release-notes/#sidecar-053)) A fixes release, with the Rytm firmware 0.5.3 (OS 1.74 only):
