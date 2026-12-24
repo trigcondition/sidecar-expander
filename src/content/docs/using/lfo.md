@@ -64,7 +64,7 @@ Pages 2 to 4 are new in 0.6.0. Coming back to the LFO key from another page alwa
 - **LFO 2 (page 2)** looks and works like the stock LFO page: MUL, WAV, MOD, DST, SPD, FAD, SPH and DEP. DST lists the same destinations as the stock LFO on that track (the synth, sample, filter and amp words, the delay and reverb sends, and on the FX track the delay, reverb, distortion and compressor), or None. LFO 2 **runs only while FX OFFLOAD is on**: [the Rytm's FX gate has to be closed](/sidecar-expander/using/fx-offload/#lfo-2-needs-fx-offload). With FX OFFLOAD off the page still shows and saves, and LFO 2 does nothing. It is saved with the kit, and the Sidecar sends it to the Rytm. It has no p-locks, scenes or PERF.
 - **The Sidecar LFOs (pages 3 and 4)** are the LFOs of the rest of this page: they move the Sidecar's own parameters. They need no FX OFFLOAD.
 
-With the Rytm firmware and the Sidecar of 0.6.0 and later, **the LFO key is the only way in**: UP + LFO is no shortcut any more. Older Rytm firmware has one LFO page and keeps UP + LFO.
+With the Rytm firmware and the Sidecar of 0.6.0 and later, **the LFO key is the only way in**: UP + LFO is no shortcut of its own any more (the KEYS page and UP's map still list it). Older Rytm firmware has one LFO page and keeps UP + LFO.
 
 ### The names, in each place
 

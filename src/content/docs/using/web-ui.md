@@ -58,11 +58,11 @@ The page has a new look in 0.5.0: the same "UV night" style as the touchscreen's
 | Tab | Sub-tabs and what they hold |
 |---|---|
 | **Home** | **Overview**: CPU of the render cores, buffer levels, underruns, the Overbridge stream, whether the Rytm is attached, temperature and the **Power** tile ("too weak" with a warning when the supply is, for example a Pi 5 not on its 27 W adapter), and the pairing card. **Tracks**: the 12 tracks and their machines. **Log and console**: the live log and a command line for the console commands |
-| **Voices** | **Voice**: the selected track (or follow the Rytm; the track buttons run in the Rytm's order: BD, SD, RS, CP, BT, LT, MT, HT, CH, OH, CY, CB), the machine's knobs and its panel, such as the 6-OP FM algorithm, and the eight voices' machines and a test drone. **Modulation**: the [LFOs](/sidecar-expander/using/lfo/) (A and B on every track) and the DESIGN wave. **User machines**: [user machines](/sidecar-expander/using/user-machines/) and [user effects](/sidecar-expander/using/user-effects/), the project's U1..U5 and UFX1..UFX4. **Presets**: the JUNO and 6-OP FM lists and the user machine presets |
-| **Mix** | **Mixer**: a strip for each voice, in the Rytm's track order and headed by the track name (BD, SD, RS/CP, BT, LT, MT/HT, CH/OH, CY/CB; the voice numbers are no longer shown; the Sidechain, Voices and sampler lists use the same order), the buses (B1..B3) and the master (M), and, for the selected strip, its POST EQ with a spectrum, INSERT A and INSERT B with their knobs, OUTPUT (own, PRE or POST, pan, width) and the SENDS to B1..B3. **Master FX** ([master chain](/sidecar-expander/using/master-fx/)). **Send FX** ([send effects](/sidecar-expander/using/send-effects/)). **Sidechain** is a placeholder: it comes in 0.5.1 |
+| **Voices** | **Voice**: the selected track (or follow the Rytm; the track buttons are numbered 1..12), the machine's knobs and its panel, such as the 6-OP FM algorithm, and the eight voices' machines and a test drone. **Modulation**: the [LFOs](/sidecar-expander/using/lfo/) (A and B on every track) and the DESIGN wave. **User machines**: [user machines](/sidecar-expander/using/user-machines/) and [user effects](/sidecar-expander/using/user-effects/), the project's U1..U5 and UFX1..UFX4. **Presets**: the JUNO and 6-OP FM lists (rename, move up, delete, save what a voice plays). Adding presets from the card's index and the user machine presets are only on the [classic page](#the-classic-page) |
+| **Mix** | **Mixer**: a strip for each voice, in the Rytm's track order and headed by the track name (BD, SD, RS/CP, BT, LT, MT/HT, CH/OH, CY/CB; the voice numbers are no longer shown; the Sidechain, Voices and sampler lists use the same order), the buses (B1..B3) and the master (M), and, for the selected strip, its POST EQ with a spectrum, INSERT A and INSERT B with their knobs, OUTPUT (own, PRE or POST, pan, width) and the SENDS to B1..B3. **Master FX** ([master chain](/sidecar-expander/using/master-fx/)). **Send FX** ([send effects](/sidecar-expander/using/send-effects/)). **Sidechain**: a gain stage (PUMP or DUCK) on a voice, bus or master insert chain ([insert effects](/sidecar-expander/using/insert-fx/)) |
 | **Seq** | the piano roll of a poly track: Select / Draw, Multi, Chord, Strum and Humanise, the note inspector (VELOCITY, LENGTH, MICRO TIMING, and the step's own tab), and the **SETTINGS** block: swing, speed, direction, random notes, the **Poly** settings (VOICES, ALLOCATION, UNISON, DETUNE, SPREAD) and the pattern's key, scale, quantise and seed ([Poly mode](/sidecar-expander/using/sequencer/)) |
 | **Rec** | **Recorder**: record and arm, bit depth, the channels ([recorder](/sidecar-expander/using/recorder/)). **Takes**: the takes with a play button per channel. **Sample**: the sampler's recording |
-| **Library** | **Pool**: the project's [POOL lists](/sidecar-expander/using/pools/#on-the-web-page). **Files**: the file browser. **Projects**: [projects and bundles](/sidecar-expander/using/projects-bundles/#the-web-page-project-tab). **Offload**: the project's [FX OFFLOAD](/sidecar-expander/using/fx-offload/) and SAMPLE OFFLOAD switches and the default for new projects |
+| **Library** | **Pool**: the project's [POOL lists](/sidecar-expander/using/pools/#on-the-web-page). **Files**: the file browser. **Projects**: [projects and bundles](/sidecar-expander/using/projects-bundles/#the-web-page-library--projects). **Offload**: the project's [FX OFFLOAD](/sidecar-expander/using/fx-offload/) and SAMPLE OFFLOAD switches and the default for new projects |
 | **Settings** | **Look** (theme and text size, kept in this browser), **Audio**, **USB-C** (the USB-C mode, Class compliant or Overbridge: [Overbridge through the Sidecar](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar)), **Display**, **Storage**, **Wi-Fi**, **Access** (pairing), **MIDI bridge**, **Update** ([below](#updating-from-the-web-page-050)) and **About** |
 
 A banner says so when the page is from a newer release than the Sidecar it talks to. The choice buttons are **segmented toggles that show the device's own state**: a click shows the choice as pending until the Sidecar confirms it, and a refused change is put back. <span class="sc-ok">hardware</span>
@@ -77,7 +77,7 @@ A banner says so when the page is from a newer release than the Sidecar it talks
 
 ### Morph
 
-New in 0.5.2. The **Morph** tab: the fader between scene A and scene B (a percentage, and which source moved it last), the twelve scenes as pads (the number of locks, the badge A or B), **Scene n on A / on B** keys, the selected scene's locks with a slider and a Remove key each, an **Add the lock** form (track, page, parameter, value), and Copy and Clear. On the Rytm, hold PAGE + T15 (scene A) or PAGE + T16 (scene B) and turn a knob to lock a parameter; the tab shows when that is held. See [MORPH](/sidecar-expander/using/morph/).
+The web page has no Morph tab in 0.6.0. MORPH is on the Rytm (UP + T14) and on the touchscreen (T5 FX > Morph). On the Rytm, hold PAGE + T15 (scene A) or PAGE + T16 (scene B) and turn a knob to lock a parameter. See [MORPH](/sidecar-expander/using/morph/).
 
 ### Poly tracks
 
@@ -91,13 +91,15 @@ In 0.5.0 the poly settings are in **Seq > SETTINGS > Poly** (VOICES, ALLOCATION,
 
 **Library > Projects.**
 
-- **Projects**: every project on the card by its Rytm slot (the Rytm's current one marked `*`), with its Sidecar files and their size. **Download** (the browser saves the bundle), **To card** (`/Bundles/`), **Rytm file…** (the Rytm project file you exported with Elektron Transfer, for the project's next export), **Delete** (the project's Sidecar files go to the trash; its samples stay).
-- **Bundles on the card** and **Import a bundle…** (or drop a `.sidecar.zip` on the list): checked, then a summary before anything is written, with **to slot** to pick the Rytm slot it goes into. **Delete** removes a bundle or an unfinished `.part`.
-- **USB stick**: the mounted sticks with their free space, **Eject**, and the stick's bundles with **Import** and **Delete**. Export to a stick is off in 0.3.0 (no To USB button): export to the card, then copy the bundle.
-- **Trash**: the [project trash](/sidecar-expander/using/projects-bundles/#the-project-trash): **Restore**, **Remove…**, **Empty…**.
-- While a job runs the tab shows its phase and progress, and **WAITING (PLAYING)** or **WAITING (RECORDING)** while the Rytm plays or the recorder records.
+- **Projects**: every project on the card by its Rytm slot (the Rytm's current one marked `(current)`), with its Sidecar files and their size. **Export to the card** (`/Bundles/`) with its progress and **Cancel**, and **Delete** (the project's Sidecar files go to the trash; its samples stay).
+- **Bundles on the card**, each with **Delete**.
+- **Trash**: the [project trash](/sidecar-expander/using/projects-bundles/#the-project-trash): **Restore** (where it was) and **Remove…**.
 
-See [Projects and bundles](/sidecar-expander/using/projects-bundles/).
+Download to the browser, **Rytm file…**, importing a bundle, USB sticks, restoring into another slot and **Empty…** are only on the [classic page](#the-classic-page). See [Projects and bundles](/sidecar-expander/using/projects-bundles/).
+
+### The classic page
+
+The Sidecar's first web page is still served at `sidecar.local/classic`; **Settings > About** has a link. Some functions are only there in 0.6.0: Download and Import for bundles, USB sticks, **Rytm file…**, restoring a trashed project into another slot and **Empty…**, **Add presets** to the JUNO and 6-OP FM lists, and the user machine presets. It needs the same pairing.
 
 ### Storage and the library
 

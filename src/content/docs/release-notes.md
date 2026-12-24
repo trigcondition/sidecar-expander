@@ -76,6 +76,7 @@ What we know, and how sure we are:
 | Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.0.scu` (SHA-256 `4e02ec1b5ba1701296bafa7717bfe8139f048d7dd9dc06f753d58159a7241e0c`, 12705445 bytes), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
 | SD card images, card files, release zip | `sidecar-0.6.0-sd-800x480.img.zip` (`09342ef2...e27592`) and `sidecar-0.6.0-sd-1024x600.img.zip` (`a1619ea5...18333c`), each with its `.sha256`; the release zip `sidecar-0.6.0.zip` (`5d7d7403...681b60`); the starter zip `sidecar-0.6.0-starter.zip` (`1262cc67...4fd071`); the card files `sidecar-pi-sd-0.6.0-78a13bd-800x480.zip` (`d93d7892...c6304c`) and `sidecar-pi-sd-0.6.0-78a13bd-1024x600.zip` (`06a516b9...c74112`), each with its `.sha256`; `sidecar-pi-plugins-0.6.0.zip` (`d28a31ca...ae6413`) and `sidecar-content-0.6.0.zip` (`cd7665f4...991753`). Built from Pi commit 78a13bd |
 | Rytm firmware, OS 1.74 only | the build `rel0-6-0-os1.74` in the [web flasher](/sidecar-expander/patcher/) (the file it builds, version 1.74: `fc82626a0544a685c56b8742d8a3a5b4afde6ca77a91bc3cfda6d8f9ce9082da`; if yours differs, do not flash it) |
+| User manual | `Sidecar-0.6.0-User-Manual.pdf` ([download](https://github.com/trigcondition/sidecar-firmware/releases/download/v0.6.0/Sidecar-0.6.0-User-Manual.pdf)) |
 | Checksums | `SHA256SUMS` on each release page |
 
 Downloads: the [sidecar-firmware 0.6.0 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0) and the [sidecar-mods 0.6.0 release](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.6.0). We ship no OS file: you build it from your own stock OS.
@@ -174,7 +175,7 @@ If the Sidecar does not come back, power it off and on: it runs your old version
 
 ### What's new
 
-- **[MORPH](/sidecar-expander/using/morph/):** scenes A and B and the fader that morphs between them, from the QUICK PERF pot, the XY pad, the MIDI page's learn rows or the MORPH page (the Rytm, the touchscreen and the web page). A scene holds up to 64 locks; there are 12 scenes for each kit.
+- **[MORPH](/sidecar-expander/using/morph/):** scenes A and B and the fader that morphs between them, from the QUICK PERF pot, the XY pad, the MIDI page's learn rows or the MORPH page (the Rytm and the touchscreen). A scene holds up to 64 locks; there are 12 scenes for each kit.
 - **SIDECHAIN** on every insert chain: PUMP from the trigs, DUCK from a source, with the key's band (KBAS, KWID) and MON to hear the key. On the Rytm: INSERT / MASTER FX, RIGHT for the EQ view, then DOWN. On the web page: Mix > Sidechain ([Insert FX](/sidecar-expander/using/insert-fx/#sidechain-052)).
 - **[WAVETABLE v2](/sidecar-expander/using/poly-machines/#wavetable):** a second table (TBL B, POS B, MIX), nine warps, eight filter types; **MAKE WT** turns a sample region into a wavetable in [SAMPLE EDIT](/sidecar-expander/using/sample-edit/#make-wt-a-sample-region-as-a-wavetable-052); table B has its own pool browser.
 - **[MIDI page](/sidecar-expander/using/midi-settings/):** LEARN FADER, LEARN SCENE A and LEARN SCENE B.

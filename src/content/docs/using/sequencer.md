@@ -315,7 +315,7 @@ Hold **UP** and press a trig key to switch the touchscreen's page (no trig is pl
 | UP + T2 | SEQ (the piano roll) |
 | UP + T3 | PAT (the Rytm's own pattern) |
 | UP + T4 | VOICE (the selected track) |
-| UP + T5 | INSERT FX |
+| UP + T5 | FX (Sends, Master, Morph, XY) |
 | UP + T6 | SONG |
 | UP + T7 | REC |
 | UP + T8 | SET (settings) |
