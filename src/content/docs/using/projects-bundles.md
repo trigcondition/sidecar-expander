@@ -13,6 +13,8 @@ The Sidecar keeps each project's own files on its card: the poly tracks, the POO
 
 The Rytm has 128 project slots. The Sidecar files each project under its slot number, not its name.
 
+**The Sidecar cannot tell two Rytms apart yet.** It files a project under its slot number only, with nothing that names the unit. A project in the same slot on another Rytm would use the same Sidecar data. Use one SD card for each Rytm.
+
 | On the Rytm | What happens to the Sidecar's files |
 |---|---|
 | **RENAME** a project | nothing: the files stay with the slot |
@@ -22,6 +24,7 @@ The Rytm has 128 project slots. The Sidecar files each project under its slot nu
 | two projects with the same name (two called PRESETS, say) | two projects: each slot has its own files |
 
 - A SAVE AS or SAVE TO **onto a slot that already had Sidecar files** moves those old files to the trash first.
+- A slot that the Rytm's list shows as empty, while the card has files for it, keeps them: they are not moved to the trash. (Before 0.6.0 another Rytm's list could do that.)
 
 You do not have to do anything for this. The copies run in the background without a glitch in the audio.
 
@@ -38,6 +41,21 @@ NO: ANOTHER SLOT MAY
 **YES** takes the files for this slot. **NO** starts this slot empty and never asks again for it; the other slot with that name may still take them. No answer within two minutes counts as NO.
 
 If a slot's name changes without the Rytm saying why, the PROJECT page asks `SLOT 005: A NEW NAME ... KEEP ITS SIDECAR FILES?`: **YES** keeps them, **NO** moves them to the trash.
+
+If you renamed the project on the Rytm while the Sidecar was off, and it was the last project in use, the Sidecar asks the same question once at power-on (the same happens if another project now sits in that slot). **YES** keeps the Sidecar files for that slot: nothing is lost. **NO** moves them to the trash. Nothing moves before you answer, edits are refused until you do, and with no answer in 2 minutes the files are kept and it asks again next time. <span class="sc-test">in testing</span>
+
+## While a project loads
+
+When you pick another project, the Rytm is on the new one while the Sidecar is still loading it, and a question on the PROJECT page can keep the old project there for up to 2 minutes. In that time the Sidecar refuses edits, so they cannot be saved into the old project. This holds for the poly tracks ([the SEQ page](/sidecar-expander/using/sequencer/#while-a-project-loads)) and for the **LFOs, the inserts, the morph scenes, the XY pad and the offload switches**.
+
+- The Rytm's screen says why on the page you are on, for about 2.5 seconds: `PROJECT LOADING`, `ANSWER THE PROJECT PAGE` or `PROJECT CHANGING: TRY AGAIN`. The PROJECT page's own question keeps its keys.
+- A knob you turned is not saved. A moment after you let go (0.3 seconds) it goes back to its saved value, or the load sets it.
+- What you changed before the project changed is saved into its own project first.
+- Not refused: a SAVE AS, a first save, and a rename you answer YES to. It is the same project, and its edits go along. SAVE AS, a first save and a rename take the scenes, the XY pad and the offload switches along with the other files.
+- Right after the Sidecar's boot, before the project's settings are read, an edit is not saved either: it is kept when the project has no file of that kind yet, and refused when it has one (the same line). On a new card, an edit made before any project is named is dropped when the first project loads, with the same line.
+- If the Rytm goes to another slot while a question is open, the question is dropped and nothing is moved. It asks again on that slot's next visit.
+
+<span class="sc-test">in testing</span> (tests on the Mac; not tried on a unit)
 
 ## The project trash
 
@@ -156,6 +174,7 @@ After the import the page says where it went: `IMPORTED TO SLOT 005`.
 ## Limitations
 
 - Sidecar (Pi) only.
+- One SD card for each Rytm: the Sidecar cannot tell two Rytms apart yet, so the same slot on another Rytm uses the same Sidecar data.
 - Export to a USB stick is off in 0.3.0.
 - The project list's size counts the project's Sidecar files only, not the samples it uses.
 - The Rytm project file is taken from the card's `/Bundles/Rytm` only.

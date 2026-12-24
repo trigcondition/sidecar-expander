@@ -1,283 +1,191 @@
 ---
 title: Home
-description: Sidecar | Expander adds digital voices, send effects, LFOs, recording, computer audio and its own pages on the Rytm's screen to the Analog Rytm MKII. A Raspberry Pi 4B or Pi 5 on the Rytm's USB port.
+description: "Your Rytm, expanded. Sidecar is a free, open-source expander for the Analog Rytm MKII: a Raspberry Pi on its USB port adds new sounds, poly tracks, effects and sampling, plus your own machines and effects."
 template: splash
 tableOfContents: false
 editUrl: false
 ---
-import Diagram from '../../components/Diagram.astro';
-import Feature from '../../components/Feature.astro';
-import plaits from '../../assets/rytm/remote-plaits.png';
-import juno from '../../assets/rytm/remote-juno.png';
-import fm from '../../assets/rytm/remote-fm.png';
-import grain from '../../assets/rytm/remote-wave-grain.png';
-import halo from '../../assets/rytm/sendfx1-halo.png';
-import rings from '../../assets/rytm/sendfx1-rings.png';
-import stutter from '../../assets/rytm/sendfx2-stutter.png';
-import statusP from '../../assets/rytm/remote-status-sidecar.png';
-import scope from '../../assets/rytm/remote-scope.png';
-import lfoDesign from '../../assets/rytm/remote-lfo-design.png';
-import connect from '../../assets/rytm/remote-connect.png';
-import rec from '../../assets/rytm/remote-rec.png';
-import play from '../../assets/rytm/remote-play.png';
-import webRec from '../../assets/ui/web-rec.png';
-import webUsb from '../../assets/ui/web-usb.png';
-import webVoices from '../../assets/ui/web-voices.png';
-import webMod from '../../assets/ui/web-modulation.png';
-import webSeq from '../../assets/ui/web-seq.png';
-import webMix from '../../assets/ui/web-mix.png';
-import sidecarHome from '../../assets/touch/sidecar-home.png';
-import sidecarSeq from '../../assets/touch/sidecar-seq-chord.png';
-import sidecarRec from '../../assets/touch/sidecar-rec-recording.png';
-import seqMake from '../../assets/rytm/sc-seq-make.png';
-import seqHeld from '../../assets/rytm/sc-seq-held.png';
-import seqLock from '../../assets/rytm/sc-seq-lock-src.png';
-import chopSrc from '../../assets/rytm/sc-chop-src.png';
-import chopEdit from '../../assets/rytm/sc-chop-edit.png';
-import chopSlice from '../../assets/rytm/sc-chop-slice1.png';
-import touchSeq from '../../assets/touch/oled-seq-roll.png';
-import msChord from '../../assets/rytm/sc-multisample-chord.png';
-import wtPage from '../../assets/rytm/sc-wavetable.png';
-import grTouch from '../../assets/touch/oled-mach-granular.png';
-import poolTouch from '../../assets/touch/oled-pool-samples.png';
-import poolPage from '../../assets/touch/oled-pool-page-samples.png';
-import poolRytm from '../../assets/rytm/sc-pool-samples.png';
-import projTouch from '../../assets/touch/oled-project.png';
-import projRytm from '../../assets/rytm/sc-project-list.png';
-import statusTouch from '../../assets/touch/oled-status.png';
-import comboMap from '../../assets/touch/oled-combo-map.png';
-import songTouch from '../../assets/touch/sidecar-song-timeline.png';
-import insTouch from '../../assets/touch/oled-insfx-voice.png';
-import recTouch from '../../assets/touch/oled-rec-recording.png';
-import autoExt from '../../assets/rytm/sc-auto-ext.png';
-import upMap from '../../assets/rytm/sc-up-map.png';
-import menuTop from '../../assets/rytm/sc-menu-top.png';
-import touchHome from '../../assets/touch/oled-home.png';
-import touchStage from '../../assets/touch/oled-stage-home.png';
-import polyCfg from '../../assets/rytm/sc-poly-config.png';
-import mfxPage from '../../assets/rytm/sc-master-chain.png';
-import mfxEq from '../../assets/rytm/sc-master-eq.png';
-import mfxTouch from '../../assets/touch/oled-mfx-through.png';
+import Home from '../../components/home/Home.astro';
+import SetupDrawing from '../../components/home/SetupDrawing.astro';
+import RytmScreen from '../../components/home/RytmScreen.astro';
+import CloserLook from '../../components/home/CloserLook.astro';
+import rytmFm from '../../assets/home/rytm-fm.png';
+import rytmSeq from '../../assets/home/rytm-seq.png';
+import rytmChop from '../../assets/home/rytm-chop.png';
+import touchSeq from '../../assets/home/touch-seq.png';
+import touchChop from '../../assets/home/touch-chop.png';
+import touchRecorder from '../../assets/home/touch-recorder.png';
+import webMix from '../../assets/home/web-mix.png';
+import webMixPhone from '../../assets/home/web-mix-phone.png';
 
-<div class="sc-hero">
-  <p class="sc-big" translate="no">Sidecar</p>
-  <div class="sc-rule">EXPANDER</div>
-  <p class="sc-tag">More voices, effects, LFOs, recording and pages for the Analog Rytm MKII and the Analog Four MKII, played and edited from the box itself.</p>
-  <p class="sc-version">Version 0.5.3 · public tester release · Pi 5 and Pi 4B</p>
-  <div class="sc-cta">
-    <a class="sc-btn primary" href="/sidecar-expander/getting-started/start-here/">Get started</a>
-    <a class="sc-btn" href="#features">What it does</a>
-  </div>
+<Home>
+<div class="hp-top">
+<nav class="hp-nav hp-wrap" aria-label="This page and the manual">
+<a href="#features">Features</a>
+<a href="#how">How it works</a>
+<a href="/sidecar-expander/introduction/what-is-sidecar/">Manual</a>
+<a href="/sidecar-expander/about/community/">Discord</a>
+</nav>
+<div class="hp-hero hp-wrap">
+<div>
+<p class="hp-kicker">NEW SOUNDS · SAME RYTM</p>
+<h1>Your Rytm, <span>expanded</span></h1>
+</div>
+<div class="hp-intro">
+<p class="hp-lead">Sidecar is a free, open-source expander for the Elektron Analog Rytm MKII: a Raspberry Pi on its USB port adds new sounds, poly tracks, effects and sampling, plus your own machines and effects.</p>
+<div class="hp-cta" id="video">
+<a class="hp-btn main" href="/sidecar-expander/getting-started/setup/">Get started</a>
+<a class="hp-btn" href="https://www.youtube.com/watch?v=b10zwIORtgU">Watch the video</a>
+</div>
+<p class="hp-small">The video takes about 20 minutes and shows an earlier version.</p>
+</div>
+</div>
+<div class="hp-wrap"><SetupDrawing /></div>
 </div>
 
-<Diagram piOnly />
-
-<p class="sc-lede">A small computer on the Rytm's USB port, a Raspberry Pi 5 or Pi 4B, plus a set of mods to the Rytm's OS 1.74. The Sidecar's voices come back on the Rytm's own tracks, through its analog filters and amps, and its effects sit beside the Rytm's delay and reverb.</p>
-
-<p class="sc-lede"><b>No screen needed.</b> The Rytm's own screen and keys drive everything: the Sidecar draws its pages on the Rytm's display, and holding UP shows the map of every shortcut. The web page on a phone or laptop covers setup. A touchscreen is an optional extra for the piano roll, the scope and the status at a glance.</p>
-
-<div id="video" class="sc-video">
-  <p class="sc-video-title">Watch the introduction</p>
-  <p class="sc-lede">The video shows the workflow and the features of Sidecar 0.4.4 (an earlier release), in about 20 minutes. 0.5.0 adds more: see the release notes.</p>
-  <iframe src="https://www.youtube-nocookie.com/embed/b10zwIORtgU" title="Sidecar introduction video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <p class="sc-note">Embed blocked? Watch it on YouTube: <a href="https://www.youtube.com/watch?v=b10zwIORtgU">www.youtube.com/watch?v=b10zwIORtgU</a></p>
-</div>
-
-<div id="features" class="sc-features">
-
-<Feature kicker="Voices" title="Digital machines on every track" href="/sidecar-expander/using/machines/" shots={[
-  { src: plaits, alt: 'A PLAITS voice page on the Rytm', pixel: true },
-  { src: juno, alt: 'The JUNO page with its envelope', pixel: true },
-  { src: fm, alt: 'The 6-OP FM page with its algorithm', pixel: true },
-  { src: grain, alt: 'The GRAIN view of DSP SAMPLE', pixel: true },
-]}>
-  <p>Pick PLAITS, JUNO, 6-OP FM, DAISYSP, MD or DSP SAMPLE in a track's machine list, like any Rytm machine. DSP SAMPLE plays from the Sidecar's card, with slices, loops and a granular mode. Five user slots load machine plugins: six starter machines come with the release.</p>
-</Feature>
-
-<Feature flip kicker="Send effects" title="Send effects next to the Rytm's own" href="/sidecar-expander/using/send-effects/" shots={[
-  { src: halo, alt: 'SEND FX 1 set to HALO with DCY, MOD, TONE, SHIM', pixel: true },
-  { src: rings, alt: 'SEND FX 1 set to RINGS', pixel: true },
-  { src: stutter, alt: 'SEND FX 2 set to STUTTER', pixel: true },
-]}>
-  <p>Every track gets two more sends (and 0.5.0 adds user effects: see below). <b>HALO</b>, a lush plate with FREEZE and SHIMMER, runs on both Sidecars with CHORUS, COMB, CRUSH and RINGMOD; the Pi adds RINGS, CLOUD SEED, STUTTER and, new in 0.3.0, <a href="/sidecar-expander/using/send-effects/#space-pi"><b>SPACE</b></a>: a three-head tape echo with spring reverb, wow and flutter, synced to the Rytm, that runs away into dub throws. Each effect's knobs carry their own names on the Rytm's pages, and PRE / POST decides whether the return goes through the Rytm's analog distortion and compressor.</p>
-</Feature>
-
-<Feature kicker="On the Rytm's screen" title="Pages the Sidecar draws for you" href="/sidecar-expander/using/rytm-side/#the-remote-ui" shots={[
-  { src: statusP, alt: 'The SIDECAR status page', pixel: true },
-  { src: scope, alt: 'SCOPE with twelve meters', pixel: true },
-  { src: lfoDesign, alt: 'The LFO design view with 16 steps', pixel: true },
-  { src: connect, alt: 'The connect screen', pixel: true },
-]}>
-  <p>Hold UP and press YES: status pages, a scope with meters, the recorder and an LFO designer, in the Rytm's own font. On a track with a Sidecar machine, the Rytm's own SRC page shows the machine's page with its graphics while every knob stays the Rytm's. The Rytm keeps playing underneath: PLAY, STOP, the pads and mutes still work. New pages arrive with a Sidecar update, without reflashing the Rytm. </p>
-</Feature>
-
-<Feature flip kicker="Modulation" title="LFOs, with your own wave" href="/sidecar-expander/using/lfo/" shots={[
-  { src: webMod, alt: 'The web page Voices tab, Modulation: two LFOs for track 1' },
-]}>
-  <p>Eight LFOs on any parameter of a Sidecar voice or effect, saved per kit. Free or synced to the Rytm, retriggered by a trig or PLAY, and a DESIGN wave of 16 steps you draw on the Rytm (UP + LFO) or in the browser. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature kicker="Recording" title="Record every track, play it back" href="/sidecar-expander/using/recorder/" shots={[
-  { src: rec, alt: 'The REC page, armed', pixel: true },
-  { src: play, alt: 'The REC page playing a channel of a take', pixel: true },
-  { src: webRec, alt: 'The web page Rec tab' },
-]}>
-  <p>Record the Rytm's tracks, the Sidecar's voices and the effect returns to the SD card, one aligned WAV per source, from the Rytm's REC page or armed to PLAY. On the Pi, play a take's channel back into the Rytm's mix. The Rytm's own delay and reverb can be recorded as their own channels.</p>
-</Feature>
-
-<Feature flip kicker="Computer audio" title="An audio interface for your DAW" href="/sidecar-expander/using/usb-audio-midi/" shots={[
-  { src: webUsb, alt: 'The web page Settings tab, USB-C mode' },
-]}>
-  <p>With the Sidecar on the Rytm's USB port, its own USB port becomes a class-compliant audio and MIDI device for your computer: multi-channel on the Pi 4. No driver needed.</p>
-</Feature>
-
-<Feature kicker="Web UI and plugins" title="Manage it from a browser" href="/sidecar-expander/using/web-ui/" shots={[
-  { src: webMix, alt: 'The web page Mix tab: mixer strips, EQ with spectrum, inserts, output and sends' },
-  { src: webSeq, alt: 'The web page Seq tab: the piano roll and the note inspector' },
-  { src: webVoices, alt: 'The web page Voices tab' },
-]}>
-  <p>The Pi serves its own page at <code>sidecar.local</code>, new in 0.5.0 and in the same look as the touchscreen: a mixer with EQ and spectrum, a piano roll, the voices and LFOs, the recorder and the library, with a live connection and updating from the page. Install user machines and effects, fill the sample pool, set up Wi-Fi. Nothing leaves your network.</p>
-</Feature>
-
-<Feature flip kicker="Touchscreen (optional)" title="A screen of its own, if you want one" href="/sidecar-expander/using/display/" shots={[
-  { src: touchHome, alt: 'The touchscreen home page in the OLED theme' },
-  { src: sidecarHome, alt: 'The touchscreen home page in the SIDECAR theme' },
-  { src: sidecarSeq, alt: 'The SEQ page in the SIDECAR theme with the CHORD tool' },
-  { src: sidecarRec, alt: 'The REC page in the SIDECAR theme while recording' },
-]}>
-  <p>Not needed to play or edit: everything is on the Rytm's own screen. Add one and the Pi drives a touch display: the voices by track, the pattern, the recorder and the project at a glance, with settings, screensaver and brightness by touch. It follows the track you select on the Rytm, in the OLED theme or, new in 0.5.0, the SIDECAR theme (the look of the new web page), at 800x480 or 1024x600, with pages for the sequencer, the pattern, the voice, the inserts, songs, the recorder, the scope, projects and pools. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature kicker="Poly mode · 0.3.0" title="A sequencer for poly tracks" href="/sidecar-expander/using/sequencer/" shots={[
-  { src: seqMake, alt: 'The make prompt: MAKE BT A POLY TRACK? PLAITS, 4 NOTES', pixel: true },
-  { src: polyCfg, alt: 'POLY CONFIG on the Rytm: VOICES, ALLOCATION, UNISON, DETUNE, SPREAD', pixel: true },
-  { src: seqHeld, alt: 'The SEQ page with a step held: its chord on a keyboard', pixel: true },
-  { src: touchSeq, alt: 'The touchscreen piano roll' },
-]}>
-  <p>UP + TRIG makes a track on any Sidecar machine a poly track, PLAITS and JUNO included: chords and several notes per step, each with its own velocity, length and micro timing, up to 8 pages, trig conditions, p-locks on the Sidecar's parameters, step preview and step copy, edited on the Rytm's own trig keys and on the touchscreen's piano roll. Each track has a POLY CONFIG in the Rytm's own track menu (FUNC + CHRO): VOICES, ALLOCATION, UNISON with DETUNE and SPREAD. Probability can follow a fixed seed. The Rytm stays the master. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature flip kicker="Poly machines · 0.3.0" title="MULTISAMPLE, WAVETABLE, GRANULAR" href="/sidecar-expander/using/poly-machines/" shots={[
-  { src: msChord, alt: 'MULTISAMPLE with a chord on the Rytm', pixel: true },
-  { src: wtPage, alt: 'WAVETABLE on the Rytm', pixel: true },
-  { src: grTouch, alt: 'GRANULAR on the touchscreen' },
-  { src: poolTouch, alt: 'The SAMPLES pool on the touchscreen' },
-]}>
-  <p>Three polyphonic machines with chords on four knobs: SFZ instruments streamed from the card, band-limited wavetables, and grains on samples or the Rytm's live audio. They pick their sources from the project's <a href="/sidecar-expander/using/pools/">POOL</a>, chosen from a list on the Rytm's SRC page. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature kicker="Slicing · 0.3.0" title="CHOP: slice a sample, play it from the pads" href="/sidecar-expander/using/chop/" shots={[
-  { src: chopSrc, alt: 'CHOP on the Rytm: a break cut into slices', pixel: true },
-  { src: chopEdit, alt: 'The CHOP slice editor on the Rytm', pixel: true },
-  { src: chopSlice, alt: 'Per-slice settings on the Rytm', pixel: true },
-]}>
-  <p>CHOP cuts one sample into up to 64 slices, by a grid, by its hits, by hand, or by tapping along while it plays. Play the slices from the Rytm's trigs (a p-lock picks the slice per step), the CHRO pads or a poly track, each slice with its own pitch, envelope, loop, reverse and choke. Edit it all in a slice editor on the Rytm's screen or the touchscreen, then shuffle, stutter or tape-stop the slices. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature flip kicker="Inserts, sampling, songs · 0.3.0" title="Inserts, a sampler and a song recorder" href="/sidecar-expander/using/insert-fx/" shots={[
-  { src: insTouch, alt: 'The INSERT FX page on the touchscreen' },
-  { src: autoExt, alt: 'The AUTO page on the Rytm', pixel: true },
-  { src: songTouch, alt: 'The song timeline on the touchscreen' },
-  { src: recTouch, alt: 'The REC page on the touchscreen' },
-]}>
-  <p>Two <a href="/sidecar-expander/using/insert-fx/">insert slots</a> on every Sidecar voice, among them <a href="/sidecar-expander/using/insert-fx/#amp-amp-captures-nam">AMP</a>: real amp and pedal captures (Neural Amp Modeler), with your own <code>.nam</code> files from TONE3000 on the card; three FX buses and an <a href="/sidecar-expander/using/stereo-out/">OUT route</a> that sends a voice in stereo straight to the Rytm's main mix, before or after its master effects; a <a href="/sidecar-expander/using/sampling/">sampler and auto-sampler</a> that turns a patch, a Rytm track or an external synth into a MULTISAMPLE instrument; a <a href="/sidecar-expander/using/song-recorder/">song recorder</a> that captures a whole performance and replays it; and a <a href="/sidecar-expander/using/touchscreen/">touchscreen</a> with two themes, at 800x480 or 1024x600. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature kicker="Pools and projects · 0.3.0" title="One pool per project, one file to move it" href="/sidecar-expander/using/pools/" shots={[
-  { src: poolRytm, alt: 'The bank list on the Rytm: SAMPLES, bank A', pixel: true },
-  { src: poolPage, alt: 'The POOL page on the touchscreen: SAMPLES, TABLES, INSTR' },
-  { src: projTouch, alt: 'The PROJECT page on the touchscreen' },
-  { src: projRytm, alt: 'The PROJECT page on the Rytm', pixel: true },
-]}>
-  <p>Samples, wavetables and instruments in three POOL lists of 8 banks; FUNC + YES loads a file into any row from the Rytm. Every sample is known by its fingerprint, so a moved file keeps playing and a missing one is flagged. A <a href="/sidecar-expander/using/projects-bundles/">bundle</a> carries a project with its samples to another Sidecar, through the touchscreen, the Rytm, the web page or a <a href="/sidecar-expander/using/storage/">USB stick</a>. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature flip kicker="Finding your way · 0.3.0" title="Every combo one key away" href="/sidecar-expander/using/key-combinations/" shots={[
-  { src: upMap, alt: 'The combo map on the Rytm while UP is held', pixel: true },
-  { src: menuTop, alt: 'The SIDECAR MENU on the Rytm', pixel: true },
-  { src: comboMap, alt: 'The same map on the touchscreen' },
-  { src: statusTouch, alt: 'SIDECAR STATUS on the touchscreen' },
-]}>
-  <p>UP is the Sidecar key. Hold it alone for the map of every combination; UP + T1..T13 opens a page, UP + TRIG the sequencer, UP + SRC the source list, UP + AMP the OUT route, UP + YES the Sidecar's pages with a menu of all of them. The touchscreen's keys carry their UP + T shortcut. <span class="sc-test">in testing</span></p>
-</Feature>
-
-<Feature kicker="Master FX · 0.4.0" title="A master chain after the Rytm's own effects" href="/sidecar-expander/using/master-fx/" shots={[
-  { src: mfxPage, alt: 'The MASTER page on the Rytm: four slots, COMP in slot 1, SRC MIX', pixel: true },
-  { src: mfxEq, alt: 'The MASTER EQ view on the Rytm', pixel: true },
-  { src: mfxTouch, alt: 'The MASTER FX page on the touchscreen in SRC MIX' },
-]}>
-  <p>Four slots in a row, any insert type among them the new <a href="/sidecar-expander/using/insert-fx/#sat-tape-console-soft">SAT</a> tape, console and soft saturator, plus CHORUS, COMB, SPACE, RINGS, CLOUD and HALO as inserts, then a POST EQ, a level and a stereo limiter. In through mode the Rytm's own tracks join the chain too, panned as on the Rytm. Saved per kit, set on the Rytm's MASTER page, the touchscreen or the web page.</p>
-</Feature>
-
-<Feature flip kicker="MIDI and arps · 0.4.0" title="Send MIDI, arpeggiate anything" href="/sidecar-expander/using/arpeggiator/" more="The arpeggiator" shots={[]}>
-  <p>The <a href="/sidecar-expander/using/midi-machine/">MIDI machine</a> turns any track into a MIDI track: its notes, program changes, pitch bend and four CCs of your choice go out to the Rytm's DIN port, your computer or a USB MIDI device on the Pi, with p-locks and LFOs. The <a href="/sidecar-expander/using/arpeggiator/">arpeggiator</a> plays a held or sequenced chord as a pattern in time with the Rytm, on any Sidecar machine and the MIDI machine (UP + FLTR), and a poly track can lock it per step.</p>
-</Feature>
-
-<Feature kicker="A new box · 0.4.0" title="The Analog Four MKII, through its analog voices" href="/sidecar-expander/using/analog-four/" shots={[]}>
-  <p>On an Analog Four MKII a track's sound picks a Sidecar machine. Its trigs and knobs go to the Sidecar, and the machine comes back into that voice's own analog filters, overdrive, amp and FX: PLAITS or JUNO through the A4's analog path. Chords on any track, locks and LFOs on the machine's knobs, and the Sidecar's pages on the A4's screen with UP + YES.</p>
-</Feature>
-
-<Feature flip kicker="User effects · 0.5.0" title="Your own send effects: PHASER, BBD, NIMBUS, GALACTIC" href="/sidecar-expander/using/user-effects/" more="User effects" shots={[]}>
-  <p>Four user send FX slots (UFX1..UFX4) in every project, plugins for the Pi: <b>PHASER</b>, <b>BBD</b>, <b>NIMBUS</b>, an ensemble reverb whose pad follows the harmony you send, and <b>GALACTIC</b>, Airwindows' endless wash. The Rytm shows their own knob names. Send FX types now also sit on the buses B1..B3 as well as the master, and <a href="/sidecar-expander/using/send-effects/">BASE and WIDTH</a> shape each return as a band.</p>
-</Feature>
-
-<Feature kicker="Samples · 0.5.0" title="SAMPLER and SAMPLE EDIT" href="/sidecar-expander/using/sample-edit/" more="SAMPLE EDIT" shots={[]}>
-  <p>The <a href="/sidecar-expander/using/machines/#sampler">SAMPLER</a> machine is a Digitakt-style sample player next to DSP SAMPLE. <b>SAMPLE EDIT</b> is a small editor for the pool: crop, normalise, trim, fades, reverse, gain and undo, and it saves a new file, never over the original. The sample browser also previews while you browse (FUNC + YES) and quick-loads.</p>
-</Feature>
-
-<Feature flip kicker="FILL · 0.5.0" title="Fill a track's trigs with a run of values" href="/sidecar-expander/using/fill/" shots={[]}>
-  <p>UP + RIGHT opens FILL: p-lock the sample, engine, preset or velocity of the selected track's trigs with a range of values, in order, backwards or at random, like the fill functions of a tracker. Undo it with FUNC + NO. A fill is kept in the pattern the Rytm stores, so it survives a power-off.</p>
-</Feature>
-
-<Feature kicker="Modulation · 0.5.0" title="Modulate the Rytm's own sound" href="/sidecar-expander/using/rytm-params/" more="The Rytm's own parameters" shots={[]}>
-  <p>The XY pad, MIDI learn and poly-track p-locks can now move the Rytm's own filter, amp, LFO, synth, sample and FX parameters, on top of the knob's value: a kit you save keeps the knob. The Sidecar's LFOs cannot do this yet (a later version). There are 26 LFOs on the Pi, <a href="/sidecar-expander/using/lfo/">two more on each Rytm track</a>, aiming at Sidecar targets, and an XY pad on the touchscreen with up to four targets per axis.</p>
-</Feature>
-
-<Feature flip kicker="Setup and updates · 0.5.0" title="Set up in one page, update from the browser" href="/sidecar-expander/getting-started/setup/" more="Set up Sidecar" shots={[]}>
-  <p>A ready-made <b>SD card image</b> for your screen size replaces formatting and copying, and the <a href="/sidecar-expander/getting-started/setup/">Set up Sidecar</a> page walks through everything: the shopping list, the patcher, the image and the card config editor. Update the Pi from its <a href="/sidecar-expander/using/web-ui/#updating-from-the-web-page-050">web page</a>, with an automatic fallback if the new version does not start. The web page is new and faster, with a live WebSocket API, and the Pi 5 can serve it over the USB-C cable.</p>
-</Feature>
-
-</div>
-
-<p class="sc-note">Sidecar Mini (Teensy 4.1) is frozen at 0.1.0; its docs are in the <a href="/sidecar-expander/0.2/introduction/pi-vs-teensy/">0.2 docs</a>.</p>
-
-<ul class="sc-links">
-  <li><a href="/sidecar-expander/introduction/what-is-sidecar/"><b>Read me first</b><small>what it is, what works, risks</small></a></li>
-  <li><a href="/sidecar-expander/getting-started/setup/"><b>Set up Sidecar</b><small>the whole setup on one page</small></a></li>
-  <li><a href="/sidecar-expander/getting-started/upgrading/"><b>Upgrade</b><small>an existing Sidecar to 0.5.3</small></a></li>
-  <li><a href="/sidecar-expander/introduction/what-works-now/"><b>What works now</b><small>tested on hardware or in testing</small></a></li>
-  <li><a href="/sidecar-expander/patcher/"><b>Rytm patcher</b><small>patch your own OS file, in the browser</small></a></li>
-  <li><a href="https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.5.3"><b>Downloads</b><small>the Sidecar 0.5.3 SD card images</small></a></li>
-  <li><a href="https://github.com/trigcondition/sidecar-firmware/releases/download/v0.5.0/Sidecar-0.5.0-User-Manual.pdf"><b>User manual</b><small>the 0.5.0 manual as a PDF</small></a></li>
-  <li><a href="/sidecar-expander/release-notes/"><b>Release notes</b><small>0.5.3</small></a></li>
-  <li><a href="/sidecar-expander/using/sequencer/"><b>Poly mode</b><small>the Sidecar sequencer (0.3.0)</small></a></li>
-  <li><a href="/sidecar-expander/using/key-combinations/"><b>Key combinations</b><small>every combo in one table (0.3.0)</small></a></li>
-  <li><a href="/sidecar-expander/developers/digitakt/"><b>Digitakt</b><small>experimental, emulator only (0.3.2)</small></a></li>
-  <li><a href="/sidecar-expander/using/analog-four/"><b>Analog Four MKII</b><small>a box of its own, 0.4.0</small></a></li>
-  <li><a href="/sidecar-expander/roadmap/"><b>Roadmap</b><small>done, now, next, later</small></a></li>
-  <li><a href="https://github.com/users/trigcondition/projects/1"><b>Roadmap board</b><small>what is being worked on now</small></a></li>
-  <li><a href="https://github.com/trigcondition/sidecar-expander/issues/new/choose"><b>Tester report</b><small>feedback and bugs</small></a></li>
-  <li><a href="/sidecar-expander/about/community/"><b>Discord</b><small>the community server: help, ideas, sharing</small></a></li>
+<section class="hp-section hp-wrap" id="features" aria-labelledby="hp-features">
+<div class="hp-card hp-features">
+<span class="hp-pill">Features</span>
+<h2 id="hp-features">What it adds to your Rytm</h2>
+<a class="hp-feature" href="/sidecar-expander/using/machines/"><strong>New sounds on any track</strong><span>PLAITS, JUNO, 6-OP FM, MD, wavetable, granular and multisample. Pick one in a track's machine list, like any Rytm machine.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/sequencer/"><strong>Poly tracks and chords</strong><span>Make a track play chords. Write them step by step, or play them in from the pads.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/sampling/"><strong>Sampling and chopping</strong><span>Sample the inputs, the mix or one track to the Pi's card. CHOP cuts a sample into up to 64 slices.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/insert-fx/"><strong>More effects</strong><span>Two extra send effects, inserts on every Sidecar voice, a master chain, and captures of real amps.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/fx-offload/"><strong>FX OFFLOAD</strong><span>The Pi plays the Rytm's own delay and reverb. The room that frees up gives every track a second Rytm LFO.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/lfo/"><strong>More movement</strong><span>Two extra LFOs on every track for the Sidecar's sounds, and twelve scenes per kit to morph between.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/recorder/"><strong>Record every track</strong><span>One WAV file per track, voice and effect return, all lined up, on the Pi's card or a USB drive.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/usb-audio-midi/"><strong>Audio and MIDI to your computer</strong><span>Multichannel audio and MIDI over USB‑C, with no driver. Overbridge can pass through instead. OSC sends your trigs and levels to visuals.</span></a>
+<a class="hp-feature" href="/sidecar-expander/using/web-ui/"><strong>Web page and touchscreen</strong><span>Mixer, piano roll and sample library in your browser. A touchscreen on the Pi is optional.</span></a>
+<div class="hp-own">
+<p><strong>Your own machines and effects</strong><span>Every project has five slots for user machines and four for user effects. Six machines and four effects are ready to install, a catalog has more from the community, and you can write your own.</span></p>
+<ul>
+<li><a class="hp-link" href="/sidecar-expander/using/user-machines/">User machines</a></li>
+<li><a class="hp-link" href="/sidecar-expander/using/user-effects/">User effects</a></li>
+<li><a class="hp-link" href="/sidecar-expander/using/machine-catalog/">The catalog</a></li>
+<li><a class="hp-link" href="/sidecar-expander/developers/writing-user-machines/">Write your own</a></li>
 </ul>
+</div>
+<div class="hp-a4">
+<p class="hp-soft"><strong>Have an Analog Four MKII?</strong> Sidecar's sounds play through its analog filters.</p>
+<a class="hp-link" href="/sidecar-expander/getting-started/analog-four/">Sidecar on the Analog Four</a>
+</div>
+</div>
+</section>
 
-<p class="sc-note">New in 0.5.3, with the Rytm firmware 0.5.3 (OS 1.74 only: a new Rytm flash): heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot and PRE send FX in phase (<b>this changes the sound</b> of a PRE send FX and of the computer's outputs 2/3). The looper is still not in it. See the <a href="/sidecar-expander/release-notes/#sidecar-053">release notes</a>; what 0.5.2 added is in the <a href="/sidecar-expander/release-notes/#sidecar-052">earlier notes</a>.</p>
+<section class="hp-section hp-wrap" aria-labelledby="hp-stay">
+<div class="hp-head">
+<h2 id="hp-stay">You stay on the Rytm</h2>
+<p class="hp-soft">Sidecar draws its pages on the Rytm's own screen. You turn the same knobs, play the same pads and lock steps the same way. Hold UP to see every shortcut.</p>
+</div>
+<div class="hp-screens" role="group" aria-label="Three Sidecar pages on the Rytm's screen" tabindex="0">
+<RytmScreen src={rytmFm} title="Play a new sound" alt="The 6-OP FM page on the Rytm: the algorithm, the knobs, and a D MAJ7 chord on a small keyboard">6-OP FM on the BD track, with a chord on the step.</RytmScreen>
+<RytmScreen src={rytmSeq} title="Write a chord part" alt="The SIDECAR SEQ page on the Rytm: the 16 steps with a piano roll of chords under them">The Sidecar's sequencer on a poly track. Hold a step and play the pads.</RytmScreen>
+<RytmScreen src={rytmChop} title="Cut up a break" alt="The CHOP EDIT page on the Rytm: a waveform with slice 4 of 9 selected">CHOP EDIT, on slice 4 of 9. The knobs move its start and end.</RytmScreen>
+</div>
+</section>
 
-<p class="sc-note">New in 0.5.1.2 (a small Pi-only fix release, no Rytm flash): FILL (a quick UP + RIGHT) and the other keys that wait for the Rytm's hello now work when the Pi starts or updates while the Rytm is already on, and the CONNECTED screen no longer stays up or comes back after the Rytm connects. See the <a href="/sidecar-expander/release-notes/#sidecar-0512">release notes</a>.</p>
+<section class="hp-section hp-wrap" id="how" aria-labelledby="hp-how">
+<h2 id="hp-how">How it works</h2>
+<ol class="hp-steps">
+<li><strong>You play the Rytm</strong><span>Its trigs, knob turns and p-locks go to the Pi over the USB cable.</span></li>
+<li><strong>The Pi makes the sound</strong><span>It plays the new machines and effects, and draws their pages on the Rytm's screen.</span></li>
+<li><strong>You hear it from the Rytm</strong><span>A new sound comes back on its own track, through the Rytm's analog filter, overdrive and amp.</span></li>
+</ol>
+<p>Everything the Rytm does on its own still works. Unplug the Pi and it is a normal Rytm again. <a class="hp-link in-text" href="/sidecar-expander/introduction/how-sidecar-works/">More about how it works</a></p>
+<div class="hp-pair">
+<div class="hp-card">
+<h3 class="hp-pill">What you need</h3>
+<ul class="hp-parts">
+<li>Analog Rytm MKII <span class="hp-soft">on OS 1.74</span></li>
+<li>Raspberry Pi 5 <span class="hp-soft">recommended, or 4B</span></li>
+<li>4 GB of memory <span class="hp-soft">recommended, at least 2 GB</span></li>
+<li>The official power supply <span class="hp-soft">27 W for a Pi 5</span></li>
+<li>A heatsink or a fan</li>
+<li>A microSD card <span class="hp-soft">1 GB or more</span></li>
+<li>A USB A-to-B cable <span class="hp-soft">to the Rytm</span></li>
+<li class="hp-soft">Optional: a touchscreen</li>
+</ul>
+<a class="hp-link" href="/sidecar-expander/introduction/hardware/">Hardware in detail</a>
+</div>
+<div class="hp-card hp-risk">
+<span class="hp-pill coral">Before you start</span>
+<h3>You flash your own Rytm</h3>
+<p class="hp-soft">You download OS 1.74 from Elektron, and our patcher changes it in your browser. Nothing is uploaded.</p>
+<p class="hp-soft">Back up your projects, kits, sounds and samples first. You can go back to the stock OS at any time.</p>
+<p class="hp-soft">Sidecar is unofficial and still in public testing. It is not affiliated with Elektron, it may affect your warranty, and you use it at your own risk.</p>
+<div class="hp-row">
+<a class="hp-link" href="/sidecar-expander/getting-started/recovery/">Back to stock</a>
+<a class="hp-link" href="/sidecar-expander/introduction/what-works-now/">What has been tested</a>
+</div>
+</div>
+</div>
+</section>
 
-<p class="sc-note">New in 0.5.1 (Pi only, no Rytm flash): new touchscreen themes and layouts, touch controls, a <a href="/sidecar-expander/using/machine-catalog/">catalog of community machines</a> in the web page, the BP303 bass machine and a USB unplug fix. New in 0.5.0, with the Rytm firmware 0.5.0 (OS 1.74 only): user send effects (PHASER, BBD, NIMBUS, GALACTIC), the SAMPLER machine and SAMPLE EDIT, FILL, the Rytm's own parameters on the XY pad and MIDI learn, a ready-made SD card image, and updating from the web page. Sidecar voices are about 9 dB quieter than in 0.4.x. See the <a href="/sidecar-expander/release-notes/">release notes</a>.</p>
+<section class="hp-section hp-wrap" aria-labelledby="hp-look">
+<h2 id="hp-look">A closer look</h2>
+<div class="hp-looks">
+<CloserLook src={touchSeq} label="Touchscreen" title="Whole chords on one track" href="/sidecar-expander/using/sequencer/" more="The sequencer" alt="The sequencer on the touchscreen: a piano roll with minor seventh chords, and a row of chord buttons under it">Turn a Rytm track into a poly track. Stamp a chord, strum it, or draw notes in the piano roll. The same steps are on the Rytm's own screen.</CloserLook>
+<CloserLook src={touchChop} label="Touchscreen" title="Cut a break, play the slices" href="/sidecar-expander/using/chop/" more="How CHOP works" alt="The CHOP page on the touchscreen: a break cut into 12 slices, with a table of their settings">Slice on a grid, on the hits, or by tapping along. Each slice has its own pitch, level, envelope and direction. Play them from trigs, pads or a poly track.</CloserLook>
+<CloserLook src={webMix} phone={webMixPhone} label="Web page" title="Mix in your browser" href="/sidecar-expander/using/web-ui/" more="The web page" alt="The web page's mixer: strips named BD, SD, RS/CP and so on, with their inserts, meters and faders">Open sidecar.local on a laptop or phone. The mixer shows the Sidecar's voices by track name, each with an EQ, two inserts and its sends.</CloserLook>
+<CloserLook src={touchRecorder} label="Touchscreen" title="Take the whole jam home" href="/sidecar-expander/using/recorder/" more="The recorder" alt="The recorder on the touchscreen while it records eight files, with a meter for every source">Record the Rytm's tracks, the Sidecar's voices and the effect returns as separate 24-bit files. Drop them in your DAW and they line up.</CloserLook>
+</div>
+</section>
 
-<p class="sc-note">New in 0.4.4, with the Rytm firmware 0.4.4: a held step's values on the <a href="/sidecar-expander/using/rytm-side/#the-src-view">SRC view</a>, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page opened by its shortcut, and the CONNECTED screen when the Rytm boots after the Sidecar. See the <a href="/sidecar-expander/release-notes/#sidecar-044">release notes</a>.</p>
+<section class="hp-section hp-wrap" aria-labelledby="hp-get">
+<div class="hp-card hp-get">
+<h2 id="hp-get">Get Sidecar</h2>
+<div class="hp-doors">
+<a class="hp-door main" href="/sidecar-expander/getting-started/setup/"><strong>Set up</strong>New here? All the steps on one page.</a>
+<a class="hp-door" href="/sidecar-expander/getting-started/upgrading/"><strong>Upgrade</strong>For a Sidecar that already runs.</a>
+<a class="hp-door" href="/sidecar-expander/introduction/what-is-sidecar/"><strong>Manual</strong>What everything does.</a>
+<a class="hp-door" href="/sidecar-expander/about/community/"><strong>Discord</strong>Ask a question, or show what you made.</a>
+</div>
+<div class="hp-latest">
+<span>Latest: <strong>0.6.0</strong></span>
+<a class="hp-link" href="/sidecar-expander/release-notes/#sidecar-060">Release notes</a>
+<a class="hp-link" href="https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0">Downloads</a>
+</div>
+</div>
+</section>
 
-<p class="sc-note">New in 0.4.3: the CHRO pads play from the first hit on a selected poly track, and on JUNO, PLAITS, DAISYSP, MD and user machines (the Rytm keeps the Rytm firmware 0.4.0). See the <a href="/sidecar-expander/release-notes/#sidecar-043">release notes</a>.</p>
-
-<p class="sc-note">New in 0.4.2: <a href="/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar">Overbridge through the Sidecar</a> on the Pi 5 too (the Rytm keeps the Rytm firmware 0.4.0). See the <a href="/sidecar-expander/release-notes/#sidecar-042">release notes</a>.</p>
-
-<p class="sc-note">New in 0.4.1 (the Pi only; the Rytm keeps the Rytm firmware 0.4.0): <a href="/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar">Overbridge through the Sidecar</a> on the Pi 4 (opt-in; the Pi 5 in 0.4.2) with the USB-C mode switch, fixes for USB dropouts and for the Rytm coming back after a cable pull, DSP SAMPLE no longer silent after a machine change, the web page's buttons in Chrome, and MODEL E in the user machines zip. See the <a href="/sidecar-expander/release-notes/#sidecar-041">release notes</a>.</p>
-
-<p class="sc-note">New in 0.4.0: <a href="/sidecar-expander/using/master-fx/">master FX</a>, the SAT saturator, the <a href="/sidecar-expander/using/midi-machine/">MIDI machine</a>, the <a href="/sidecar-expander/using/arpeggiator/">arpeggiator</a> and arp locks, the USER SLOTS page, the SOPHIE user machine, <a href="/sidecar-expander/using/analog-four/">Analog Four MKII</a> support, and fixes on the Rytm (the SRC page's view after a BANK tap, a drawing race that could make the animated SRC pages flicker). See the <a href="/sidecar-expander/release-notes/#sidecar-040">release notes</a>.</p>
-
-<p class="sc-note">0.3.2 added experimental <a href="/sidecar-expander/developers/digitakt/">Digitakt</a> support (emulator only) and the Touch Display 2 on the Pi 5.</p>
-
-<p class="sc-note">Sidecar 0.5.3 uses the Rytm firmware 0.5.3, which runs on Analog Rytm MKII OS 1.74 only. The Analog Four MKII runs on OS 1.56.</p>
-
-<p class="sc-note">Unofficial tester release, not affiliated with or endorsed by the maker of the Analog Rytm; "Analog Rytm", "Analog Four", "Digitakt" and "Overbridge" are their trademarks, used only to say what this works with. Nothing you open here uploads your files. Code under the GNU GPL; see the <a href="/sidecar-expander/about/licence/">licence page</a> and the <a href="https://github.com/trigcondition/sidecar-expander/blob/main/THIRD_PARTY_LICENSES">third-party licences</a>.</p>
+<div class="hp-foot hp-wrap">
+<nav class="hp-foot-links" aria-label="More pages">
+<div>
+<h2>Get going</h2>
+<ul>
+<li><a href="/sidecar-expander/getting-started/start-here/">The short route</a></li>
+<li><a href="/sidecar-expander/patcher/">Rytm patcher</a></li>
+<li><a href="/sidecar-expander/getting-started/config-editor/">Card config editor</a></li>
+<li><a href="/sidecar-expander/using/key-combinations/">Key combinations</a></li>
+</ul>
+</div>
+<div>
+<h2>Where it stands</h2>
+<ul>
+<li><a href="/sidecar-expander/introduction/what-works-now/">What works now</a></li>
+<li><a href="/sidecar-expander/roadmap/">Roadmap</a></li>
+<li><a href="https://github.com/users/trigcondition/projects/1">Roadmap board</a></li>
+<li><a href="https://github.com/trigcondition/sidecar-expander/issues/new/choose">Tester report</a></li>
+</ul>
+</div>
+<div>
+<h2>Other boxes</h2>
+<ul>
+<li><a href="/sidecar-expander/using/analog-four/">Analog Four MKII</a></li>
+<li><a href="/sidecar-expander/developers/digitakt/">Digitakt (experimental)</a></li>
+<li><a href="/sidecar-expander/0.2/introduction/pi-vs-teensy/">Sidecar Mini (0.2 docs)</a></li>
+</ul>
+</div>
+<div>
+<h2>About</h2>
+<ul>
+<li><a href="/sidecar-expander/about/licence/">Licence</a></li>
+<li><a href="https://github.com/trigcondition/sidecar-expander/blob/main/THIRD_PARTY_LICENSES">Third-party licences</a></li>
+<li><a href="/sidecar-expander/about/credits/">Credits</a></li>
+<li><a href="/sidecar-expander/about/disclaimer/">Disclaimer</a></li>
+</ul>
+</div>
+</nav>
+<p class="hp-small">Sidecar, by trigcondition. Free software under the GNU GPL. Not affiliated with or endorsed by Elektron. "Analog Rytm", "Analog Four", "Digitakt" and "Overbridge" are trademarks of their owner, used only to say what this works with.</p>
+</div>
+</Home>

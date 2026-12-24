@@ -1,28 +1,30 @@
 ---
 title: Patch and flash the Rytm
-description: "The Rytm firmware 0.5.3 (for Sidecar 0.5.3, OS 1.74 only; the 0.5.2 build for Sidecar 0.5.2; the 0.5.1.1 build for Sidecar 0.5.1.1 and 0.5.1.2; the 0.5.0 build for Sidecar 0.5.0 and 0.5.1; 0.4.4 and 0.4.0 for the older Sidecars, also for OS 1.73): patch your own stock OS 1.74 file in the browser patcher, check it, and send it to the Rytm with Transfer. You can move between 1.73 and 1.74 in both directions with Elektron's own files. Advanced: build the same file with elekloader. The 0.2.0 builds."
+description: "The Rytm firmware 0.6.0 (for Sidecar 0.6.0, OS 1.74 only; the 0.5.3 build for Sidecar 0.5.3; the 0.5.2 build for Sidecar 0.5.2; the 0.5.1.1 build for Sidecar 0.5.1.1 and 0.5.1.2; the 0.5.0 build for Sidecar 0.5.0 and 0.5.1; 0.4.4 and 0.4.0 for the older Sidecars, also for OS 1.73): patch your own stock OS 1.74 file in the browser patcher, check it, and send it to the Rytm with Transfer. You can move between 1.73 and 1.74 in both directions with Elektron's own files. Advanced: build the same file with elekloader. The 0.2.0 builds."
 sidebar:
   order: 2
 ---
 
-The Rytm side of Sidecar is a set of mods to the Rytm's OS. The Rytm firmware 0.5.3, for Sidecar 0.5.3 (0.5.2, 0.5.1.1 and 0.5.0 before it), is built for **OS 1.74 only** (the older Rytm firmware 0.4.4 has a build for OS 1.74 and one for OS 1.73). We do not distribute firmware, stock or modified. You build the modified firmware from **your own** stock OS file on your own computer, and check that the result is bit-identical to the build we tested.
+The Rytm side of Sidecar is a set of mods to the Rytm's OS. The Rytm firmware 0.6.0, for Sidecar 0.6.0 (0.5.3, 0.5.2, 0.5.1.1 and 0.5.0 before it), is built for **OS 1.74 only** (the older Rytm firmware 0.4.4 has a build for OS 1.74 and one for OS 1.73). We do not distribute firmware, stock or modified. You build the modified firmware from **your own** stock OS file on your own computer, and check that the result is bit-identical to the build we tested.
 
 :::caution
 Back up first: use Transfer to back up your projects, kits, sounds and samples. Read [Recovery to stock](/sidecar-expander/getting-started/recovery/) before you flash.
 :::
 
-## The Rytm firmware 0.5.3: patch it in your browser
+## The Rytm firmware 0.6.0: patch it in your browser
 
-Sidecar 0.5.3 comes with the Rytm firmware 0.5.3, for **OS 1.74 only**. It is the 0.5.2 firmware plus the lag fix for heavy projects (the Rytm's audio-block hooks skip their work when nothing is wanted, the stock sample player skips silent voices, the send FX report compares only the tracks that changed), the Rytm going quiet until a Sidecar says hello, and a guard on the stock USB queue ([Release notes](/sidecar-expander/release-notes/#sidecar-053)). **Pi 0.5.3 with Rytm 0.5.3 is the tested pair.** The Pi 0.5.3 is built to keep working with a Rytm still on 0.5.2, but that pair was not tested on hardware, and the lag fix and the quiet need these files. Back up your projects first.
+Sidecar 0.6.0 comes with the Rytm firmware 0.6.0, for **OS 1.74 only**. It is 0.5.3 on a leaner base, plus the Rytm side of FX OFFLOAD, a second LFO per track (LFO 2), SEND FX 1 and 2 as lockable fields with scene locks and PERF that play, paired tracks that use their own sends, the Rytm's lights and keys on the SEQ page, and a fix for page lights that stayed lit after a poly track ([Release notes](/sidecar-expander/release-notes/#sidecar-060)). **Pi 0.6.0 with Rytm 0.6.0 is the tested pair.** The Pi 0.6.0 works with a Rytm on older firmware, without FX OFFLOAD, LFO 2 and the load meter; a Rytm 0.6.0 on an older Pi was not tested. Back up your projects first.
+
+The Rytm firmware 0.5.3, which 0.6.0 builds on, is the 0.5.2 firmware plus the lag fix for heavy projects (the Rytm's audio-block hooks skip their work when nothing is wanted, the stock sample player skips silent voices, the send FX report compares only the tracks that changed), the Rytm going quiet until a Sidecar says hello, and a guard on the stock USB queue ([Release notes](/sidecar-expander/release-notes/#sidecar-053)). **Pi 0.5.3 with Rytm 0.5.3 is the tested pair.** The Pi 0.5.3 is built to keep working with a Rytm still on 0.5.2, but that pair was not tested on hardware, and the lag fix and the quiet need these files. Back up your projects first.
 
 The Rytm firmware 0.5.2, which 0.5.3 builds on, added the Rytm side of MORPH with scene edit on the Rytm's own pages, full effect names, the WAVETABLE labels and the answer to the Pi's re-hello ([Release notes](/sidecar-expander/release-notes/#sidecar-052)). The Rytm firmware 0.5.1.1, which 0.5.2 builds on, added no stray Rytm sample under a Sidecar machine, smooth scrolling in the machine list and a little CPU back ([Release notes](/sidecar-expander/release-notes/#sidecar-0511)).
 
 The 0.5.0 firmware, which 0.5.1.1 builds on, added the Rytm side of the SAMPLER machine, the Rytm's own parameters on the XY pad, MIDI learn and poly-track p-locks, UP + RIGHT for FILL, the sample browser's preview, quick load and file menu, and send FX BASE and WIDTH ([Release notes](/sidecar-expander/release-notes/#sidecar-050)). A Rytm on the Rytm firmware 0.4.4 also works with the Sidecar 0.5.0 card, without those. A Rytm on OS 1.73 needs Elektron's stock OS 1.74 first ([below](#which-os-174-or-173)). (The Rytm firmware 0.4.4: [below](#the-rytm-firmware-044-older); 0.4.0: [below](#the-rytm-firmware-040-older); the 0.3.1 build: the [0.3 docs](/sidecar-expander/0.3/getting-started/patch-and-flash/).) For an Analog Four MKII, see [Analog Four MKII](/sidecar-expander/using/analog-four/#install).
 
-The [patcher](/sidecar-expander/patcher/) turns your stock OS file into the Rytm firmware 0.5.3 in your browser. Nothing is uploaded: the page reads your file and fetches only its own patch files.
+The [patcher](/sidecar-expander/patcher/) turns your stock OS file into the Rytm firmware 0.6.0 in your browser. Nothing is uploaded: the page reads your file and fetches only its own patch files.
 
 1. Download the stock OS from Elektron's Analog Rytm MKII support page: `Analog-Rytm_MKII_OS1.74_dist.zip`. Unzip it: you need `Analog-Rytm_MKII_OS1.74.syx`.
-2. Open the [patcher](/sidecar-expander/patcher/). Leave the build on **`rel0-5-2-os1.74`** (the default).
+2. Open the [patcher](/sidecar-expander/patcher/). Leave the build on **`rel0-6-0-os1.74`** (the default).
 3. Drop the stock `.syx` on the page, or click to choose it. Only the unmodified file is accepted.
 4. Press **Patch**, then **Save .syx**. The page checks the result itself and saves nothing if it is wrong.
 5. Send the saved file to the Rytm with Transfer ([below](#send-it-to-the-rytm)).
@@ -31,7 +33,8 @@ The result is bit-identical to the elekloader build we tested ([below](#advanced
 
 | Build | Saved file | SHA-256 |
 |---|---|---|
-| `rel0-5-3-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-5-3.syx` | `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7` |
+| `rel0-6-0-os1.74` | `Analog-Rytm_MKII_OS1.74_rel0-6-0.syx` | `fc82626a0544a685c56b8742d8a3a5b4afde6ca77a91bc3cfda6d8f9ce9082da` |
+| `rel0-5-3-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-3.syx` | `13d04dfb1bdb460ea1bb29365e1cf13b9fe908219a9b33d1ae48e7dfdb23f4b7` |
 | `rel0-5-2-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-2.syx` | `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966` |
 | `rel0-5-1-1-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx` | `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c` |
 | `rel0-5-0-os1.74` (older) | `Analog-Rytm_MKII_OS1.74_rel0-5-0.syx` | `17bcca0119c97676567018f1f42c5f1206948bf632f0444410dd69caa6649514` |
@@ -39,7 +42,7 @@ The result is bit-identical to the elekloader build we tested ([below](#advanced
 ### Which OS: 1.74 or 1.73
 
 - **OS 1.74** is what Elektron offers now: their Rytm MKII support page has only `Analog-Rytm_MKII_OS1.74_dist.zip`, with the stock `Analog-Rytm_MKII_OS1.74.syx` inside. If you don't have a 1.73 file, use 1.74. The 1.74 build has run on a real Rytm: stock 1.74 first, then the Sidecar's 1.74 build, with the Sidecar machines, the pages, the send FX (including ROUTE PRE), the MASTER page and kit save and reload all working.
-- **OS 1.73** has no Rytm firmware 0.5.x: the last build for it is the Rytm firmware 0.4.4 ([below](#the-rytm-firmware-044-older)). To use 0.5.3 or any 0.5.x, flash Elektron's stock 1.74 first. Elektron no longer offers 1.73 for download, so if you want to keep the way back, keep your own copy of `Analog-Rytm_MKII_OS1.73.syx`.
+- **OS 1.73** has no Rytm firmware 0.5.x: the last build for it is the Rytm firmware 0.4.4 ([below](#the-rytm-firmware-044-older)). To use 0.6.0 or any 0.5.x, flash Elektron's stock 1.74 first. Elektron no longer offers 1.73 for download, so if you want to keep the way back, keep your own copy of `Analog-Rytm_MKII_OS1.73.syx`.
 - **Use the build for the OS of your stock file.** elekloader refuses a module made for another OS.
 - **Moving between 1.73 and 1.74 works in both directions.** Flashing Elektron's stock 1.73 or stock 1.74 file always works (checked on a unit), whether the Rytm runs stock or the Sidecar's build. Recovery is the stock file of the OS you want to be on. Back up your projects before any OS change, as always. Elektron's site now offers only 1.74, so to be able to go back to 1.73 you need your own copy of that file.
 
@@ -50,6 +53,8 @@ The result is bit-identical to the elekloader build we tested ([below](#advanced
 **Projects should carry over** to 1.74: its project, kit, sound and pattern code is 1.73's with its addresses moved, and it only adds the Outbox's main-output routing. That was checked in the code and in the emulator, and a kit saved and reloaded on a real Rytm on 1.74. Back up every project first, as before any OS change.
 
 ## Advanced: build it with elekloader
+
+**0.6.0:** the Rytm firmware 0.6.0 sits on our own build of elekloader's core 0.23 and needs the storage lockfile that comes with it. Its steps and hashes are in `docs/ELEKLOADER.md` of the [sidecar-mods source](https://github.com/trigcondition/sidecar-mods); the file it must give is the one in the table above. The steps below are for the 0.5.3 firmware.
 
 You do not need this: the patcher above makes the same file. If you would rather build it yourself, the 0.5.3 Rytm firmware also comes as an [elekloader](https://github.com/irpina/elekloader) **bundle**: two module files that elekloader's web page (or its command line) puts into your stock OS 1.74 file. The result is one `.syx` that you flash like any OS update. It is made for the Sidecar 0.5.3 card (the tested pair); it should also work with the 0.5.1.2, 0.5.1.1, 0.5.1 and 0.5.0 cards (untested), without what needs the new files.
 

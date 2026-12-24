@@ -54,12 +54,18 @@ A column of keys on the right in the OLED theme, and in the SIDECAR theme a row 
 | **INSERT FX** | FX, UP + T5 | the selected voice's two insert slots, its sends, its [OUT route](/sidecar-expander/using/stereo-out/) and the three buses ([Insert FX](/sidecar-expander/using/insert-fx/)) |
 | **SONG** | SONG, UP + T6 | the song recorder's timeline, ARM, REPLAY ([Song recorder](/sidecar-expander/using/song-recorder/)) |
 | **REC** | REC, UP + T7 | the Overbridge recorder and its takes, with playback (below) |
-| **SCOPE** | UP + T9, a tap on VOICE's scope | a scope of one channel over eleven level meters (below) |
+| **SCOPE** | UP + T9, a tap on VOICE's scope | a scope or, with VIEW, a spectrum of one channel over eleven level meters (below) |
 | **SIDECAR STATUS** | UP + T10, a tap on HOME's NOW panel | voices, CPU, links, versions and the sample library (below) |
 | **PROJECT** | UP + T12, a tap on HOME's PROJECT panel | the card's projects, export and import of [bundles](/sidecar-expander/using/projects-bundles/#the-touchscreen-project) |
-| **SET** | SET, UP + T8 | Settings: Sound (with the USB-C mode, CLASS or OVERBRIDGE, 0.4.1: [Overbridge through the Sidecar](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar)), Send FX, Display, Pool, About, and a System tab (test signals, buffer settings, the CPU clock) |
+| **SET** | SET, UP + T8 | Settings: Sound (with the USB-C mode, CLASS or OVERBRIDGE, 0.4.1: [Overbridge through the Sidecar](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar)), Send FX, Display, Pool, **Offload** (0.6.0, [below](#the-offload-tab-and-the-fx-badge)), About, and a System tab (test signals, buffer settings, the CPU clock) |
 
 The sampler and the auto-sampler (UP + T11) open on the Rytm's screen; the touchscreen has no pages for them, nor for the LFOs and Wi-Fi (those are on the Rytm and the web page). The touch test lives on Settings > Display; it leaves HOME after the first tap.
+
+### The XY page: two fingers
+
+<span class="sc-test">in testing</span> (0.6.0, not tried on a unit)
+
+The XY page takes **two fingers**. One finger drags the pad. The other can press HOLD, SETUP, a slider or a picker at the same time. The pad follows the finger that touched it first: a second finger landing on the pad is ignored until the first one lifts, and then it takes over the drag. Switching HOLD while a finger is on the pad works. The pad starts a little lower than before, so the title has room. The other pages stay single touch (the SEQ page's two-finger pinch is as before). A touchscreen that reports only one finger stays single touch.
 
 When the Rytm is away, VOICE, INSERT FX and PAT keep the last data and say `NO RYTM: SHOWING LAST`.
 
@@ -107,6 +113,40 @@ The [recorder](/sidecar-expander/using/recorder/) on the touchscreen: REC / STOP
 An oscilloscope of one Overbridge channel: TRACK (the Rytm's selected track, following it), MAIN, a track's stem, or IN L / R (the FX return while it is on). Under it, the eleven channels' level meters (MAIN as L / R); tap a meter to show that channel, TRACK to follow the selection again. The timebase (43 ms .. 2.7 s a screen, triggered up to 85 ms, a sweep from 171 ms), GAIN (AUTO, or x1 .. x64), FREEZE (the trace held, the meters go on).
 
 ![SCOPE (OLED): MAIN, triggered, 10.6 MS/DIV, the eleven meters and TRACK BD](../../../assets/touch/oled-scope-main.png)
+
+#### The spectrum (VOICE > Scope > View)
+
+<span class="sc-test">in testing</span> (0.6.0, Pi only; the pictures below are a made-up drum mix run through the real analysis, not a recording from a Rytm)
+
+Tap **VIEW** to swap the waveform for a spectrum, and tap it again to go back. **It needs the Rytm's Overbridge audio:** without it the page says "No Overbridge audio yet".
+
+- **The signal.** The spectrum keeps its own signal, MAIN at first, so switching views does not move the scope's TRACK. Tap a meter to pick a channel, or TRACK to follow the track selected on the Rytm. A pair such as CH/OH shares one meter.
+- **BARS or LINE** changes the drawing: 64 bands from 20 Hz to 20 kHz.
+- **The peak trace** falls slowly (DECAY), stays (HOLD) or is off (OFF). **CLEAR PEAKS** resets it.
+- **FREEZE** holds the picture and **RUN** goes on. A new signal picked while frozen runs again.
+- **Touch the plot** to read a frequency and its level, for example `204 HZ / -32.7 DBFS`.
+- **SLOPE** tilts the picture so that music looks more level towards the highs. It starts at 0, where the axis is true dBFS like the meters under it. The numbers you read by touch stay the real levels.
+- Your choices are remembered.
+
+![The spectrum (OLED): MAIN, BARS, DECAY, the eleven meters under it](../../../assets/touch/oled-spectrum-bars.png)
+![The spectrum (SIDECAR): MAIN, LINE, DECAY](../../../assets/touch/sidecar-spectrum-line.png)
+
+### The OFFLOAD tab and the FX badge
+
+<span class="sc-test">in testing</span> (0.6.0, not tried on a unit)
+
+The badge at the top of the screen says who plays the Rytm's delay and reverb: **FX: SC** (the Sidecar) or **FX: RYTM**. It is dimmed while the Rytm is being asked and shows **FX: -** while nothing is known. **Tap the badge** to open **Settings > Offload**, and tap **Off** or **On** to switch [FX OFFLOAD](/sidecar-expander/using/fx-offload/).
+
+- **The tab** says in words who plays the effects, whether the Rytm's own effects are stopped (gate closed) or running (gate open), and why a switch cannot go on, if so: the Rytm needs the new firmware, `stockfx=0` is set, or `stockfx4x=1` is set while USB-C is in mirror mode.
+- **Only while the Rytm is stopped.** If it plays, the tab says "Stop the Rytm first." and the switch goes back.
+- **The same switch** as the PROJECT page on the Rytm, the web page and the console. It is saved with the project.
+- **Two taps from any page** (the badge, then Off or On) in the SIDECAR and GRID themes and the high-contrast looks, where the badge sits in the header on every page. In the OLED theme the badge is on HOME and the settings pages only: press SET first on another page.
+- **SAMPLE OFFLOAD** on the tab is greyed out: it is not available. Nothing there can be switched.
+- After a change the Rytm's screen briefly shows `FX ENGINE: SIDECAR` or `FX ENGINE: RYTM` (not at boot).
+
+![Settings > Offload (OLED): FX OFFLOAD with Off and On, SAMPLE OFFLOAD greyed out](../../../assets/touch/oled-offload.png)
+![Settings > Offload (SIDECAR)](../../../assets/touch/sidecar-offload.png)
+![HOME (SIDECAR) with the FX: SC badge in the header](../../../assets/touch/sidecar-home-fx-badge.png)
 
 ### SIDECAR STATUS
 

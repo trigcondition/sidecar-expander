@@ -56,7 +56,7 @@ sidebar:
 | **UP + YES** | anywhere | the Sidecar's remote pages (SIDECAR first); again: leave. YES on SIDECAR: the SIDECAR MENU |
 | **UP + TRIG** | any track | the SEQ page of a poly track; on another track, the make prompt (or why it cannot be one) |
 | **UP + SRC** | a track on GRANULAR, WAVETABLE, MULTISAMPLE or DSP SAMPLE | the source list in one press: the machine's POOL bank list (DSP SAMPLE: its SMP list, knob D of the SMPL page) |
-| **UP + LFO** | anywhere | the Sidecar's [LFO page](/sidecar-expander/using/lfo/); again: leave |
+| **LFO** (the Rytm's key) | a track | the [LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages): the Rytm's LFO, LFO 2 (needs [FX OFFLOAD](/sidecar-expander/using/fx-offload/)), SIDECAR LFO 1, SIDECAR LFO 2. **UP + LFO** is the same key from 0.6.0; before that it opened the Sidecar's LFO page |
 | **UP + RIGHT** | anywhere (0.5.0) | [FILL](/sidecar-expander/using/fill/) on the selected track; again or NO: leave. **UP + LEFT** is taken for a later release |
 | **UP + FLTR** | anywhere | the selected track's [ARP page](/sidecar-expander/using/arpeggiator/) (0.4.0); again: leave |
 | **UP + FX** | anywhere | the [INSERT page](/sidecar-expander/using/insert-fx/); again: leave |

@@ -272,6 +272,28 @@ Held-step copy is one-handed: hold the trigs first, then UP, then RECORD, STOP o
 
 Paste on another pattern: select it (BANK + trig), then paste, as on the Rytm. Pattern and track copy / paste with poly tracks: <span class="sc-ok">hardware</span>.
 
+### BANK menu: copy, paste and clear another pattern
+
+<span class="sc-ok">hardware</span> (0.6.0: copy, paste and clear of a pattern with poly tracks, tried on a Pi 5 with the final Rytm image; a paste to several patterns and the report of up to 16 targets are tested on the Mac and in the emulator)
+
+In the BANK menu you can copy, paste and clear a pattern without going to it: hold BANK, hold the pattern's trig key as well, and then **hold** RECORD (copy), STOP (paste) or PLAY (clear) too. The Rytm asks first (`PASTE PATTERN?`, `CLEAR 1 PATTERN?`) and does it when you keep holding the keys for about a second. A short tap does nothing. These are the Rytm's own keys.
+
+- **Copy and paste.** The Sidecar follows them on the other pattern's own saved steps. The pattern you are in, its playing and its undo are not touched. A paste to several patterns is written to the card one pattern at a time.
+- **No undo.** The Rytm has no undo for a BANK edit, and the Sidecar has none either. A BANK edit of a pattern also ends an older undo of that same pattern, so old steps cannot come back onto the new ones.
+- **Up to 16 patterns at once.** The Rytm firmware 0.6.0 reports every target of one BANK paste or clear (up to the 16 trig keys), and the Sidecar writes them one by one.
+- **Clear is followed.** The Rytm firmware 0.6.0 says which pattern a BANK clear cleared, and the Sidecar clears the poly tracks of that pattern, not of the one you are in. FUNC + PLAY clears the pattern you are in, as before. (Before 0.6.0 the Sidecar cleared the poly tracks of the pattern you were in instead: that is fixed.) The Rytm does not report the clear it makes while it builds a +Drive; the Sidecar does nothing then.
+
+### While a project loads
+
+When you pick another project, the Rytm is already on the new one while the Sidecar is still loading it, and a rename or a slot question on the PROJECT page can keep the old project there for up to 2 minutes. In that time the Sidecar refuses edits to the poly tracks, so they cannot land in the old project (the Sidecar's other settings are refused too: see [While a project loads](/sidecar-expander/using/projects-bundles/#while-a-project-loads)):
+
+- It refuses the Rytm's own copy, paste, clear and undo, your edits on the Sidecar's screens, live recording and the POLY CONFIG settings. The bottom bar says why (the Rytm's screen shows the same line on its other pages): `PROJECT LOADING`, `ANSWER THE PROJECT PAGE` (a question is open on the PROJECT page) or `PROJECT CHANGING: TRY AGAIN` (the project's files are being moved or switched).
+- A pattern copy (the Rytm's COPY) made while the project loads is not refused: it is taken once the project has loaded. With a question open or a switch under way it is refused too.
+- A note undo says `PROJECT LOADING`, and so does the question about keeping notes (`PROJECT LOADING: NOTES KEPT`).
+- The refusal asks again each time, so it ends by itself when the load ends, the question is answered or it times out.
+
+Wait until the project has loaded, then edit.
+
 ## Saving and reloading
 
 The Rytm's **SAVE PATTERN** and **RELOAD PATTERN** (the PATTERN menu, FUNC + SCNE) and **SAVE TRACK** / **RELOAD TRACK** (the TRACK menu, FUNC + CHRO) act on the poly tracks too:
@@ -392,6 +414,8 @@ Trig held + FUNC + RECORD / STOP / PLAY, from the 0.3 test builds, still works. 
 - The files belong to the Rytm's project slot. A rename needs nothing; SAVE AS and copy / paste of a project take them along ([Projects by slot](/sidecar-expander/using/projects-bundles/#projects-belong-to-the-rytms-slot)).
 - The SEQ page's playhead moves at most 4 times a second, to keep the Rytm's UI responsive.
 - First hardware use on a Pi 4. Nothing is confirmed on a Pi 5 yet.
+- **BANK menu edits** (see [above](#bank-menu-copy-paste-and-clear-another-pattern)) have no undo.
+- **Edits made while a project loads are refused**, not kept for the new project (a pattern copy is the one exception).
 
 ## More sequencer pages: direction, speed, scale, random, ratchets, slides, FX column
 

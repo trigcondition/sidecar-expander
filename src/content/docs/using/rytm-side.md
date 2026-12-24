@@ -118,6 +118,54 @@ Knobs that pick from a list step **one item per detent**, like the Rytm's own FI
 
 Knobs with a number inside a zone (RINGS' model with its structure, say) stay continuous.
 
+## Slower knobs on the Sidecar's pages
+
+Tried on a unit with a release candidate of 0.6.0.
+
+On the pages the Sidecar draws, a knob that sets a number moves **one unit for every three counts** of the encoder, as the Rytm's own pages do. Your first count after a pause still moves one unit at once, so a slow turn is not lost, and a turn the other way starts counting again. A knob that does not move a whole unit changes nothing and takes no lock.
+
+It applies to the number knobs of the voice pages (the values, not the lists), the LFO pages' fade, depth and free rate, INSERT FX, MASTER FX, LOOP, POLY, REC, MORPH's values and CHOP's and AUTO's number knobs. Knobs that pick from a list are unchanged.
+
+## The pattern in the bottom bar
+
+The bottom bar of the Sidecar's pages shows the Rytm's **active pattern** at the right, as A01 to H16, once the Sidecar knows it (not with an Analog Four). A long prompt in the bar hides it.
+
+## Locks on the SEND FX values
+
+**SFX1** and **SFX2** (each track's sends) and the FX track's **P2..P5** of both effects are fields of their own: a lock on one never locks another.
+
+- **Scene locks play.** Hold a scene's pad and turn one of these knobs: the lock is stored and plays when the scene is on, and the knob shows the lock's box and value as for a stock parameter.
+- **PERF plays on them too** (new in 0.6.0), just like scenes. Hold PERF and a pad and turn the knob: the box shows the depth, and LOCKS counts it. Then the pads in PERF mode, QUICK PERF and the encoders of a MIDI controller move the value, as they do for any stock parameter. Several macros can move one parameter; the last one you touch wins, as on the Rytm. QUICK PERF keeps its value when the kit changes, and the new kit's depths follow it at once. FUNC + QUICK PERF mutes them all.
+- **A scene or a trig lock sets the value, and PERF moves it from there.**
+- **To clear one macro's performance:** in PERF mode hold FUNC and the macro's pad and press PLAY (RECORD copies it, STOP pastes it). **To remove one depth,** hold the macro's pad and turn the knob back to 0, or push the knob and let go, without turning it: the entry is taken away, as for a stock parameter. The same push removes a scene lock under a held scene pad. TYPE, ROUT, BASE, WIDTH and the knobs of pages 2 and 3 of a plugin effect are refused, and their push leaves a stock parameter's entry alone.
+- **The Sidecar must be connected to make a depth.** Without it the Rytm says `NO PERF LOCK HERE`.
+- **TYPE, ROUT, BASE and WIDTH take no scene, PERF or trig lock.** They belong to the kit or to the Sidecar.
+- **Pages 2 and 3 of a plugin effect take no scene, no trig lock and no LFO** (nor PERF). Press SRC or SMPL under a held pad and the Rytm says `PAGE 2+: NO LOCKS`.
+- **A refused lock says so.** A popup tells you what was refused, once for each hold, under a held scene or PERF pad: `NO PERF LOCK HERE` (PERF held, on TYPE, ROUT, BASE or WIDTH, or when no Sidecar is connected), `NO SCENE LOCK HERE` (a scene's pad held, on TYPE, ROUT, BASE or WIDTH) and `PAGE 2+: NO LOCKS` (pages 2 and 3 of a plugin effect). Nothing is said when the lock is accepted.
+
+![The Rytm's popup NO PERF LOCK HERE](../../../assets/rytm/nolock-perf.png)
+![The Rytm's popup NO SCENE LOCK HERE](../../../assets/rytm/nolock-scene.png)
+![The Rytm's popup PAGE 2+: NO LOCKS](../../../assets/rytm/nolock-page2.png)
+
+<small>Screenshots: the Rytm firmware 0.6.0 in the emulator.</small>
+
+Good to know:
+
+- **Depths saved in a 0.6.0 test version now play.** SFX1 and SFX2 depths that a test version of 0.6.0 saved never did anything. They play now. If a kit sounds different with PERF, turn those depths to 0.
+- **A kit sent as a SysEx dump leaves these depths out.** Save the project to keep them.
+- **Going back to an older OS loses them.** Scene locks and PERF depths on the Sidecar's own parameters are lost in whatever an older OS saves ([Going back](/sidecar-expander/getting-started/upgrading/#going-back)). Loading a project with an older OS, without saving, is safe.
+
+The scene locks and PERF on these values are <span class="sc-test">in testing</span>: they passed the emulator tests. Removing a PERF depth by pushing the knob was tried on a unit (<span class="sc-ok">hardware</span>); the rest has not been tried on a unit.
+
+## The Rytm's lights and keys on the SEQ page
+
+<span class="sc-test">in testing</span> (0.6.0, emulator; the lights are still to be checked on a unit)
+
+- **The next pattern is right after a chain.** The SEQ page shows the next pattern of the Rytm's own chain, also after a chain has run, and the Sidecar plans a poly track's first steps by it.
+- **BANK and the other stock selections show the Rytm's own trig lights.** While BANK is held or tapped (its menu), or SCALE, TRIG MUTE, ACCENT, SWING, SLIDE, QPER held or the sound browser is open, the trig keys, the PAGE lights and TRIG are the Rytm's, and the keys act as on a stock Rytm. Holding BANK and a trig now picks a pattern on a poly track too. Ours come back when you leave.
+- **The four PAGE lights show the page you are on**, in the Rytm's own reds: the viewed page brightest, the playing page blinking. TRIG is lit blue while the trig keys are the Sidecar's steps.
+- **NO leaves step recording.** When NO closes the SEQ page, GRID REC goes off too, as if you had pressed RECORD. With live recording on, NO only closes the page and recording goes on. A question, a menu, NOTE EDIT or a held step's locks still take the first NO.
+
 ## The double stop
 
 Press **STOP** twice and the Rytm cuts its delay and reverb tails. With the mods it also tells the Sidecar (an "all sound off"): both send effects fade out in about 5 ms and clear, and STUTTER drops back to the dry mix.
@@ -151,7 +199,7 @@ The remote UI lets the Sidecar draw its own pages on the Rytm's screen. The Rytm
 |---|---|---|
 | **SIDECAR** | UP + T10 | the eight voices by track with their machines, FX1 and FX2 with TYPE and PRE / POST |
 | **SYSTEM** | | the user slots U1..U5, the recorder, the Overbridge stream and underruns, the render cores' load, the network |
-| **LFO** | UP + LFO | the Sidecar's [LFOs](/sidecar-expander/using/lfo/) and the DESIGN view |
+| **LFO** | the LFO key (before 0.6.0: UP + LFO) | the Rytm's LFO, LFO 2 ([FX OFFLOAD](/sidecar-expander/using/fx-offload/)), then the Sidecar's [LFOs](/sidecar-expander/using/lfo/#the-lfo-keys-pages) and the DESIGN view |
 | **REC** | UP + T7 | the [recorder](/sidecar-expander/using/recorder/#the-rec-page-on-the-rytm): record, arm, play a take back |
 | **SCOPE** | UP + T9 | a scope of the output, a track or the inputs, with a meter per track |
 | **SAMPLE**, **AUTO** | UP + T11, again | the [sampler and the auto-sampler](/sidecar-expander/using/sampling/) |

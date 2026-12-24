@@ -5,18 +5,18 @@ sidebar:
   order: 2
 ---
 
-The Sidecar's two send effects take the Rytm's voices, each at its track's send level (AMPLITUDE 2, SFX1 and SFX2), and return the effect in stereo, wet only. How to reach the pages: [The SEND FX pages](/sidecar-expander/using/rytm-side/#the-send-fx-pages).
+The Sidecar's two send effects take the Rytm's voices, each at its track's send level (AMPLITUDE 2, SFX1 and SFX2), and return the effect in stereo, wet only. The Rytm's own delay and reverb can run on the Pi too: [FX OFFLOAD](/sidecar-expander/using/fx-offload/). How to reach the pages: [The SEND FX pages](/sidecar-expander/using/rytm-side/#the-send-fx-pages).
 
 The two send effects are FX buses 1 and 2 of the [insert FX](/sidecar-expander/using/insert-fx/): each has its own chain of two insert slots after the effect, and a third, dry bus joins them. A kit without insert settings sounds exactly as before. On a [poly track](/sidecar-expander/using/sequencer/#p-locks-on-poly-steps), held trigs + **FX** lock P2..P5 of both effects per step. For a chain on the whole mix, see [Master FX](/sidecar-expander/using/master-fx/).
 
 ## Common to every effect
 
 - **P1 is ROUTE** on every effect. **PRE** (0..63, the default) returns into the Rytm's MAIN FX input, which enters **before** the analog distortion and compressor: the return gets the Rytm's master character. **POST** (64..127) returns on MAIN, added **after** them: clean. A change crossfades in 8 ms. (Measured on a real Rytm: the POST return stayed clean with DIST at maximum; the PRE return got gritty and louder.)
-- **P2..P5** are the effect's own knobs. All can be p-locked on the FX track.
+- **P2..P5** are the effect's own knobs. All can be p-locked on the FX track. In 0.6.0 they also take scene locks and PERF, as do each track's SFX1 and SFX2 sends; pages 2 and 3 of a plugin effect take no scene, trig lock or LFO ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
 - **BASE and WIDTH** (0.5.0, knobs **G** and **H** of the SEND FX page on the Rytm, with the Rytm firmware 0.5.0) shape the effect's return like the stock DELAY and REVERB pages do. **BASE** is the high-pass edge. **WIDTH** puts the low-pass above it: the larger the WIDTH, the wider the band. At the defaults (BASE 0, WIDTH 127) both filters are off and the return passes unchanged. They are two views of the return's HPF and LPF in the [insert FX](/sidecar-expander/using/insert-fx/) EQ view, so turning one moves the other. They are not p-lockable and have no LFO target of their own (the HPF is already one). The Sidecar Mini has no inserts: the knobs show 0 and 127 and a turn does nothing lasting.
 - **Every knob's 0 is a usable default**, so a fresh kit sounds sensible. There is no level or mix knob: the sends set the level.
 - Changes are smoothed over 10 ms. A TYPE change, or a change of a zone that swaps the algorithm (RINGS' model, CLOUDSEED's character), fades out, clears and fades in: a short gap, no click.
-- The paired tracks that share a voice (RS/CP, MT/HT, CH/OH, CY/CB) send at the louder of their two send levels.
+- **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB) share one voice on the Rytm. Every hit using its own track's sends needs the Rytm firmware 0.6.0 and the Pi 0.6.0. With an older Rytm firmware the pair sends at the louder of its two tracks; a muted track, or one silenced by a solo, does not count.
 - The return is soft-limited (-6 dBFS PRE, -12 dBFS POST), except STUTTER's, which returns at unity. A runaway or invalid value clears the effect instead of blasting.
 
 **New in 0.5.0:** four user effects, PHASER, BBD, NIMBUS and GALACTIC, play in the UFX slots (TYPE 64..67): see [User effects](/sidecar-expander/using/user-effects/).

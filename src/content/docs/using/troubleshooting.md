@@ -34,6 +34,7 @@ sidebar:
 | Pi 5: the web page is slow over Wi-Fi, "503 busy" | power the Pi 5 from the 27 W adapter directly, not from a hub's port |
 | Clicks or muted voices when the Pi is hot, `CLOCK LOWERED` on STATUS | the temperature on the Status tab: see [Keeping it cool](#keeping-it-cool) |
 | The Pi restarted by itself | see [After an unexpected restart](#after-an-unexpected-restart) |
+| The pairing code keeps appearing, the Sidecar freezes when the Rytm connects, or the Rytm drops off again and again | see [The Rytm keeps disconnecting](#the-rytm-keeps-disconnecting) |
 | Pi 5: no picture on HDMI | micro-HDMI 0 (next to USB-C), connected before power-on; `hdmi_force_hotplug=1` under `[pi5]` in `config.txt` (the [card config editor](/sidecar-expander/getting-started/config-editor/) makes the file) |
 
 ## Keeping it cool
@@ -55,6 +56,31 @@ On a Pi 5 the Sidecar drives the fan header itself (AUTO, ON or OFF): see [The P
 - The Rytm's popup does not cover a page you are working on: it waits until you close the page.
 - **Lower the clock** while you find a fix: on the touchscreen **Settings > System > CPU clock** (it is not on the web page; the console's `cpumhz=1200` / `cpumhz=1000` or the same word in `cmdline.txt` do the same) runs the Pi at 1200 or 1000 MHz instead of 1500. It runs cooler, and the Sidecar's voice budget follows the clock.
 - The fan of a case with its own display (such as the GeeekPi case) is controlled by the case, not by the Sidecar: turn it on in the case's own display menu.
+
+## The Rytm keeps disconnecting
+
+You may see it as: the pairing code keeps appearing, the Sidecar freezes when the Rytm connects, or the Rytm drops off the Pi again and again. A cable that is not seated is the first thing to check. **In the case we could trace, it was a ground problem** between the Pi's power supply and the gear on the Rytm's outputs: it was stable with only the Pi's supply, the Rytm and headphones, came back with the main outs plugged in, and was stable again with the Pi on a power bank. A bad cable, port or supply can do the same.
+
+**Test it first.** Unplug everything except the Pi's own supply, the Rytm and headphones on the Rytm: no audio cables, no mixer, no computer, no other USB device. If the Rytm stays connected now, a ground problem is likely. Then put things back one at a time and see which one brings it back.
+
+**What can help**, from the cheapest:
+
+1. **Plug the Pi's supply into the same power strip as the Rytm's.**
+2. **Power the Pi from a power bank** for a quick test. A battery has no link to the mains earth. If the problem goes away, you know where it is.
+3. **Try another supply** for the Pi.
+4. **Use balanced cables** (TRS or XLR) from the Rytm to your mixer or interface.
+5. **Put a stereo line isolator with transformers** in the audio cables.
+6. **A powered USB hub** between the Rytm and the Pi (we have not tested this).
+
+**Never remove or cover the ground pin of a plug.** It is there for your safety.
+
+**Do not buy a cheap USB isolator.** They are too slow for the Rytm's USB connection.
+
+**Sidecar 0.6.0 fixes one related fault:** after many disconnects (about 70 to 135 on a Pi 5; a Pi 4 should get there sooner: calculated, not measured) the Pi could restart. It is fixed and tested on a Pi 5 with 1200 automatic disconnects.
+
+**Cable pulls by hand, on 0.6.0.** We pulled the Rytm's USB cable on both boards, slowly and quickly: 10 times on a Pi 4 and 13 times on a Pi 5. After every pull the number of USB requests in use stayed the same, the Pi did not restart and the audio had no underruns (on the Pi 5 we also heard no clicks). The 0.5.3 Pi lost 7 to 16 requests a pull. You can watch the number: the log's link-up line reads `link up, N drops since the boot, M USB requests in use`, and the Pi writes one warning, `USB requests in use of 256: a leak`, once the count passes three quarters of the pool. The disconnects themselves still need one of the fixes above.
+
+**If it keeps happening, send a log.** Download the black box right after the problem and before you restart ([the black box](#the-black-box)), and say about when it happened and what was plugged in. Also save `http://sidecar.local/log` and `/status` ([Reporting](#reporting)). The black box has no password or pairing code in it.
 
 ## After an unexpected restart
 
@@ -103,7 +129,7 @@ The releases' own lists are in the release notes: [0.4.4](/sidecar-expander/rele
 ### Raspberry Pi 4B and Pi 5
 
 - **Uploading plugins or a rescan while playing can still cause short dropouts.** The scan of `/Plugins` still runs on the control core. Do it while the sequencer is stopped.
-- **The Rytm does not connect after many replugs** (the log says `Cannot set device address`): restart the Pi. A fix is planned.
+- **The Rytm does not connect after many replugs** (the log says `Cannot set device address`): restart the Pi. A fix is planned. (0.6.0 fixes a Pi that restarted after many disconnects: see [The Rytm keeps disconnecting](#the-rytm-keeps-disconnecting).)
 
 - Wi-Fi is off in the SD card package (see the install page to turn it on); Ethernet has no DHCP client (fixed 169.254.61.60, or `ip=`).
 - The web page needs a [paired browser](/sidecar-expander/using/web-ui/#pairing-a-browser) since 0.3.0. The connection is plain HTTP: use a direct cable or a network you trust.
@@ -134,4 +160,4 @@ Use the **Tester report** form under [Issues](https://github.com/trigcondition/s
 - **The log:** `http://sidecar.local/log`, also open without pairing. It holds about the last 25 seconds: save it soon after the problem.
 - **After a crash or a dropped Rytm link:** the black box from the card ([above](#the-black-box)).
 - **After a restart by itself:** `/.rytm/prevboot.txt` from the card ([above](#after-an-unexpected-restart)).
-- **If the Rytm's screen froze:** the Rytm firmware 0.3.0 reports where its screen got stuck. The Sidecar's log then has a line with `FREEZE PROBE`: save the log at once.
+- **If the Rytm's screen froze:** the Rytm firmware reports where its screen got stuck (from 0.6.0 with the place and who called it). The Sidecar's log then has a line with `FREEZE PROBE`: save the log at once, and the black box. Leave the Rytm on until you have them. If the Rytm's MIDI OUT socket was in use (OUTPUT TO with MIDI, CLOCK SEND and TRANSPORT SEND on), see [the MIDI OUT fault](/sidecar-expander/release-notes/#the-midi-out-fault-and-its-fix); on a version before 0.6.0, OUTPUT TO on USB avoids it if you do not use MIDI OUT.

@@ -173,6 +173,17 @@ One shared memory for the samples of GRANULAR, DSP SAMPLE and MULTISAMPLE: a fil
 - **Samples load on first play (0.4.0):** nothing is loaded whole when a project opens, so projects open faster. A sample comes in when a voice selects it (GRANULAR, CHOP, DSP SAMPLE); a MULTISAMPLE instrument brings its heads, and the rest of a sample comes into memory in the background after its first note. Then it stays until the room is needed. Tables load when a voice uses them. <span class="sc-test">in testing</span>
 - MULTISAMPLE keeps the first half second of each sample in memory and streams the rest; a row can be held whole ("always in RAM", see [Stereo and the OUT route](/sidecar-expander/using/stereo-out/#the-streaming-budget)).
 
+### Loading samples while you play
+
+<span class="sc-ok">hardware</span> (0.6.0: 93 samples were added to the pool during play on a Pi 5, with a different sample locked on every step, and no voice dropped out)
+
+- **Filling the SAMPLES pool during play no longer stops the sound.** The streamed voices of DSP SAMPLE and SAMPLER never read the card on the core that renders the sound any more. Before, such a read could wait for the card while the pool filled, and every voice dropped out for a moment. If you change project while a sample, take or folder fill is still waiting for the card, what was asked for goes into the project you asked in, and a folder fill still running stops (the log says so; that part is <span class="sc-test">in testing</span>, tested on the Mac).
+- **A stream that runs dry is silent, not everything.** If the card is held up for long (a long write, a blocking connection), that voice is silent until its read is in, then goes on where it was. The log says `stream silent:` with the voice, the slot and the milliseconds, at most once a second.
+- **A first hit that comes too late is skipped.** The first play of a sample that is not in memory yet waits for the card to open the file and read its head. If the sample is not in after **250 ms**, the hit is dropped: it plays nothing, instead of a note far from its step. The log says `trig dropped, slot N not in from the card in 250 ms`. The sample still loads, so the next hit plays it.
+- **A hit on an empty pool slot plays nothing.** It no longer plays the sample of the slot before.
+- **MULTISAMPLE is unchanged.** It keeps its way of reading: its streamed reads are still taken back and run here after a wait.
+- The web page's `/status` counts both: `streamSilentMs` (the silent time of streams that ran dry) and `trigLate` (the hits dropped).
+
 ## The sample library
 
 The Sidecar keeps an index of every sample and instrument on its card, each known by a **fingerprint** of its content (a SHA-256 hash), with the path as a hint. A pool row points at a fingerprint, so:
