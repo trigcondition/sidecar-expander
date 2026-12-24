@@ -3,14 +3,14 @@
 @font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
 :root {
   color-scheme: dark;
-  --bg: #08071a; --card: #110f28; --raised: #1a1738; --line: #2c2950; --edge: #7a74b3; --text: #eeedff; --soft: #bdb9e8;
-  --violet: #9a97ff; --link: #a9a6ff; --on: #08071a; --coral: #ff7a5c; --bad: #ffb9a8; --bad-bg: #33161a; --ok-bg: #17143a;
+  --bg: #09090c; --card: #131317; --raised: #1c1c22; --line: #2c2c34; --edge: #7d7c8a; --text: #f3f2f7; --soft: #b8b7c3;
+  --violet: #9a97ff; --link: #a9a6ff; --on: #09090c; --coral: #ff7a5c; --bad: #ffb9a8; --bad-bg: #33161a; --ok-bg: #18181e;
   --header:
-    radial-gradient(rgb(197 195 255 / .1) 1px, transparent 1.2px) 0 0 / 8px 8px,
-    radial-gradient(28rem 7rem at 0 0, rgb(59 43 209 / .42), transparent),
-    radial-gradient(30rem 6rem at 48% 0, rgb(194 36 90 / .26), transparent),
-    radial-gradient(28rem 7rem at 100% 0, rgb(75 47 224 / .4), transparent) #08071a;
-  --sc-logo-rim: #bdb9e8; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
+    radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(88 80 200 / .08), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(194 60 60 / .04), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(88 80 200 / .07), transparent) #09090c;
+  --sc-logo-rim: #b8b7c3; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
 }
 :root[data-theme='light'] {
   color-scheme: light;
