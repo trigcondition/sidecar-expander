@@ -14,26 +14,18 @@
 }
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f8f7ff; --card: #ffffff; --raised: #f1f0fd; --line: #d3d0ee; --edge: #7772ab; --text: #14122e; --soft: #4a4678;
-  --violet: #4a45d6; --link: #443fcc; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #ffece7; --ok-bg: #ebe9ff;
-  --header:
-    radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
-    radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
-    radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
-    radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
-  --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+  --bg: #ffffff; --card: #ffffff; --raised: #f7f7f9; --line: #dcdce2; --edge: #7b7a89; --text: #0f0e1a; --soft: #555464;
+  --violet: #3d37cf; --link: #3a34c8; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #fbf0ec; --ok-bg: #f3f3f7;
+  --header: radial-gradient(rgb(15 14 26 / .06) 1px, transparent 1.2px) 0 0 / 8px 8px #ffffff;
+  --sc-logo-rim: #8f8da3; --sc-logo-ring: #4a45d6; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #3d37cf;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --bg: #f8f7ff; --card: #ffffff; --raised: #f1f0fd; --line: #d3d0ee; --edge: #7772ab; --text: #14122e; --soft: #4a4678;
-    --violet: #4a45d6; --link: #443fcc; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #ffece7; --ok-bg: #ebe9ff;
-    --header:
-      radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
-      radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
-      radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
-      radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
-    --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+    --bg: #ffffff; --card: #ffffff; --raised: #f7f7f9; --line: #dcdce2; --edge: #7b7a89; --text: #0f0e1a; --soft: #555464;
+    --violet: #3d37cf; --link: #3a34c8; --on: #ffffff; --coral: #c2411f; --bad: #8f2c12; --bad-bg: #fbf0ec; --ok-bg: #f3f3f7;
+    --header: radial-gradient(rgb(15 14 26 / .06) 1px, transparent 1.2px) 0 0 / 8px 8px #ffffff;
+    --sc-logo-rim: #8f8da3; --sc-logo-ring: #4a45d6; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #3d37cf;
   }
 }
 * { box-sizing: border-box; }
