@@ -90,7 +90,7 @@ Planned, in no fixed order.
 ## Released: 0.5.2
 ([Release notes](/sidecar-expander/release-notes/#sidecar-052)) With the Rytm firmware 0.5.2 (OS 1.74 only):
 
-- **MORPH:** scenes A and B and the fader between them, scene edit on the Rytm's own pages (PAGE + T15 / T16, the knob press removes a lock), on the Rytm, the touchscreen and the web page ([MORPH](/sidecar-expander/using/morph/)). The QUICK PERF knob, the XY pad, an LFO and a MIDI controller can move the fader.
+- **MORPH:** scenes A and B and the fader between them, scene edit on the Rytm's own pages (PAGE + T15 / T16, the knob press removes a lock), on the Rytm and the touchscreen ([MORPH](/sidecar-expander/using/morph/)). The QUICK PERF knob, the XY pad, an LFO and a MIDI controller can move the fader.
 - **Sidechain:** PUMP and DUCK on every insert chain ([Insert FX](/sidecar-expander/using/insert-fx/#sidechain-052)).
 - **WAVETABLE v2:** a second table, nine warps, eight filter types, MAKE WT and table B's pool browser ([Poly machines](/sidecar-expander/using/poly-machines/#wavetable)).
 - **The learn rows on the MIDI page:** LEARN FADER, LEARN SCENE A and LEARN SCENE B.

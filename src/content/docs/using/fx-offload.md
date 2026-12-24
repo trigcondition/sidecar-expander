@@ -48,21 +48,23 @@ A project that has never answered gets **FX OFFLOAD on**, when the Rytm can take
 The first time a project gets FX OFFLOAD from the default, the Rytm's **PROJECT page** opens by itself with a notice:
 
 ```
-FX OFFLOAD IS ON
+FX ENGINE: SIDECAR
 THE SIDECAR PLAYS THE
 RYTM'S DELAY AND REVERB
-STOCK FX: THE RYTM PLAYS
-THEM, LFO 2 IS OFF
+NO: THE RYTM PLAYS THEM,
+LFO 2 IS OFF THEN
 ```
+
+The footer reads `YES: KEEP  NO: RYTM`.
 
 If the loaded kit has LFO 2 rows, a line below says which run, for example `LFO 2 ON: T1 T3 FX`. If the project's default LFO file has LFO 2 rows that the kit does not take, it says `DEFAULT LFO 2 ROWS: OFF` (see [LFO 2 and your kits](#lfo-2-and-your-kits)).
 
 | Key | Does |
 |---|---|
-| **YES** | keep FX OFFLOAD (`FX OFFLOAD KEPT`) |
-| **NO** | go back to the Rytm's own effects (`STOCK FX: SAVED`) |
+| **YES** | keep FX OFFLOAD (the Rytm shows `FX ENGINE: SIDECAR KEPT`) |
+| **NO** | go back to the Rytm's own effects (`FX ENGINE: RYTM SAVED`) |
 
-The answer is saved with the project, so the notice never asks again for that project. Using the switch (below) also answers it. NO is refused while the Rytm plays (`FX OFFLOAD: STOP FIRST`), and the notice stays until you stop it. The notice waits while a project change is still loading, and while a project export or import is showing its progress or result on the PROJECT page. Until you answer, it comes back after a reboot, a project switch or a save of the project's tracks or samples.
+The answer is saved with the project, so the notice never asks again for that project. Using the switch (below) also answers it. NO is refused while the Rytm plays (`FX ENGINE: STOP FIRST`), and the notice stays until you stop it. The notice waits while a project change is still loading, and while a project export or import is showing its progress or result on the PROJECT page. Until you answer, it comes back after a reboot, a project switch or a save of the project's tracks or samples.
 
 ## Turn it on and off
 
@@ -77,7 +79,7 @@ The Sidecar saves the switch with the project, a second after the last change.
 
 ### Only while the Rytm is stopped
 
-FX OFFLOAD changes only **when a project loads or while the Rytm is stopped**. Press STOP, switch, then play. A switch while the Rytm plays is refused with `FX OFFLOAD: STOP FIRST` (on the Rytm) or the same on the web page.
+FX OFFLOAD changes only **when a project loads or while the Rytm is stopped**. Press STOP, switch, then play. A switch while the Rytm plays is refused with `FX ENGINE: STOP FIRST` on the Rytm and `STOP THE RYTM FIRST` on the touchscreen. The web page's Offload tab says the FX engine changes only while the Rytm is stopped.
 
 Switching it **off** hands the effects back to the Rytm. The Pi keeps playing its tails for about two seconds. The Rytm then has a short gap of a few seconds before its own effects sound again.
 
@@ -133,5 +135,5 @@ The OFFLOAD page on the Rytm names the reason under FX OFFLOAD:
 | `NEEDS A NEWER RYTM BUILD` | flash the current Rytm firmware with our web flasher |
 | `NEEDS STOCKFX=1` | `stockfx=0` is set in `cmdline.txt`: remove it, so the Pi keeps memory for the effects |
 | `NEEDS USB: NOT MIRROR` | `stockfx4x=1` is set and the USB-C mode is OVERBRIDGE: turn one of them off |
-| `FX OFFLOAD: STOP FIRST` | stop the Rytm, then switch |
+| `FX ENGINE: STOP FIRST` (touchscreen: `STOP THE RYTM FIRST`) | stop the Rytm, then switch |
 | `LOCKED: NOT SAVED` | the project's offload file comes from a newer Sidecar: it is shown, and changes are not saved |

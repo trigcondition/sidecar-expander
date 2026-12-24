@@ -35,7 +35,7 @@ Three themes, each with every page. Switch with **Settings > Display > UI style:
 
 ## Navigation
 
-A column of keys on the right in the OLED theme, and in the SIDECAR theme a row of pills in the header (a rail on the right from 1024x600): **HOME, SEQ, PAT, VOICE, FX, SONG, REC, SET**. Each key is captioned with the trig key that opens it from the Rytm with **UP** held (T1 HOME, T2 SEQ, T3 PAT, T4 VOICE, T5 SET, T6 FX, T8 REC, T11 SONG). Every page lights its own key or its parent's (SCOPE lights VOICE, STATUS lights HOME), never SET for a page that is not a setting.
+A column of keys on the right in the OLED theme, and in the SIDECAR theme a row of pills in the header (a rail on the right from 1024x600): **HOME, SEQ, PAT, VOICE, FX, SONG, REC, SET**. Each key is captioned with the trig key that opens it from the Rytm with **UP** held (T1 HOME, T2 SEQ, T3 PAT, T4 VOICE, T5 FX, T6 SONG, T7 REC, T8 SET). Every page lights its own key or its parent's (SCOPE lights VOICE, STATUS lights HOME), never SET for a page that is not a setting.
 
 **Hold UP** on the Rytm: the touchscreen shows the map of every UP + key until you let go (the Rytm shows the same map). See [Key combinations](/sidecar-expander/using/key-combinations/).
 
@@ -51,13 +51,14 @@ A column of keys on the right in the OLED theme, and in the SIDECAR theme a row 
 | **VOICE** | VOICE, UP + T4, a voice on HOME | the selected track: its machine, P1..P8 as dials with the Rytm's labels and their values, the machine's panel (the 6-OP FM algorithm, MULTISAMPLE's zones and envelope, DAISYSP's mode), a p-lock heatmap |
 | **Machine view** | UP + T4 on a GRANULAR, WAVETABLE or MULTISAMPLE track | GRANULAR's grains over the source, WAVETABLE's frames, MULTISAMPLE's zones over a keyboard; **POOL** and **ALL POOLS** |
 | **POOL** | UP + T13, POOL in the machine view, ALL POOLS, Settings > Pool | the project's [POOL lists](/sidecar-expander/using/pools/#on-the-touchscreen): banks A..H, rows with their states, the pool RAM |
-| **INSERT FX** | FX, UP + T5 | the selected voice's two insert slots, its sends, its [OUT route](/sidecar-expander/using/stereo-out/) and the three buses ([Insert FX](/sidecar-expander/using/insert-fx/)) |
+| **FX** | FX, UP + T5 | the pages Sends, Master, Morph and XY ([Send effects](/sidecar-expander/using/send-effects/), [Master FX](/sidecar-expander/using/master-fx/), [MORPH](/sidecar-expander/using/morph/)) |
+| **INSERT FX** | VOICE > Insert, UP + FX on the Rytm | the selected voice's two insert slots, its sends, its [OUT route](/sidecar-expander/using/stereo-out/) and the three buses ([Insert FX](/sidecar-expander/using/insert-fx/)) |
 | **SONG** | SONG, UP + T6 | the song recorder's timeline, ARM, REPLAY ([Song recorder](/sidecar-expander/using/song-recorder/)) |
 | **REC** | REC, UP + T7 | the Overbridge recorder and its takes, with playback (below) |
 | **SCOPE** | UP + T9, a tap on VOICE's scope | a scope or, with VIEW, a spectrum of one channel over eleven level meters (below) |
 | **SIDECAR STATUS** | UP + T10, a tap on HOME's NOW panel | voices, CPU, links, versions and the sample library (below) |
 | **PROJECT** | UP + T12, a tap on HOME's PROJECT panel | the card's projects, export and import of [bundles](/sidecar-expander/using/projects-bundles/#the-touchscreen-project) |
-| **SET** | SET, UP + T8 | Settings: Sound (with the USB-C mode, CLASS or OVERBRIDGE, 0.4.1: [Overbridge through the Sidecar](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar)), Send FX, Display, Pool, **Offload** (0.6.0, [below](#the-offload-tab-and-the-fx-badge)), About, and a System tab (test signals, buffer settings, the CPU clock) |
+| **SET** | SET, UP + T8 | Settings: Sound (with the USB-C mode, CLASS or OVERBRIDGE, 0.4.1: [Overbridge through the Sidecar](/sidecar-expander/using/usb-audio-midi/#overbridge-through-the-sidecar)), MIDI, Display, Pool, System, **Offload** (0.6.0, [below](#the-offload-tab-and-the-fx-badge)), and About. The System tab holds test signals, buffer settings and the CPU clock |
 
 The sampler and the auto-sampler (UP + T11) open on the Rytm's screen; the touchscreen has no pages for them, nor for the LFOs and Wi-Fi (those are on the Rytm and the web page). The touch test lives on Settings > Display; it leaves HOME after the first tap.
 

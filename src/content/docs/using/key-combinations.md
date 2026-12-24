@@ -29,7 +29,7 @@ sidebar:
 | **UP + T2** | SEQ (touchscreen) |
 | **UP + T3** | PAT (touchscreen) |
 | **UP + T4** | VOICE (touchscreen) |
-| **UP + T5** | INSERT FX (touchscreen) |
+| **UP + T5** | FX (touchscreen): Sends, Master, Morph, XY. INSERT FX is under VOICE on the touchscreen, and **UP + FX** on the Rytm |
 | **UP + T6** | SONG |
 | **UP + T7** | REC |
 | **UP + T8** | SET (touchscreen) |
@@ -40,7 +40,7 @@ sidebar:
 | **UP + T13** | POOL |
 | **UP + T14** | the [MORPH](/sidecar-expander/using/morph/) page (new in 0.5.2; in 0.5.0 and 0.5.1 a note, `MORPH: 0.5.2`) |
 
-- **T1..T5 and T8 are the touchscreen's pages alone.** They are the touchscreen's sidebar, top to bottom (HOME, SEQ, PAT, VOICE, INSERT FX, then SONG and REC on T6 and T7, and SET on T8). On the Rytm they pop a short note saying so. **T6, T7 and T9..T13 open on the Rytm's screen**; the touchscreen shows them too when one is connected and has the page.
+- **T1..T5 and T8 are the touchscreen's pages alone.** They are the touchscreen's sidebar, top to bottom (HOME, SEQ, PAT, VOICE, FX, then SONG and REC on T6 and T7, and SET on T8). On the Rytm they pop a short note saying so. **T6, T7 and T9..T13 open on the Rytm's screen**; the touchscreen shows them too when one is connected and has the page.
 - No trig is placed: while UP is held the trig keys only pick pages.
 - A page that has nothing to show yet (PROJECT before the project list is read, POOL without pools) pops `PROJECT: NOT HERE NOW` on the Rytm instead of opening another page.
 - When the touchscreen takes a page, the Rytm pops a short note saying so.
@@ -56,7 +56,7 @@ sidebar:
 | **UP + YES** | anywhere | the Sidecar's remote pages (SIDECAR first); again: leave. YES on SIDECAR: the SIDECAR MENU |
 | **UP + TRIG** | any track | the SEQ page of a poly track; on another track, the make prompt (or why it cannot be one) |
 | **UP + SRC** | a track on GRANULAR, WAVETABLE, MULTISAMPLE or DSP SAMPLE | the source list in one press: the machine's POOL bank list (DSP SAMPLE: its SMP list, knob D of the SMPL page) |
-| **LFO** (the Rytm's key) | a track | the [LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages): the Rytm's LFO, LFO 2 (needs [FX OFFLOAD](/sidecar-expander/using/fx-offload/)), SIDECAR LFO 1, SIDECAR LFO 2. **UP + LFO** is the same key from 0.6.0; before that it opened the Sidecar's LFO page |
+| **LFO** (the Rytm's key) | a track | the [LFO key's pages](/sidecar-expander/using/lfo/#the-lfo-keys-pages): the Rytm's LFO, LFO 2 (needs [FX OFFLOAD](/sidecar-expander/using/fx-offload/)), SIDECAR LFO 1, SIDECAR LFO 2. From 0.6.0 **the LFO key is the only way in**: UP + LFO is no shortcut of its own (the KEYS page and UP's map still list it). Before that, UP + LFO opened the Sidecar's LFO page |
 | **UP + RIGHT** | anywhere (0.5.0) | [FILL](/sidecar-expander/using/fill/) on the selected track; again or NO: leave. **UP + LEFT** is taken for a later release |
 | **UP + FLTR** | anywhere | the selected track's [ARP page](/sidecar-expander/using/arpeggiator/) (0.4.0); again: leave |
 | **UP + FX** | anywhere | the [INSERT page](/sidecar-expander/using/insert-fx/); again: leave |

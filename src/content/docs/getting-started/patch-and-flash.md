@@ -100,15 +100,15 @@ Then send it to the Rytm ([below](#send-it-to-the-rytm)).
 
 ## The Rytm firmware 0.5.2 (older)
 
-The Rytm firmware 0.5.2 went with Sidecar 0.5.2, and you can go back to it from 0.5.3: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-2-os1.74` (`Analog-Rytm_MKII_OS1.74_rel0-5-2.syx`, SHA-256 `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966`); its `.elemod` files (`rytm-sidecar-0.5.2-os1.74.elemod`, `105391f18f6cd548a94d0c2ea65f3177a804f4b20ec3dfa2c7eecd0f03ad6600`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.2 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.2).
+The Rytm firmware 0.5.2 went with Sidecar 0.5.2, and you can go back to it from 0.6.0: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-2-os1.74` (`Analog-Rytm_MKII_OS1.74_rel0-5-2.syx`, SHA-256 `2e4ffe079b3723c26ece4406d85c8ff94045020dcaff5f99f849dd1d1b4d1966`); its `.elemod` files (`rytm-sidecar-0.5.2-os1.74.elemod`, `105391f18f6cd548a94d0c2ea65f3177a804f4b20ec3dfa2c7eecd0f03ad6600`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.2 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.2).
 
 ## The Rytm firmware 0.5.1.1 (older)
 
-The Rytm firmware 0.5.1.1 went with Sidecar 0.5.1.1 and 0.5.1.2, and you can go back to it from 0.5.3: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-1-1-os1.74` (`Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx`, SHA-256 `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c`); its `.elemod` files (`rytm-sidecar-0.5.1.1-os1.74.elemod`, `5edea14a5d5fd0af5b944d1f257e9b62468a23dc1f64a9d5d96756ab9926edf0`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.1.1 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.1.1). Going back loses MORPH's Rytm side (the Pi's scenes stay in the project).
+The Rytm firmware 0.5.1.1 went with Sidecar 0.5.1.1 and 0.5.1.2, and you can go back to it from 0.6.0: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-1-1-os1.74` (`Analog-Rytm_MKII_OS1.74_rel0-5-1-1.syx`, SHA-256 `108c4749d498510c389a2e33ef6fe9ead1acb030a866e329f3c47b5a972e1f2c`); its `.elemod` files (`rytm-sidecar-0.5.1.1-os1.74.elemod`, `5edea14a5d5fd0af5b944d1f257e9b62468a23dc1f64a9d5d96756ab9926edf0`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.1.1 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.1.1). Going back loses MORPH's Rytm side (the Pi's scenes stay in the project).
 
 ## The Rytm firmware 0.5.0 (older)
 
-The Rytm firmware 0.5.0 went with Sidecar 0.5.0 and 0.5.1, and you can go back to it from 0.5.3: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-0-os1.74`; its `.elemod` files (`rytm-sidecar-0.5.0-os1.74.elemod`, `328cecb336e270348ef4936c386a7a3bad19075f3486561385e8c7a7a164012e`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.0 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.0).
+The Rytm firmware 0.5.0 went with Sidecar 0.5.0 and 0.5.1, and you can go back to it from 0.6.0: flash it like any OS update. In the [patcher](/sidecar-expander/patcher/) its build is `rel0-5-0-os1.74`; its `.elemod` files (`rytm-sidecar-0.5.0-os1.74.elemod`, `328cecb336e270348ef4936c386a7a3bad19075f3486561385e8c7a7a164012e`, with `core-0.1-os1.74.elemod`) are on the [Rytm firmware 0.5.0 release page](https://github.com/trigcondition/sidecar-mods/releases/tag/v0.5.0).
 
 ## The Rytm firmware 0.4.4 (older)
 

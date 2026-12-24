@@ -60,7 +60,7 @@ The slots, their TYPEs and knobs, the POST EQ, LEV, SRC, BYPASS and the STEM TRI
 
 ## On the touchscreen and the web page
 
-**Touchscreen:** Settings > Send FX > **Master**, at every screen size. Tap a TYPE for the next, ON, SRC and AMP's mode; the knobs are shown and set from the Rytm or the web page.
+**Touchscreen:** FX > **Master** (UP + T5), at every screen size. Tap a TYPE for the next, ON, SRC and AMP's mode; the knobs are shown and set from the Rytm or the web page.
 
 ![The touchscreen's MASTER FX page in SRC RET: COMP, AMP and SPACE in slots 1..3, the POST EQ line](../../../assets/touch/oled-mfx-ret.png)
 ![The same page in SRC MIX, with the Rytm's tracks: MIX: 3 VOICES ON MAIN STAY ANALOG](../../../assets/touch/oled-mfx-through.png)

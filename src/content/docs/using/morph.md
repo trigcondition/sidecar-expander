@@ -21,7 +21,7 @@ A list parameter (an engine, a filter type) cannot glide: it takes one side whol
 
 Whichever source moved last has the fader. The page's header names it (KNOB, MIDI, PAGE, TCH, WEB).
 
-- **The MORPH page** on the Rytm (knob A), the touchscreen and the web page.
+- **The MORPH page** on the Rytm (knob A) and on the touchscreen. The web page has no Morph tab in 0.6.0.
 - **The Rytm's QUICK PERF knob:** its left end is scene A. By default it moves the fader only while the PERF macros are muted (FUNC + QPER); the MIDI page's **QPERF FADER** row sets MUTED ONLY, OFF or ALWAYS.
 - **A MIDI controller**, learned on the MIDI page: see below.
 - **The XY pad and an LFO:** MORPH is one of their targets (the fader, set to its position before the touch plus the pad's move).
@@ -33,7 +33,7 @@ The MIDI page (SIDECAR MENU > MIDI) has three rows for a controller: **LEARN FAD
 ## Opening the page
 
 - **UP + T14** opens the MORPH page on the Rytm's screen. It **replaces the Rytm's page** like the SRC view does. Leave with **NO**. The SIDECAR MENU has a MORPH row too.
-- On the touchscreen, **Settings > Send FX > Morph**. On the web page, the **Morph** tab.
+- On the touchscreen, **FX > Morph** (UP + T5, then the Morph pill). The web page has no Morph tab in 0.6.0.
 - **T15** and **T16** are the Rytm's own keys everywhere except on this page and under PAGE (below).
 
 ## The page

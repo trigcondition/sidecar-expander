@@ -61,7 +61,7 @@ When you pick another project, the Rytm is on the new one while the Sidecar is s
 
 A cleared or deleted project's Sidecar files go to the **trash**. It keeps the newest **64** entries; when a 65th comes, the oldest is removed for good. Samples are never in the trash: they stay on the card.
 
-- **The web page:** the **Project** tab's **Trash** list: each entry with its name, why it is there and when. **Restore** puts it back where it was, or into a slot you type (1..128). If that slot has Sidecar files, the page asks whether to move them to the trash first. **Remove…** deletes one entry for good; **Empty…** deletes all of them (both ask first).
+- **The web page:** the **Library > Projects** tab's **Trash** list: each entry with its name, why it is there and when. **Restore** puts it back where it was. **Remove…** deletes one entry for good (it asks first). Restoring into another slot, and **Empty…** (delete all), are only on the [classic page](#the-classic-page): there **Restore** can put an entry into a slot you type (1..128), and if that slot has Sidecar files, the page asks whether to move them to the trash first.
 - **The touchscreen:** the PROJECT page's **TRASH (n)** key lists the entries. Tap one, then **RESTORE**: it goes back under its slot. **BACK** returns to the projects.
 - The project that is loaded on the Rytm cannot be restored over: load another project first.
 
@@ -111,7 +111,7 @@ Press **UP + T12** (with a touchscreen connected, its PROJECT page opens instead
 | T1 | EXPORT to the card (YES / NO). With a stick picked it says that export to a stick is off |
 | T2 | IMPORT: the bundles there; YES checks the one under the cursor, then the summary (`IMPORT TO SLOT 005?`): YES imports, NO cancels, T3 leaves the bundle's machines out or puts them back |
 | T3 | INFO |
-| T4 | DELETE (YES, then YES again on SURE?): the Sidecar files go to the trash; restore them on the web page |
+| T4 | DELETE (YES, then YES again on SURE?): the Sidecar files go to the trash; restore them on the web page (Library > Projects) |
 | T5 | EJECT the stick |
 | NO | cancels a running job |
 
@@ -124,14 +124,20 @@ The trig LEDs show the keys: T1 blue, T2 green, T4 red, T5 amber when a stick is
 
 <small>Renders of the Rytm-screen pages: the Sidecar's own page code on the host, with made-up data.</small>
 
-#### The web page: Project tab
+#### The web page: Library > Projects
 
-At `sidecar.local`, the **Project** tab:
+At `sidecar.local`, **Library > Projects** lists the projects with **Export to the card** (`/Bundles/`), a **Cancel** for a running job and **Delete** (to the trash). Below it are **Bundles on the card**, each with **Delete**, and the **Trash** with Restore and Remove.
+
+Download, import, USB sticks and the Rytm file are not on this page in 0.6.0. The page says so: "Download to this computer, import and USB sticks: on the old page for now."
+
+#### The classic page
+
+The Sidecar's first web page is still served at `sidecar.local/classic` (a link is under **Settings > About**). Its **Project** tab has the rest:
 
 - **Projects**: **Download** (the browser saves the bundle; nothing is written to the card), **To card** (`/Bundles/`), **Rytm file…** (add the Rytm project file you exported with Elektron Transfer; it goes into that project's next export), **Delete** (to the trash).
 - **Bundles on the card**, **Import a bundle…** (or drop one on the list): it is uploaded to `/Bundles/incoming/`, checked, then summarised. **Delete** removes a bundle, or an unfinished `.part`, from the card.
 - **USB stick**: the mounted sticks with their free space, **Eject**, and the stick's bundles with **Import** and **Delete**. There is no To USB button in 0.3.0.
-- **Trash**: the [project trash](#the-project-trash), with Restore, Remove and Empty.
+- **Trash**: Restore (also into another slot), Remove and Empty.
 
 On plain `http://sidecar.local` a browser download is collected in memory first, up to 1 GB. For a bigger bundle use **To card**.
 
@@ -139,8 +145,8 @@ On plain `http://sidecar.local` a browser download is collected in memory first,
 
 The summary shows, before anything is written:
 
-- **the slot** it imports into (**to slot** on the web page). The default is the bundle's own slot when the Rytm's project there has the bundle's name, else the slot with the bundle's name, else the first empty slot. On the web page you can pick any slot (the list shows each slot's name and whether it has Sidecar files; the loaded one is greyed out). The touchscreen and the Rytm's page import to the default slot; when that slot already has Sidecar files, or no slot is empty, they send you to the web page;
-- **replace**: a slot that already has Sidecar files is only used when you tick **replace** on the web page. Its old files then go to the [trash](#the-project-trash), so you can restore them;
+- **the slot** it imports into (**to slot** on the classic page). The default is the bundle's own slot when the Rytm's project there has the bundle's name, else the slot with the bundle's name, else the first empty slot. On the classic page you can pick any slot (the list shows each slot's name and whether it has Sidecar files; the loaded one is greyed out). The touchscreen and the Rytm's page import to the default slot; when that slot already has Sidecar files, or no slot is empty, they send you to the classic page;
+- **replace**: a slot that already has Sidecar files is only used when you tick **replace** on the classic page. Its old files then go to the [trash](#the-project-trash), so you can restore them;
 - **how much is new** and how much is already on the card: a sample with the same content is never copied twice, wherever it is (the [sample library](/sidecar-expander/using/pools/#the-sample-library));
 - **the machines (code)** in the bundle: installed by default, tap one to leave it out. A slot plays the exact version its project names; another version installs beside the one you have;
 - **the Rytm step**: the Sidecar never sends anything to the Rytm, so the Rytm project must be in that slot. With a Rytm project file in the bundle: send it into that slot with Elektron Transfer, then load it. Without one: put the Rytm project into the slot yourself (Transfer, or SAVE TO that slot on the Rytm) **before** you import, then load it. A SAVE TO onto the slot after the import moves the imported files to the trash.
@@ -165,8 +171,8 @@ After the import the page says where it went: `IMPORTED TO SLOT 005`.
 - **Import** reads a bundle straight from the stick (its `/SIDECAR` folder and its root).
 - **Export to a stick is off in 0.3.0.** Export to the card (`/Bundles`), then copy the bundle to the stick on a computer (take the card out, or download it from the Files tab). The end of a stick export hung the Pi in a test; it comes back once that is fixed.
 - Nothing is read from the stick while the Rytm plays or something records: the job waits for STOP.
-- **Delete** on the web page removes a bundle, or an unfinished `.part` file left by an earlier build, from the stick.
-- **Eject** before pulling it: the touchscreen's EJECT, the Rytm page's T5, the web page's **Eject**. Pulled during an import, the job stops and the card stays exactly as before.
+- **Delete** on the classic page removes a bundle, or an unfinished `.part` file left by an earlier build, from the stick.
+- **Eject** before pulling it: the touchscreen's EJECT, the Rytm page's T5, the web page's **Eject** (Settings > Storage). Pulled during an import, the job stops and the card stays exactly as before.
 - Samples stay on the SD card for now: a stick holds bundles and [recordings](/sidecar-expander/using/recorder/#recording-to-a-usb-drive).
 
 ![The PROJECT page in the SIDECAR theme with a USB stick picked](../../../assets/touch/sidecar-project-usb.png)
@@ -181,4 +187,4 @@ After the import the page says where it went: `IMPORTED TO SLOT 005`.
 - An interrupted export is not resumed: its `.part` stays and is listed as incomplete; export again.
 - The project loaded on the Rytm cannot be replaced by an import: load another project first.
 - A bundle holds at most 4 GiB.
-- The touchscreen's summary shows up to four of a bundle's machines (the web page shows all).
+- The touchscreen's summary shows up to four of a bundle's machines (the classic page shows all).
