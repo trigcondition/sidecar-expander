@@ -39,4 +39,4 @@ Every third-party component and its licence is listed in [THIRD_PARTY_LICENSES](
 
 ## This site
 
-The site is built with Astro Starlight (MIT). The wordmark uses Archivo Black (SIL Open Font License 1.1). The diagrams were drawn for this site.
+The site is built with Astro Starlight (MIT). Its type is Space Grotesk and Doto, and the web console's wordmark is Archivo Black (all SIL Open Font License 1.1). The diagrams were drawn for this site.

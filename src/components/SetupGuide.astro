@@ -404,20 +404,15 @@ const docs = (p: string) => `${base}/${p}`;
 </div>
 
 <style is:global>
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Doto'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/doto-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Doto'; font-style: normal; font-weight: 900; font-display: swap; src: url('../assets/fonts/doto-latin-900-normal.woff2') format('woff2'); }
 
   /* the tokens of the Pi's web UI ("UV night"), scoped to this page; the light set is the same hues on a pale ground */
   .sg {
     --bg: #08071a; --card: #110f28; --border: #2c2950; --control-border: #6a64a0;
-    --text: #eeedff; --label: #bdb9e8; --accent: #9a97ff; --warm: #ff7a5c; --focus: #ffd166;
-    --on-accent: #08071a; --accent-tint: rgba(154, 151, 255, 0.12); --ok: #5fd08a;
+    --text: #eeedff; --label: #bdb9e8; --accent: #9a97ff; --warm: #ff7a5c; --focus: #a9a6ff;
+    --on-accent: #08071a; --accent-tint: rgba(154, 151, 255, 0.12); --ok: #9a97ff;
     --card-texture: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     --device: #1d1a42; --device-2: #2f2b58; --screen: #05040f; --screen-lt: #17153a; --pixel: #eeedff;
-    --pcb: #2f8a5c; --sd: #5b8cf0;
+    --pcb: #3a3468; --sd: #5b8cf0;
     --radius-card: 0.875rem; --radius-control: 0.5625rem; --target: 2.75rem;
     --font-ui: 'Space Grotesk', system-ui, sans-serif; --font-dot: 'Doto', 'Space Grotesk', ui-monospace, monospace;
     /* the card config editor inside takes the page's colours */
@@ -429,11 +424,11 @@ const docs = (p: string) => `${base}/${p}`;
     background: var(--bg); border: 1px solid var(--border);
   }
   :root[data-theme='light'] .sg {
-    --bg: #f3f2ff; --card: #ffffff; --border: #d3d0ee; --control-border: #5f59a6;
-    --text: #14122e; --label: #4a4678; --accent: #4a45d6; --warm: #c2411f; --focus: #9a5b00;
-    --on-accent: #ffffff; --accent-tint: rgba(74, 69, 214, 0.09); --ok: #1c7c45;
+    --bg: #f1f0fd; --card: #ffffff; --border: #d3d0ee; --control-border: #5f59a6;
+    --text: #14122e; --label: #4a4678; --accent: #4a45d6; --warm: #c2411f; --focus: #443fcc;
+    --on-accent: #ffffff; --accent-tint: rgba(74, 69, 214, 0.09); --ok: #4a45d6;
     --card-texture: none;
-    --device: #c9c6ea; --device-2: #aeaad9; --screen: #0b0a22; --screen-lt: #ffffff; --pixel: #eeedff;
+    --pcb: #a7a2dc; --device: #c9c6ea; --device-2: #aeaad9; --screen: #0b0a22; --screen-lt: #ffffff; --pixel: #eeedff;
     color-scheme: light;
   }
   .sg *, .sg *::before, .sg *::after { box-sizing: border-box; }

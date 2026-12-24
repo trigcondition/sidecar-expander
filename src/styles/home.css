@@ -1,38 +1,9 @@
 /* The homepage (components/home/): the "UV night" look of the web page and the touchscreen's SIDECAR theme.
-   Every rule hangs on .hp, which only the homepage has, so no other page changes. */
-@font-face { font-family: 'HP Grotesk'; font-weight: 400; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'HP Grotesk'; font-weight: 500; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'HP Grotesk'; font-weight: 700; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'HP Doto'; font-weight: 900; font-display: swap; src: url('../assets/fonts/doto-latin-900-normal.woff2') format('woff2'); }
+   Every rule hangs on .hp, which only the homepage has; the fonts and the header are custom.css's. */
 
-/* dark in both themes: Starlight's own colours for this page's header, search and footer (twice :root: over the theme's) */
-:root:root:has(.hp) {
-  color-scheme: dark;
-  --sl-color-white: #eeedff;
-  --sl-color-gray-1: #eeedff;
-  --sl-color-gray-2: #d6d3f5;
-  --sl-color-gray-3: #bdb9e8;
-  --sl-color-gray-4: #6a64a0;
-  --sl-color-gray-5: #2c2950;
-  --sl-color-gray-6: #110f28;
-  --sl-color-gray-7: #110f28;
-  --sl-color-black: #08071a;
-  --sl-color-accent-low: #241f4d;
-  --sl-color-accent: #9a97ff;
-  --sl-color-accent-high: #c5c3ff;
-  --sl-color-text: #d6d3f5;
-  --sl-color-text-accent: #9a97ff;
-  --sl-color-text-invert: #08071a;
-  --sl-color-bg: #08071a;
-  --sl-color-bg-nav: #08071a;
-  --sl-color-bg-sidebar: #08071a;
-  --sl-color-bg-inline-code: #110f28;
-  --sl-color-bg-accent: #9a97ff;
-  --sl-color-hairline-light: #2c2950;
-  --sl-color-hairline: #2c2950;
-  --sl-color-hairline-shade: #2c2950;
-}
-:root:has(.hp) starlight-theme-select { display: none; } /* it would change nothing here */
+/* dark in both themes: custom.css gives this page the dark colours whatever the theme */
+:root:root:has(.hp) { color-scheme: dark; }
+:root:has(.hp) starlight-theme-select { visibility: hidden; } /* it would change nothing here; its place stays, so the header does not move */
 
 /* the splash page's own title and margins go: the page draws to the edges */
 main:has(.hp) > .content-panel:first-child { display: none; }
@@ -52,7 +23,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
   --pad: 1.25rem;
   background: var(--bg);
   color: var(--text);
-  font-family: 'HP Grotesk', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
   overflow-x: clip;
@@ -92,7 +63,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
 .hp-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); font-weight: 500; text-decoration: none; }
 .hp-nav a:hover { color: #c5c3ff; }
 .hp-hero { display: grid; gap: 1.25rem; padding-block: 1.75rem 2rem; }
-.hp-kicker { font-family: 'HP Doto', 'HP Grotesk', monospace; font-weight: 900; font-size: 1.0625rem; line-height: 1.3; letter-spacing: .05em; color: var(--violet); }
+.hp-kicker { font-family: 'Doto', 'Space Grotesk', monospace; font-weight: 900; font-size: 1.0625rem; line-height: 1.3; letter-spacing: .05em; color: var(--violet); }
 .hp h1 { font-size: clamp(3.25rem, 17.5vw, 5.5rem); line-height: .98; letter-spacing: -.03em; }
 .hp-kicker + h1 { margin-top: 1rem; }
 .hp h1 span { display: block; color: var(--coral); }
@@ -141,7 +112,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
 /* how it works */
 .hp-steps { display: grid; gap: 1.75rem; counter-reset: step; }
 .hp-steps li { position: relative; padding-left: 3.25rem; counter-increment: step; }
-.hp-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font: 900 3rem/.9 'HP Doto', monospace; color: var(--coral); }
+.hp-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font: 900 3rem/.9 'Doto', monospace; color: var(--coral); }
 .hp-steps strong { margin-bottom: .35rem; }
 .hp-pair { display: grid; gap: 1.25rem; }
 .hp-pair .hp-card { display: grid; align-content: start; gap: 1rem; }

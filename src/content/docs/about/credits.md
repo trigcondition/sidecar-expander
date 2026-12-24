@@ -22,7 +22,8 @@ Sidecar stands on open-source work. Thank you to everyone behind these projects.
 | FatFs | BSD-style | the Pi's file system |
 | Circle addon/wlan (from Plan 9) and wpa_supplicant (hostap) | GPL-2.0; BSD-3-Clause | the Pi's Wi-Fi (off in the package) |
 | [Astro Starlight](https://starlight.astro.build) | MIT | this site |
-| [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) | OFL-1.1 | the wordmark |
+| [Space Grotesk](https://github.com/floriankarsten/space-grotesk), [Doto](https://github.com/oliverlalan/Doto) | OFL-1.1 | the type of this site |
+| [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) | OFL-1.1 | the web console's wordmark |
 
 The authors and the full notices are in [THIRD_PARTY_LICENSES](https://github.com/trigcondition/sidecar-expander/blob/main/THIRD_PARTY_LICENSES).
 

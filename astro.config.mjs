@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightVersions from 'starlight-versions';
+import { codeThemes } from './src/styles/code-themes.mjs';
 
 export default defineConfig({
   site: 'https://trigcondition.github.io',
@@ -16,8 +17,9 @@ export default defineConfig({
       title: 'Sidecar | Expander',
       description: 'A voice and feature expander for the Analog Rytm MKII.',
       favicon: '/favicon.svg',
-      customCss: ['@fontsource/archivo-black/400.css', './src/styles/custom.css'],
+      customCss: ['./src/styles/custom.css'],
       components: { SiteTitle: './src/components/SiteTitle.astro' },
+      expressiveCode: { themes: codeThemes, useStarlightUiThemeColors: true },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/trigcondition/sidecar-expander' }],
       editLink: { baseUrl: 'https://github.com/trigcondition/sidecar-expander/edit/main/' },
       lastUpdated: false,
