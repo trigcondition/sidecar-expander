@@ -123,6 +123,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
 :is(.hp-feature, .hp-own)::before { content: ''; position: absolute; left: 0; top: 1.5rem; width: .625rem; height: .625rem; border-radius: 50%; background: var(--violet); }
 .hp :is(.hp-feature, .hp-own) strong { display: block; font-size: 1.25rem; line-height: 1.25; margin-bottom: .3rem; }
 .hp-feature span, .hp-own span { color: var(--soft); line-height: 1.5; }
+.hp-feature .hp-hot { color: var(--coral); font-style: normal; font-weight: 600; }
 .hp .hp-feature:hover strong { color: #c5c3ff; }
 /* the tenth, wide one: its own links; a band under the three columns, a tile like the others in two */
 .hp-own::before { background: var(--coral) !important; }
