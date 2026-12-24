@@ -54,7 +54,6 @@ Planned, in no fixed order.
 
 - **USB audio interfaces as extra inputs:** plug a class-compliant USB audio interface into the Sidecar and play its inputs through LIVE IN tracks on the Rytm. First interface: the Zoom L-12 (14 inputs).
 - **A USB MIDI hub:** a routing matrix, per-device maps and filters, clock distribution.
-- **OSC output for visuals.**
 - **Two boxes on one Pi.**
 - **A sample store on an NVMe SSD** (Pi 5).
 - **The RytmHerd project manager** inside the web page.
@@ -74,6 +73,7 @@ Planned, in no fixed order.
 - **SEND FX 1 and 2 lock on their own,** and scene locks and PERF work on them and on most SEND FX knobs ([Locks on the SEND FX values](/sidecar-expander/using/rytm-side/#locks-on-the-send-fx-values)).
 - **Paired tracks** (RS/CP, MT/HT, CH/OH, CY/CB): every hit uses the sends and pan of the track that played it ([Paired tracks](/sidecar-expander/using/fx-offload/#paired-tracks)).
 - **BANK menu copy, paste and clear** of other patterns take the poly tracks along ([BANK menu edits](/sidecar-expander/using/sequencer/#bank-menu-copy-paste-and-clear-another-pattern)).
+- **[OSC out for visuals](/sidecar-expander/using/osc-out/):** trigs, transport, pattern, scenes, mutes and levels over the network, for visuals and lights.
 - **A spectrum view** on the touchscreen ([The spectrum](/sidecar-expander/using/touchscreen/#the-spectrum-voice--scope--view)), two fingers on the XY page, slower knobs, and the Rytm's pattern in the bottom bar.
 - **The web page names the tracks** in the Rytm's track order.
 - **Loading samples while you play** no longer makes every voice drop out.
