@@ -8,25 +8,25 @@ main:has(.hp) .sl-container { max-width: none; margin: 0; }
 main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit link, no previous / next */
 
 .hp {
-  --bg: #08071a;
-  --card: #110f28;
-  --line: #2c2950;
-  --edge: #6a64a0;
-  --text: #eeedff;
-  --soft: #bdb9e8;
+  --bg: #09090c;
+  --card: #131317;
+  --line: #2c2c34;
+  --edge: #64636f;
+  --text: #f3f2f7;
+  --soft: #b8b7c3;
   --violet: #9a97ff;
   --coral: #ff7a5c;
   --hover: #c5c3ff;
   --main-hover: #ff937a;
   --focus: #ffd166;
-  --raised: #1a1738;
-  --frame: #4a4590;
+  --raised: #1c1c22;
+  --frame: #45444f;
   --grain: rgb(255 255 255 / .045);
   --glow:
-    radial-gradient(rgb(197 195 255 / .13) 1.2px, transparent 1.4px) 0 0 / 11px 11px,
-    radial-gradient(32rem 16rem at 4% 0%, rgb(59 43 209 / .62), transparent),
-    radial-gradient(34rem 14rem at 50% -4%, rgb(194 36 90 / .42), transparent),
-    radial-gradient(32rem 20rem at 102% 8%, rgb(75 47 224 / .6), transparent);
+    radial-gradient(rgb(255 255 255 / .085) 1.2px, transparent 1.4px) 0 0 / 11px 11px,
+    radial-gradient(32rem 16rem at 4% 0%, rgb(84 76 205 / .11), transparent),
+    radial-gradient(34rem 14rem at 50% -4%, rgb(200 70 50 / .05), transparent),
+    radial-gradient(32rem 20rem at 102% 8%, rgb(84 76 205 / .09), transparent);
   --pad: 1.25rem;
   background: var(--bg);
   color: var(--text);
@@ -104,7 +104,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
 .hp-setup { position: relative; font-weight: 700; line-height: 1.35; }
 /* the instrument and the Pi are dark in both themes, as they are on the desk; the cable takes the page's violet */
 .hp-setup { --cable: var(--violet); }
-.hp-setup svg { --d-case: #110f28; --d-key: #1a1738; --d-pad: #241f4d; --d-knob: #08071a; --d-ink: #eeedff; --d-edge: #6a64a0; --d-violet: #9a97ff; --d-soft: #bdb9e8; --d-coral: #ff7a5c; }
+.hp-setup svg { --d-case: #121215; --d-key: #1d1d22; --d-pad: #2b2b32; --d-knob: #08080a; --d-ink: #f3f2f7; --d-edge: #55545f; --d-violet: #8d8c9a; --d-soft: #b8b7c3; --d-coral: #ff7a5c; }
 .hp-setup-wide { display: none; }
 .hp-setup-wide, .hp-setup-tall { position: relative; }
 .hp-cable { position: absolute; left: 46%; top: 57%; }
@@ -191,6 +191,13 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
   .hp-foot-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 56rem) {
+  :root:not([data-theme='light']) .hp {   /* room for the glow: on a phone its three lights overlap */
+    --glow:
+      radial-gradient(rgb(255 255 255 / .085) 1.2px, transparent 1.4px) 0 0 / 11px 11px,
+      radial-gradient(32rem 16rem at 4% 0%, rgb(84 76 205 / .2), transparent),
+      radial-gradient(34rem 14rem at 50% -4%, rgb(200 70 50 / .1), transparent),
+      radial-gradient(32rem 20rem at 102% 8%, rgb(84 76 205 / .18), transparent);
+  }
   .hp { --pad: 2.5rem; font-size: 1.0625rem; }
   .hp h2 { font-size: 2.75rem; }
   .hp-foot h2 { font-size: 1.0625rem; }

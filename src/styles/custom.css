@@ -30,42 +30,42 @@
 
 /* the dark theme (the default) */
 :root, ::backdrop {
-  --sl-color-white: #eeedff;
-  --sl-color-gray-1: #e3e1fb;
-  --sl-color-gray-2: #d6d3f5;
-  --sl-color-gray-3: #bdb9e8;
-  --sl-color-gray-4: #7a74b3;
-  --sl-color-gray-5: #2c2950;
-  --sl-color-gray-6: #110f28;
-  --sl-color-gray-7: #0d0b20;
-  --sl-color-black: #08071a;
-  --sl-color-accent-low: #241f4d;
+  --sl-color-white: #f3f2f7;
+  --sl-color-gray-1: #e6e5eb;
+  --sl-color-gray-2: #d8d7df;
+  --sl-color-gray-3: #b8b7c3;
+  --sl-color-gray-4: #7d7c8a;
+  --sl-color-gray-5: #2c2c34;
+  --sl-color-gray-6: #131317;
+  --sl-color-gray-7: #0f0f13;
+  --sl-color-black: #09090c;
+  --sl-color-accent-low: #27272f;
   --sl-color-accent: #9a97ff;
   --sl-color-accent-high: #c5c3ff;
   --sl-color-text: var(--sl-color-gray-2);
   --sl-color-text-accent: #a9a6ff;
-  --sl-color-text-invert: #08071a;
-  --sl-color-bg: #08071a;
-  --sl-color-bg-nav: #08071a;
-  --sl-color-bg-sidebar: #08071a;
-  --sl-color-bg-inline-code: #1c1940;
+  --sl-color-text-invert: #09090c;
+  --sl-color-bg: #09090c;
+  --sl-color-bg-nav: #09090c;
+  --sl-color-bg-sidebar: #09090c;
+  --sl-color-bg-inline-code: #222229;
   --sl-color-bg-accent: var(--sl-color-accent);
-  --sl-color-hairline-light: #2c2950;
-  --sl-color-hairline: #2c2950;
-  --sl-color-hairline-shade: #2c2950;
-  --sl-color-backdrop-overlay: rgb(8 7 26 / .75);
+  --sl-color-hairline-light: #2c2c34;
+  --sl-color-hairline: #2c2c34;
+  --sl-color-hairline-shade: #2c2c34;
+  --sl-color-backdrop-overlay: rgb(9 9 12 / .78);
   /* asides and Starlight's badges: note violet, tip orchid, caution amber, danger coral; "green" (success) is violet too */
-  --sl-color-blue-low: #17143a;   --sl-color-blue: #9a97ff;   --sl-color-blue-high: #c5c3ff;
-  --sl-color-green-low: #17143a;  --sl-color-green: #9a97ff;  --sl-color-green-high: #c5c3ff;
-  --sl-color-purple-low: #26123a; --sl-color-purple: #d46cff; --sl-color-purple-high: #ebb8ff;
+  --sl-color-blue-low: #18181e;   --sl-color-blue: #9a97ff;   --sl-color-blue-high: #c5c3ff;
+  --sl-color-green-low: #18181e;  --sl-color-green: #9a97ff;  --sl-color-green-high: #c5c3ff;
+  --sl-color-purple-low: #221a26; --sl-color-purple: #d46cff; --sl-color-purple-high: #ebb8ff;
   --sl-color-orange-low: #2a2112; --sl-color-orange: #ffd166; --sl-color-orange-high: #ffe1a1;
   --sl-color-red-low: #33161a;    --sl-color-red: #ff7a5c;    --sl-color-red-high: #ffb9a8;
   --sc-header:
-    radial-gradient(rgb(197 195 255 / .1) 1px, transparent 1.2px) 0 0 / 8px 8px,
-    radial-gradient(28rem 7rem at 0 0, rgb(59 43 209 / .42), transparent),
-    radial-gradient(30rem 6rem at 48% 0, rgb(194 36 90 / .26), transparent),
-    radial-gradient(28rem 7rem at 100% 0, rgb(75 47 224 / .4), transparent) #08071a;
-  --sc-logo-rim: #bdb9e8; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
+    radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(88 80 200 / .08), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(194 60 60 / .04), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(88 80 200 / .07), transparent) #09090c;
+  --sc-logo-rim: #b8b7c3; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
 }
 :root[data-theme='light'], [data-theme='light'] ::backdrop {
   /* white, ink and neutral greys; violet and coral only as accents (no tinted grounds) */
