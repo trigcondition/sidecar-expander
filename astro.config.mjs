@@ -19,6 +19,14 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['./src/styles/custom.css'],
       components: { SiteTitle: './src/components/SiteTitle.astro' },
+      // the picture and its text in a link preview (Discord, forums): every page
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://trigcondition.github.io/sidecar-expander/share.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Your Rytm, expanded: a drawing of the Analog Rytm MKII with a Sidecar page on its screen' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://trigcondition.github.io/sidecar-expander/share.png' } },
+      ],
       expressiveCode: { themes: codeThemes, useStarlightUiThemeColors: true },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/trigcondition/sidecar-expander' }],
       editLink: { baseUrl: 'https://github.com/trigcondition/sidecar-expander/edit/main/' },
