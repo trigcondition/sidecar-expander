@@ -45,7 +45,7 @@ The box keeps all of its own: its analog voices, sequencer, effects and outputs 
 
 ## Signal flow
 
-The top half is the Rytm on its own. The bottom half shows the Rytm with a Sidecar: green is the Pi's digital path, grey the Rytm's analog one. The numbered badges are the places where you choose something; the list at the bottom says where.
+The top half is the Rytm on its own. The bottom half shows the Rytm with a Sidecar: violet is the Pi's digital path, grey the Rytm's analog one. The numbered badges are the places where you choose something; the list at the bottom says where.
 
 ![The signal flow of the Analog Rytm MKII, on its own and with a Sidecar, with the 12 places where you choose a route](../../../assets/diagrams/sidecar-signal-flow.svg)
 

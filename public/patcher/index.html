@@ -3,132 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidecar Mod Patcher</title>
-<style>
-  :root { --bg: #f4f3ef; --fg: #1b1b1b; --dim: #6b6b66; --line: #d6d4cc; --card: #ffffff; --accent: #d9480f; --ok: #2b8a3e; --bad: #c92a2a; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #121212; --fg: #ececec; --dim: #9a9a93; --line: #2c2c2a; --card: #1b1b1a; --accent: #ff8a3d; --ok: #69db7c; --bad: #ff6b6b; }
-  }
-  :root[data-theme="dark"] { --bg: #121212; --fg: #ececec; --dim: #9a9a93; --line: #2c2c2a; --card: #1b1b1a; --accent: #ff8a3d; --ok: #69db7c; --bad: #ff6b6b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 20px; letter-spacing: .08em; margin: 0 0 4px; }
-  h1 span { color: var(--accent); }
-  p.sub { color: var(--dim); margin: 0 0 28px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin: 0 0 16px; }
-  .step { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
-  select, button, .btn { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; max-width: 100%; }
-  button, .btn { cursor: pointer; border-color: var(--accent); color: var(--accent); text-decoration: none; display: inline-block; }
-  button:disabled { opacity: .4; cursor: default; }
-  #drop { border: 1px dashed var(--line); border-radius: 6px; padding: 24px 12px; text-align: center; color: var(--dim); cursor: pointer; }
-  #drop.over { border-color: var(--accent); color: var(--fg); }
-  #log { white-space: pre-wrap; word-break: break-word; min-height: 1.5em; margin: 0; }
-  .ok { color: var(--ok); } .bad { color: var(--bad); }
-  small, .note { color: var(--dim); }
-  ul { padding-left: 20px; }
-</style>
+<title>Sidecar patcher</title>
+<meta name="description" content="Makes the Sidecar firmware for your Rytm or Analog Four from your own copy of Elektron's OS, in your browser. Nothing is uploaded.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="patcher.css">
+<script>
+  // the manual's theme choice (Starlight keeps it in this key: light, dark, or empty for the system's), before the page shows
+  try { const t = localStorage.getItem('starlight-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  if (self !== top) document.documentElement.classList.add('embedded');   // in the setup guide: without the header
+</script>
 </head>
 <body>
+<header class="top">
+  <a class="logo" href="../" aria-label="Sidecar | Expander, home" translate="no">
+      <svg viewBox="0 0 46 40" width="46" height="40" aria-hidden="true" focusable="false">
+      <g fill="var(--sc-logo-rim)"><circle cx="13.2" cy="6" r="0.605"/><circle cx="17.8" cy="6" r="0.686"/><circle cx="22.4" cy="6" r="0.605"/><circle cx="8.6" cy="10.6" r="0.773"/><circle cx="27" cy="10.6" r="0.773"/><circle cx="4" cy="15.2" r="0.605"/><circle cx="31.6" cy="15.2" r="0.605"/><circle cx="4" cy="19.8" r="0.686"/><circle cx="31.6" cy="19.8" r="0.686"/><circle cx="4" cy="24.4" r="0.605"/><circle cx="31.6" cy="24.4" r="0.605"/><circle cx="8.6" cy="29" r="0.773"/><circle cx="27" cy="29" r="0.773"/><circle cx="13.2" cy="33.6" r="0.605"/><circle cx="17.8" cy="33.6" r="0.686"/><circle cx="22.4" cy="33.6" r="0.605"/></g>
+      <g fill="var(--sc-logo-ring)"><circle cx="13.2" cy="10.6" r="1.072"/><circle cx="17.8" cy="10.6" r="1.191"/><circle cx="22.4" cy="10.6" r="1.072"/><circle cx="8.6" cy="15.2" r="1.072"/><circle cx="27" cy="15.2" r="1.072"/><circle cx="8.6" cy="19.8" r="1.191"/><circle cx="27" cy="19.8" r="1.191"/><circle cx="8.6" cy="24.4" r="1.072"/><circle cx="27" cy="24.4" r="1.072"/><circle cx="13.2" cy="29" r="1.072"/><circle cx="17.8" cy="29" r="1.191"/><circle cx="22.4" cy="29" r="1.072"/></g>
+      <g fill="var(--sc-logo-core)"><circle cx="13.2" cy="15.2" r="1.487"/><circle cx="22.4" cy="15.2" r="1.487"/><circle cx="13.2" cy="24.4" r="1.487"/><circle cx="22.4" cy="24.4" r="1.487"/></g>
+      <g fill="var(--sc-logo-heart)"><circle cx="17.8" cy="15.2" r="1.695"/><circle cx="13.2" cy="19.8" r="1.695"/><circle cx="17.8" cy="19.8" r="2.2"/><circle cx="22.4" cy="19.8" r="1.695"/><circle cx="17.8" cy="24.4" r="1.695"/></g>
+      <g fill="var(--sc-logo-disc)"><circle cx="37" cy="27" r="7.5"/></g>
+      </svg>
+    <span>SIDECAR</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="../introduction/what-is-sidecar/">Manual</a>
+    <label class="theme"><span class="sr">Theme</span>
+      <select id="theme"><option value="">Auto</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </nav>
+</header>
 <main>
-  <h1>SIDECAR <span>|</span> EXPANDER</h1>
-  <p class="sub">Mod patcher. Your file never leaves this page: it is read and patched in your browser, nothing is uploaded.</p>
+  <h1>Sidecar patcher</h1>
+  <p class="sub">Makes the Sidecar firmware from your own copy of Elektron's OS. It all happens in your browser: nothing is uploaded.</p>
+  <noscript><p class="msg bad">This page needs JavaScript: it does the patching here, in your browser.</p></noscript>
 
-  <div class="card">
-    <div class="step">1. Mod build</div>
-    <select id="patch" aria-label="Mod build"><option>loading…</option></select>
-    <p id="desc" class="note"></p>
-  </div>
+  <ol class="steps">
+    <li class="step" id="step-1">
+      <h2><span class="n" aria-hidden="true">1</span>Choose the version</h2>
+      <select id="patch" aria-label="Version" disabled><option>Loading the list ...</option></select>
+      <p id="desc"></p>
+      <p class="small">Build <code id="tag">...</code></p>
+    </li>
 
-  <div class="card">
-    <div class="step" id="stock-step">2. Your stock OS 1.74 file</div>
-    <div id="drop" tabindex="0">Drop <b>Analog-Rytm_MKII_OS1.74.syx</b> here, or click to choose it.</div>
-    <input id="file" type="file" accept=".syx" hidden>
-    <p class="note">Only the unmodified <span class="os-name">OS 1.74</span> file is accepted (it is checked by SHA-256). No firmware is included in this page.</p>
-  </div>
+    <li class="step" id="step-2">
+      <h2><span class="n" aria-hidden="true">2</span>Drop your OS file</h2>
+      <button type="button" id="drop" disabled><span id="drop-text">Drop the stock file here, or click to choose it.</span></button>
+      <input id="file" type="file" accept=".syx" hidden>
+      <p id="file-msg" class="msg" role="status" hidden></p>
+      <p class="small">It must be the unmodified <span class="os-name">OS 1.74</span> file from <a id="get" href="https://www.elektron.se/support-downloads/analog-rytm-mkii">Elektron's support page</a>, unzipped. This page contains no firmware.</p>
+    </li>
 
-  <div class="card">
-    <div class="step">3. Patch</div>
-    <button id="go" disabled>Patch</button>
-    <a id="save" class="btn" hidden>Save .syx</a>
-    <pre id="log"></pre>
-  </div>
+    <li class="step" id="step-3">
+      <h2><span class="n" aria-hidden="true">3</span>Patch and save</h2>
+      <div class="row">
+        <button type="button" id="go" class="btn" disabled>Patch</button>
+        <button type="button" id="save" class="btn" disabled>Save .syx</button>
+      </div>
+      <div id="busy" hidden><progress aria-labelledby="busy-text"></progress><p id="busy-text" class="small" role="status"></p></div>
+      <div id="done" class="msg ok" role="status" hidden>
+        <p><strong>Done.</strong> <code id="out-name"></code> is ready. Save it, then <a id="send" href="../getting-started/patch-and-flash/#send-it-to-the-rytm">send it to the Rytm</a>.</p>
+        <p class="small">Never share this file: it holds Elektron's firmware.</p>
+      </div>
+      <p id="error" class="msg bad" role="alert" hidden></p>
+      <details id="details" hidden><summary>Details</summary><div id="log"></div></details>
+    </li>
+  </ol>
 
-  <div class="card note">
-    Then send the saved file to the <span id="box-name">Rytm</span> as an OS update (the Transfer app, or the STARTUP menu's OS UPGRADE over MIDI).
-    To go back, send the stock <span class="os-name">OS 1.74</span> file the same way. Unofficial: read the warnings in the
-    <a href="https://github.com/trigcondition/sidecar-expander#readme">README</a> first.
-  </div>
+  <footer>
+    <p>Back up your projects, kits, sounds and samples before you flash. Sidecar is unofficial and still in testing: you use it at your own risk.</p>
+    <p class="links"><a id="how" href="../getting-started/patch-and-flash/">Patch and flash, step by step</a> <a id="back" href="../getting-started/recovery/">Going back to the stock OS</a></p>
+  </footer>
 </main>
 <script src="sidecar-patch.js"></script>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const log = (t, cls) => { const s = document.createElement('div'); s.textContent = t; if (cls) s.className = cls; $('log').appendChild(s); };
-  let patches = [], stock = null, url = null, want = '';
-
-  function ready() { $('go').disabled = !(stock && patches.length); }
-
-  // A build follows its own box and stock file. "unreleased" builds stay hidden unless the address ends in ?unreleased=1.
-  function showBox(p) {
-    const os = 'OS ' + (p.os || '1.73');
-    want = p.stock_name || 'Analog-Rytm_MKII_OS1.73.syx';
-    $('stock-step').textContent = '2. Your stock ' + os + ' file';
-    for (const e of document.querySelectorAll('.os-name')) e.textContent = os;
-    $('box-name').textContent = p.device === 'Analog Four MKII' ? 'A4' : 'Rytm';
-    if (stock && stock.want !== want) stock = null;
-    if (!stock) {
-      $('drop').innerHTML = 'Drop <b></b> here, or click to choose it.';
-      $('drop').querySelector('b').textContent = want;
-      ready();
-    }
-  }
-
-  fetch('patches/index.json').then((r) => r.json()).then((list) => {
-    const hold = new URLSearchParams(location.search).has('unreleased');
-    patches = list.patches.filter((p) => hold || !p.unreleased);
-    $('patch').innerHTML = '';
-    for (const p of patches) {
-      const o = document.createElement('option');
-      o.value = p.file; o.textContent = p.title;
-      $('patch').appendChild(o);
-    }
-    const show = () => { const p = patches.find((x) => x.file === $('patch').value); $('desc').textContent = p ? p.description || '' : ''; if (p) showBox(p); };
-    $('patch').onchange = show; show(); ready();
-  }).catch(() => { $('patch').innerHTML = '<option>no patch list (open this page from the site, not as a file)</option>'; });
-
-  function take(f) {
-    if (!f) return;
-    f.arrayBuffer().then((b) => {
-      stock = { name: f.name, bytes: new Uint8Array(b), want };
-      $('drop').textContent = f.name + ' (' + b.byteLength.toLocaleString() + ' bytes)';
-      ready();
-    });
-  }
-  $('drop').onclick = () => $('file').click();
-  $('drop').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') $('file').click(); };
-  $('file').onchange = (e) => take(e.target.files[0]);
-  $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('over'); };
-  $('drop').ondragleave = () => $('drop').classList.remove('over');
-  $('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('over'); take(e.dataTransfer.files[0]); };
-
-  $('go').onclick = async () => {
-    $('log').textContent = ''; $('save').hidden = true; $('go').disabled = true;
-    if (url) { URL.revokeObjectURL(url); url = null; }
-    try {
-      const doc = await (await fetch('patches/' + $('patch').value)).json();
-      await new Promise((r) => setTimeout(r, 20));
-      const res = SidecarPatch.patch(stock.bytes, doc, (m) => log(m));
-      url = URL.createObjectURL(new Blob([res], { type: 'application/octet-stream' }));
-      $('save').href = url; $('save').download = doc.output.name;
-      $('save').textContent = 'Save ' + doc.output.name; $('save').hidden = false;
-      log('Done. Save the file, then send it as an OS update.', 'ok');
-    } catch (e) {
-      log(String(e.message || e), 'bad');
-    }
-    $('go').disabled = false;
-  };
-})();
-</script>
+<script src="patcher-page.js"></script>
 </body>
 </html>

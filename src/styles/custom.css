@@ -1,47 +1,157 @@
-/* Sidecar | Expander: black and white with one green accent. */
+/* Sidecar | Expander: the look of the homepage, the Pi's web page and the touchscreen's SIDECAR theme ("UV night"), for the
+   whole site: violet on a near-black violet ground, or dark violet on pale lavender in the light theme. Coral is the one
+   accent, used sparingly. Starlight takes its colours from the --sl-color-* tokens below; the components use them too. */
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Doto'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/doto-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Doto'; font-style: normal; font-weight: 900; font-display: swap; src: url('../assets/fonts/doto-latin-900-normal.woff2') format('woff2'); }
+
 :root {
-  --sc-green: #1fa64a;
-  --sl-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sl-font: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sc-wordmark: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
-
-  /* dark theme (Starlight's default): neutral greys, a brighter green for contrast on black */
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #ececec;
-  --sl-color-gray-2: #c8c8c8;
-  --sl-color-gray-3: #8f8f8f;
-  --sl-color-gray-4: #5c5c5c;
-  --sl-color-gray-5: #383838;
-  --sl-color-gray-6: #1c1c1c;
-  --sl-color-black: #0e0e0e;
-  --sl-color-accent-low: #0d3b1c;
-  --sl-color-accent: #2dbd5c;
-  --sl-color-accent-high: #8be3a6;
+  --sc-wordmark: 'Space Grotesk', system-ui, sans-serif;
+  /* for reading: 17 px, about 70 characters a line (--sc-measure), clear steps between the headings */
+  --sl-text-body: 1.0625rem;
+  --sl-text-code: .9rem;
+  --sl-text-code-sm: .9em;
+  --sl-line-height: 1.65;
+  --sl-line-height-headings: 1.2;
+  --sl-text-h1: 2.125rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.3125rem;
+  --sl-text-h4: 1.125rem;
+  --sc-measure: 37.5rem;
+  --sc-radius: .625rem;
 }
-:root[data-theme='light'] {
-  --sl-color-white: #0e0e0e;
-  --sl-color-gray-1: #1c1c1c;
-  --sl-color-gray-2: #383838;
-  --sl-color-gray-3: #5c5c5c;
-  --sl-color-gray-4: #8f8f8f;
-  --sl-color-gray-5: #c8c8c8;
-  --sl-color-gray-6: #ececec;
-  --sl-color-gray-7: #f6f6f6;
-  --sl-color-black: #ffffff;
-  --sl-color-accent-low: #d3f2dc;
-  --sl-color-accent: #15843b;
-  --sl-color-accent-high: #0b5226;
+@media (min-width: 50em) {
+  :root { --sl-text-h1: 2.75rem; --sl-text-h2: 1.875rem; --sl-text-h3: 1.4375rem; --sl-text-h4: 1.1875rem; }
 }
 
-/* the wordmark in the header */
-.sc-title { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--sl-color-white); white-space: nowrap; }
-.sc-title .sc-word { font-family: var(--sc-wordmark); font-size: 1.45rem; line-height: 1; letter-spacing: -.01em; }
-.sc-title .sc-sub { font-size: .62rem; letter-spacing: .32em; font-weight: 600; color: var(--sl-color-gray-3); border-left: 1px solid var(--sl-color-gray-5); padding-left: .55rem; }
-.sc-title .sc-word b { color: var(--sl-color-accent); font-weight: inherit; }
+/* the dark theme (the default), and the homepage in both themes (its drawing and screenshots are dark) */
+:root, ::backdrop, :root:root:has(.hp) {
+  --sl-color-white: #eeedff;
+  --sl-color-gray-1: #e3e1fb;
+  --sl-color-gray-2: #d6d3f5;
+  --sl-color-gray-3: #bdb9e8;
+  --sl-color-gray-4: #7a74b3;
+  --sl-color-gray-5: #2c2950;
+  --sl-color-gray-6: #110f28;
+  --sl-color-gray-7: #0d0b20;
+  --sl-color-black: #08071a;
+  --sl-color-accent-low: #241f4d;
+  --sl-color-accent: #9a97ff;
+  --sl-color-accent-high: #c5c3ff;
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: #a9a6ff;
+  --sl-color-text-invert: #08071a;
+  --sl-color-bg: #08071a;
+  --sl-color-bg-nav: #08071a;
+  --sl-color-bg-sidebar: #08071a;
+  --sl-color-bg-inline-code: #1c1940;
+  --sl-color-bg-accent: var(--sl-color-accent);
+  --sl-color-hairline-light: #2c2950;
+  --sl-color-hairline: #2c2950;
+  --sl-color-hairline-shade: #2c2950;
+  --sl-color-backdrop-overlay: rgb(8 7 26 / .75);
+  /* asides and Starlight's badges: note violet, tip orchid, caution amber, danger coral; "green" (success) is violet too */
+  --sl-color-blue-low: #17143a;   --sl-color-blue: #9a97ff;   --sl-color-blue-high: #c5c3ff;
+  --sl-color-green-low: #17143a;  --sl-color-green: #9a97ff;  --sl-color-green-high: #c5c3ff;
+  --sl-color-purple-low: #26123a; --sl-color-purple: #d46cff; --sl-color-purple-high: #ebb8ff;
+  --sl-color-orange-low: #2a2112; --sl-color-orange: #ffd166; --sl-color-orange-high: #ffe1a1;
+  --sl-color-red-low: #33161a;    --sl-color-red: #ff7a5c;    --sl-color-red-high: #ffb9a8;
+  --sc-header:
+    radial-gradient(rgb(197 195 255 / .1) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(59 43 209 / .42), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(194 36 90 / .26), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(75 47 224 / .4), transparent) #08071a;
+  --sc-logo-rim: #bdb9e8; --sc-logo-ring: #9a97ff; --sc-logo-core: #d46cff; --sc-logo-heart: #ff7a5c; --sc-logo-disc: #9a97ff;
+}
+:root[data-theme='light'], [data-theme='light'] ::backdrop {
+  --sl-color-white: #14122e;
+  --sl-color-gray-1: #211e45;
+  --sl-color-gray-2: #2f2b58;
+  --sl-color-gray-3: #4a4678;
+  --sl-color-gray-4: #7772ab;
+  --sl-color-gray-5: #d3d0ee;
+  --sl-color-gray-6: #eae8fb;
+  --sl-color-gray-7: #f1f0fd;
+  --sl-color-black: #f8f7ff;
+  --sl-color-accent-low: #e2e0fd;
+  --sl-color-accent: #4a45d6;
+  --sl-color-accent-high: #322da8;
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: #443fcc;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg: #f8f7ff;
+  --sl-color-bg-nav: #f1f0fd;
+  --sl-color-bg-sidebar: #f8f7ff;
+  --sl-color-bg-inline-code: #e8e6fb;
+  --sl-color-hairline-light: #d3d0ee;
+  --sl-color-hairline: #d3d0ee;
+  --sl-color-hairline-shade: #d3d0ee;
+  --sl-color-backdrop-overlay: rgb(47 43 88 / .5);
+  --sl-color-blue-low: #ebe9ff;   --sl-color-blue: #4a45d6;   --sl-color-blue-high: #322da8;
+  --sl-color-green-low: #ebe9ff;  --sl-color-green: #4a45d6;  --sl-color-green-high: #322da8;
+  --sl-color-purple-low: #f8eafe; --sl-color-purple: #a13ccb; --sl-color-purple-high: #72208f;
+  --sl-color-orange-low: #fdf1d8; --sl-color-orange: #b87400; --sl-color-orange-high: #6e4500;
+  --sl-color-red-low: #ffece7;    --sl-color-red: #c2411f;    --sl-color-red-high: #8f2c12;
+  --sc-header:
+    radial-gradient(rgb(74 69 214 / .08) 1px, transparent 1.2px) 0 0 / 8px 8px,
+    radial-gradient(28rem 7rem at 0 0, rgb(154 151 255 / .3), transparent),
+    radial-gradient(30rem 6rem at 48% 0, rgb(255 122 92 / .12), transparent),
+    radial-gradient(28rem 7rem at 100% 0, rgb(154 151 255 / .28), transparent) #f1f0fd;
+  --sc-logo-rim: #8c87c9; --sc-logo-ring: #5f5ae0; --sc-logo-core: #b43fe0; --sc-logo-heart: #e2552f; --sc-logo-disc: #4a45d6;
+}
+
+/* the header: one for the homepage and the manual (logo, search and version stay where they are from page to page) */
+header.header { background: var(--sc-header); }
+header.header .header { font-family: var(--sl-font); }
+@media (min-width: 50rem) {
+  header.header .header { grid-template-columns: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)) minmax(0, 1fr) auto; }
+}
+@media (max-width: 49.99rem) {
+  :root:not([data-has-sidebar]) header.header { padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)); }
+}
+.sc-title { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--sl-color-white); white-space: nowrap; }
+.sc-title svg { display: block; flex: none; width: 2.5rem; height: auto; }
+.sc-title .sc-word { font-size: 1.1875rem; line-height: 1; font-weight: 500; letter-spacing: .28em; }
+starlight-version-select select { width: 8.75em; } /* "0.6 (latest)" in full */
+
+/* focus: a violet ring with a gap, so it shows on a violet button too */
+:focus-visible, #starlight__search :focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+
+/* the sidebar and "On this page" */
+.sidebar-content a { border-radius: .5rem; }
+.sidebar-content a:hover { background: var(--sl-color-gray-6); }
+.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:is(:hover, :focus) { background: var(--sl-color-accent); color: var(--sl-color-text-invert); font-weight: 700; }
+.sidebar-content .large { font-weight: 700; }
+
+/* long text: a line of about 70 characters; tables, code and pictures may use the whole column */
+:where(.sl-markdown-content) > :where(p, ul, ol, dl, blockquote, details, h2, h3, h4, h5, h6),
+:where(.sl-markdown-content) > :where(.sl-heading-wrapper) { max-width: var(--sc-measure); }
+.content-panel h1, .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) { font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.sl-markdown-content a:not(:where(.not-content *)) { text-underline-offset: .17em; text-decoration-thickness: 1px; }
+.sl-markdown-content a:hover:not(:where(.not-content *)) { text-decoration-thickness: 2px; }
+.sl-markdown-content code:not(:where(.not-content *, pre *)) { border-radius: .3rem; }
+
+/* tables */
+.sl-markdown-content table:not(:where(.not-content *)) { font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.sl-markdown-content th:not(:where(.not-content *)) { font-size: .875rem; font-weight: 700; color: var(--sl-color-gray-3); border-bottom-color: var(--sl-color-gray-4); }
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding: .6rem 1rem; }
+.sl-markdown-content :is(th, td):first-child:not(:where(.not-content *)) { padding-inline-start: 0; min-width: 6.5em; }
+.sl-markdown-content :is(th, td):last-child:not(:where(.not-content *)) { padding-inline-end: 0; }
+
+/* code blocks, asides, details, pictures, the cards of previous and next: the same corners */
+.sl-markdown-content .expressive-code { --ec-brdRad: var(--sc-radius); --ec-brdCol: var(--sl-color-gray-5); }
+.starlight-aside { border-radius: 0 var(--sc-radius) var(--sc-radius) 0; }
+.starlight-aside__title { font-weight: 700; }
+.pagination-links a { border-radius: var(--sc-radius); box-shadow: none; }
+.sl-markdown-content :is(p, li, td) > img:not(:where(.not-content *)) { border: 1px solid var(--sl-color-gray-5); border-radius: var(--sc-radius); }
 
 /* the home page */
 .sc-hero { text-align: center; padding: 1rem 0 0; }
-.sc-hero .sc-big { font-family: var(--sc-wordmark); font-size: clamp(3.2rem, 13vw, 6.5rem); line-height: .95; margin: 0; color: var(--sl-color-white); letter-spacing: -.02em; }
+.sc-hero .sc-big { font-family: var(--sc-wordmark); font-weight: 700; font-size: clamp(3.2rem, 13vw, 6.5rem); line-height: .95; margin: 0; color: var(--sl-color-white); letter-spacing: -.02em; }
 .sc-hero .sc-rule { display: flex; align-items: center; gap: 1rem; justify-content: center; margin: .6rem auto 0; max-width: 34rem;
   font-size: clamp(.8rem, 3vw, 1.15rem); letter-spacing: .5em; font-weight: 600; color: var(--sl-color-white); }
 .sc-hero .sc-rule::before, .sc-hero .sc-rule::after { content: ''; flex: 1; height: 1px; background: var(--sl-color-white); }
@@ -64,8 +174,8 @@
 .sc-links small { color: var(--sl-color-gray-3); text-align: right; }
 .sc-note { color: var(--sl-color-gray-3); font-size: .85rem; text-align: center; max-width: 40rem; margin: 0 auto; }
 
-/* status badges in tables */
-.sc-ok, .sc-test, .sc-plan { font-size: .75rem; font-weight: 700; padding: .05rem .4rem; border-radius: .25rem; white-space: nowrap; }
+/* status badges in tables: hardware filled, in testing outlined, planned dashed (told apart without colour) */
+.sc-ok, .sc-test, .sc-plan { font-size: .8125rem; font-weight: 700; padding: .1rem .55rem; border: 1px solid transparent; border-radius: 99rem; white-space: nowrap; }
 .sc-ok { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); }
 .sc-test { border: 1px solid var(--sl-color-gray-4); color: var(--sl-color-gray-2); }
 .sc-plan { color: var(--sl-color-gray-3); border: 1px dashed var(--sl-color-gray-4); }
@@ -85,14 +195,14 @@ main:has(.sc-hero) .content-panel { border-top: 0; }
 .sc-lede { max-width: 44rem; margin: 1rem auto 0 !important; text-align: center; color: var(--sl-color-gray-2); font-size: 1.05rem; }
 /* the introduction video on the home page: 16:9, the width of the lede */
 .sc-video { max-width: 44rem; margin: 2.5rem auto 0; text-align: center; }
-.sc-video .sc-video-title { font-family: var(--sc-wordmark); font-size: 1.4rem; color: var(--sl-color-white); margin: 0; }
+.sc-video .sc-video-title { font-family: var(--sc-wordmark); font-weight: 700; font-size: 1.4rem; color: var(--sl-color-white); margin: 0; }
 .sc-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 1rem 0 .6rem; background: var(--sl-color-black); }
 .sc-features { max-width: 68rem; margin: 2.5rem auto 0; }
 .sc-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.5rem; align-items: center;
   padding: 2.5rem 0; border-top: 1px solid var(--sl-color-gray-5); margin: 0 !important; }
 .sc-feature.flip .sc-feature-text { order: 2; }
 .sc-feature.textonly { grid-template-columns: minmax(0, 46rem); }
-.sc-feature h2 { font-family: var(--sc-wordmark); font-weight: 400; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.1;
+.sc-feature h2 { font-family: var(--sc-wordmark); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.1;
   margin: .2rem 0 .8rem; color: var(--sl-color-white); letter-spacing: -.01em; }
 .sc-feature-text p { color: var(--sl-color-gray-2); margin: 0 0 .8rem; }
 .sc-kicker { color: var(--sl-color-accent) !important; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 700; margin: 0 !important; }
@@ -105,7 +215,7 @@ main:has(.sc-hero) .content-panel { border-top: 0; }
   border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-6); }
 .sc-shots img.pixel { image-rendering: pixelated; border-radius: .2rem; }
 .sc-compare { max-width: 52rem; margin: 2rem auto 0; padding-top: 2.5rem; border-top: 1px solid var(--sl-color-gray-5); text-align: center; }
-.sc-compare h2 { font-family: var(--sc-wordmark); font-weight: 400; font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin: .2rem 0 1.2rem; color: var(--sl-color-white); }
+.sc-compare h2 { font-family: var(--sc-wordmark); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.1rem); margin: .2rem 0 1.2rem; color: var(--sl-color-white); }
 .sc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; margin-bottom: 1rem; }
 .sc-card { border: 1px solid var(--sl-color-gray-5); border-radius: .5rem; padding: 1.1rem 1.25rem; margin: 0 !important; }
 .sc-card h3 { margin: 0; font-size: 1.25rem; color: var(--sl-color-white); }

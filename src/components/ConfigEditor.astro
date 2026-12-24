@@ -653,21 +653,21 @@ const valueLabel = (k: K, v: string) => (k.key === 'gadget' && v === '0' ? '0 (o
 
 <style is:global>
   .ce {
-    --ce-red: #ff6369;
-    --ce-red-bg: #3b1214;
-    --ce-amber: #f1b44c;
-    --ce-amber-bg: #33270f;
+    --ce-red: #ff8a70;
+    --ce-red-bg: #33161a;
+    --ce-amber: #ffd166;
+    --ce-amber-bg: #2a2112;
     --ce-line: var(--sl-color-gray-5);
     --ce-panel: var(--sl-color-gray-6);
-    --ce-code-bg: #0a0a0a;
+    --ce-code-bg: #0d0b20;
     margin-top: 0;
   }
   :root[data-theme='light'] .ce {
-    --ce-red: #b4232a;
-    --ce-red-bg: #fdecec;
-    --ce-amber: #8a5a00;
-    --ce-amber-bg: #fdf3dc;
-    --ce-code-bg: #fbfbfb;
+    --ce-red: #a93414;
+    --ce-red-bg: #ffece7;
+    --ce-amber: #b87400;
+    --ce-amber-bg: #fdf1d8;
+    --ce-code-bg: #ffffff;
   }
   .ce .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .ce code { font-family: var(--sl-font-mono); font-size: .86em; }
@@ -712,7 +712,7 @@ const valueLabel = (k: K, v: string) => (k.key === 'gadget' && v === '0' ? '0 (o
   .ce-sec { position: relative; padding: 0 0 1.75rem; margin: 0 0 1.75rem; border-bottom: 1px solid var(--ce-line); }
   .ce-sec:last-child { border-bottom: 0; }
   .ce-num { font-family: var(--sl-font-mono); color: var(--sl-color-accent); font-size: .75rem; letter-spacing: .2em; margin: 0; }
-  .ce-sec h2 { font-family: var(--sc-wordmark); font-weight: 400; font-size: 1.55rem; line-height: 1.1; letter-spacing: -.01em; margin: .15rem 0 .9rem; color: var(--sl-color-white); }
+  .ce-sec h2 { font-family: var(--sc-wordmark); font-weight: 700; font-size: 1.55rem; line-height: 1.1; letter-spacing: -.01em; margin: .15rem 0 .9rem; color: var(--sl-color-white); }
   .ce-sec h3 { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 1.4rem 0 .6rem; font-weight: 700; }
   .ce-hint { color: var(--sl-color-gray-3); font-size: .85rem; line-height: 1.5; margin: .5rem 0 0; }
   .ce fieldset { border: 0; padding: 0; margin: .9rem 0 0; min-width: 0; }
@@ -743,7 +743,7 @@ const valueLabel = (k: K, v: string) => (k.key === 'gadget' && v === '0' ? '0 (o
     min-height: 2.6rem; padding: .45rem .7rem; border: 1px solid var(--sl-color-gray-4); border-radius: .4rem;
     background: var(--sl-color-black); color: var(--sl-color-white); font: inherit; font-size: .95rem; width: 100%; }
   .ce input[type='text'][inputmode='decimal'], .ce input[data-key], .ce #ce-paircode { font-family: var(--sl-font-mono); }
-  .ce input::placeholder { color: var(--sl-color-gray-4); }
+  .ce input::placeholder { color: var(--sl-color-gray-3); opacity: 1; }
   .ce input:invalid { border-color: var(--ce-red); }
   .ce-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .9rem; }
   .ce-row { display: flex; align-items: end; gap: .6rem; }

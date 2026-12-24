@@ -1,8 +1,15 @@
 ---
-// The wordmark: "Sidecar" in a heavy geometric face, "EXPANDER" letterspaced beside it. No mark.
+// The header's logo: the "Docked" mark (a disc of dots with a second disc beside it) and SIDECAR, as on the Pi's web page
+// and the touchscreen. The colours are custom.css's --sc-logo-*, one set a theme.
 const { siteTitleHref } = Astro.locals.starlightRoute;
 ---
 <a href={siteTitleHref} class="sc-title" aria-label="Sidecar | Expander, home" translate="no">
-  <span class="sc-word">Sidecar</span>
-  <span class="sc-sub">EXPANDER</span>
+  <svg viewBox="0 0 46 40" width="46" height="40" aria-hidden="true" focusable="false">
+    <g fill="var(--sc-logo-rim)"><circle cx="13.2" cy="6" r="0.605"/><circle cx="17.8" cy="6" r="0.686"/><circle cx="22.4" cy="6" r="0.605"/><circle cx="8.6" cy="10.6" r="0.773"/><circle cx="27" cy="10.6" r="0.773"/><circle cx="4" cy="15.2" r="0.605"/><circle cx="31.6" cy="15.2" r="0.605"/><circle cx="4" cy="19.8" r="0.686"/><circle cx="31.6" cy="19.8" r="0.686"/><circle cx="4" cy="24.4" r="0.605"/><circle cx="31.6" cy="24.4" r="0.605"/><circle cx="8.6" cy="29" r="0.773"/><circle cx="27" cy="29" r="0.773"/><circle cx="13.2" cy="33.6" r="0.605"/><circle cx="17.8" cy="33.6" r="0.686"/><circle cx="22.4" cy="33.6" r="0.605"/></g>
+    <g fill="var(--sc-logo-ring)"><circle cx="13.2" cy="10.6" r="1.072"/><circle cx="17.8" cy="10.6" r="1.191"/><circle cx="22.4" cy="10.6" r="1.072"/><circle cx="8.6" cy="15.2" r="1.072"/><circle cx="27" cy="15.2" r="1.072"/><circle cx="8.6" cy="19.8" r="1.191"/><circle cx="27" cy="19.8" r="1.191"/><circle cx="8.6" cy="24.4" r="1.072"/><circle cx="27" cy="24.4" r="1.072"/><circle cx="13.2" cy="29" r="1.072"/><circle cx="17.8" cy="29" r="1.191"/><circle cx="22.4" cy="29" r="1.072"/></g>
+    <g fill="var(--sc-logo-core)"><circle cx="13.2" cy="15.2" r="1.487"/><circle cx="22.4" cy="15.2" r="1.487"/><circle cx="13.2" cy="24.4" r="1.487"/><circle cx="22.4" cy="24.4" r="1.487"/></g>
+    <g fill="var(--sc-logo-heart)"><circle cx="17.8" cy="15.2" r="1.695"/><circle cx="13.2" cy="19.8" r="1.695"/><circle cx="17.8" cy="19.8" r="2.2"/><circle cx="22.4" cy="19.8" r="1.695"/><circle cx="17.8" cy="24.4" r="1.695"/></g>
+    <g fill="var(--sc-logo-disc)"><circle cx="37" cy="27" r="7.5"/></g>
+  </svg>
+  <span class="sc-word">SIDECAR</span>
 </a>

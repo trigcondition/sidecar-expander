@@ -16,7 +16,7 @@ export const CARD = { version: '0.5.0', commit: '06801ee', cmdline: 'sdport=0 so
 // the 0.5.0 line (sidecar-firmware merge/050-features ea80c4f); its card scripts write the same default files as 0.4.4.
 export const VERSIONS = [
   { id: '0.4.4', label: '0.4.4', note: 'older', commit: '05c4818', cmdline: 'sdport=0 socmaxtemp=78' },
-  { id: '0.5.0', label: '0.5.0', note: 'the current release', commit: '06801ee',  // the 0.5.0 release commit
+  { id: '0.5.0', label: '0.5.0 to 0.6.0', note: 'the current release', commit: '06801ee',  // the 0.5.0 release commit
     cmdline: 'sdport=0 socmaxtemp=78' },
 ];
 const vIndex = (v) => VERSIONS.findIndex((x) => x.id === v);

@@ -8,10 +8,12 @@
 import ConfigEditor from './ConfigEditor.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// the release whose images the page offers: the current one; the archived manuals name their own
+const { version = '0.6.0' } = Astro.props;
 const RELEASE = {
   repo: 'https://github.com/trigcondition/sidecar-firmware/releases',
-  tag: 'v0.5.3',
-  version: '0.5.3',
+  tag: `v${version}`,
+  version,
 };
 const image = (res: string) => `sidecar-${RELEASE.version}-sd-${res}.img.zip`;
 const imageUrl = (res: string) => `${RELEASE.repo}/download/${RELEASE.tag}/${image(res)}`;
@@ -34,7 +36,7 @@ const docs = (p: string) => `${base}/${p}`;
 
 <div class="sg not-content" id="sg" data-steps={STEPS.length} data-step-text={JSON.stringify(STEPS.map((s) => ({ t: s.t, d: s.d })))}>
   <header class="sg-head">
-    <p class="sg-label">Sidecar 0.5.3 · Analog Rytm MKII + Raspberry Pi 4B / 5</p>
+    <p class="sg-label">Sidecar {RELEASE.version} · Analog Rytm MKII + Raspberry Pi 4B / 5</p>
     <p class="sg-title">Set up Sidecar in seven steps</p>
     <p class="sg-sub">From a stock Rytm to playing Sidecar machines: patch and flash the Rytm, write the Pi's SD card, connect, play. Prefer text? <a href={docs('getting-started/start-here/')}>Start here</a> has the same steps.</p>
   </header>
@@ -126,7 +128,7 @@ const docs = (p: string) => `${base}/${p}`;
                 <rect x="208" y="172" width="70" height="40" rx="4" fill="var(--bg)" stroke="var(--border)"></rect>
                 <text x="243" y="188" fill="var(--label)">STORAGE</text><text x="243" y="203" fill="var(--text)" font-weight="700">SD card</text>
               </g>
-              <text x="66" y="230" class="ui sg-img" font-size="8.5" fill="var(--text)" id="sg-scene-img">sidecar-0.5.3-sd-800x480.img.zip</text>
+              <text x="66" y="230" class="ui sg-img" font-size="8.5" fill="var(--text)" id="sg-scene-img">{image('800x480')}</text>
               <text x="66" y="246" class="ui" font-size="9.5" fill="var(--label)">Customisation? <tspan fill="var(--text)" font-weight="700">No</tspan></text>
               <rect x="66" y="254" width="208" height="6" rx="3" fill="var(--border)"></rect>
               <rect x="66" y="254" width="208" height="6" rx="3" fill="var(--sd)"></rect>
@@ -293,7 +295,7 @@ const docs = (p: string) => `${base}/${p}`;
             </li>
             <li class="sg-item">
               <label class="sg-tick"><input type="checkbox" data-need="usbc" /><span><b>A USB-C data cable, for a Pi 5</b> <em class="sg-opt">Optional, Pi 5 only</em></span></label>
-              <p class="sg-why">The Pi 5's USB-C port can carry its web page to your computer, with no Wi-Fi or Ethernet, as well as audio and MIDI. It is new in 0.5.0 (tried with a Mac). See the <a href={docs('release-notes/')}>release notes</a>.</p>
+              <p class="sg-why">The Pi 5's USB-C port can carry its web page to your computer, with no Wi-Fi or Ethernet, as well as audio and MIDI. It was tried with a Mac. See the <a href={docs('release-notes/')}>release notes</a>.</p>
             </li>
           </ul>
         </section>
@@ -404,20 +406,15 @@ const docs = (p: string) => `${base}/${p}`;
 </div>
 
 <style is:global>
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('../assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Doto'; font-style: normal; font-weight: 600; font-display: swap; src: url('../assets/fonts/doto-latin-600-normal.woff2') format('woff2'); }
-  @font-face { font-family: 'Doto'; font-style: normal; font-weight: 900; font-display: swap; src: url('../assets/fonts/doto-latin-900-normal.woff2') format('woff2'); }
 
   /* the tokens of the Pi's web UI ("UV night"), scoped to this page; the light set is the same hues on a pale ground */
   .sg {
     --bg: #08071a; --card: #110f28; --border: #2c2950; --control-border: #6a64a0;
-    --text: #eeedff; --label: #bdb9e8; --accent: #9a97ff; --warm: #ff7a5c; --focus: #ffd166;
-    --on-accent: #08071a; --accent-tint: rgba(154, 151, 255, 0.12); --ok: #5fd08a;
+    --text: #eeedff; --label: #bdb9e8; --accent: #9a97ff; --warm: #ff7a5c; --focus: #a9a6ff;
+    --on-accent: #08071a; --accent-tint: rgba(154, 151, 255, 0.12); --ok: #9a97ff;
     --card-texture: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
     --device: #1d1a42; --device-2: #2f2b58; --screen: #05040f; --screen-lt: #17153a; --pixel: #eeedff;
-    --pcb: #2f8a5c; --sd: #5b8cf0;
+    --pcb: #3a3468; --sd: #5b8cf0;
     --radius-card: 0.875rem; --radius-control: 0.5625rem; --target: 2.75rem;
     --font-ui: 'Space Grotesk', system-ui, sans-serif; --font-dot: 'Doto', 'Space Grotesk', ui-monospace, monospace;
     /* the card config editor inside takes the page's colours */
@@ -429,11 +426,11 @@ const docs = (p: string) => `${base}/${p}`;
     background: var(--bg); border: 1px solid var(--border);
   }
   :root[data-theme='light'] .sg {
-    --bg: #f3f2ff; --card: #ffffff; --border: #d3d0ee; --control-border: #5f59a6;
-    --text: #14122e; --label: #4a4678; --accent: #4a45d6; --warm: #c2411f; --focus: #9a5b00;
-    --on-accent: #ffffff; --accent-tint: rgba(74, 69, 214, 0.09); --ok: #1c7c45;
+    --bg: #f1f0fd; --card: #ffffff; --border: #d3d0ee; --control-border: #5f59a6;
+    --text: #14122e; --label: #4a4678; --accent: #4a45d6; --warm: #c2411f; --focus: #443fcc;
+    --on-accent: #ffffff; --accent-tint: rgba(74, 69, 214, 0.09); --ok: #4a45d6;
     --card-texture: none;
-    --device: #c9c6ea; --device-2: #aeaad9; --screen: #0b0a22; --screen-lt: #ffffff; --pixel: #eeedff;
+    --pcb: #a7a2dc; --device: #c9c6ea; --device-2: #aeaad9; --screen: #0b0a22; --screen-lt: #ffffff; --pixel: #eeedff;
     color-scheme: light;
   }
   .sg *, .sg *::before, .sg *::after { box-sizing: border-box; }

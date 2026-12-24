@@ -18,6 +18,9 @@ A build's "tool" in builds.json names the tool under --mods that makes its patch
 (a sidecar-mods checkout with a4/tools/a4_patch.py); --dir then holds that box's stock .syx and build, and --elekloader
 is required. A build's "unreleased" goes into the index, where the page hides it.
 
+A build's "title" and "description" in builds.json go into its patch and the index as they are, and the page shows them:
+write them for users (tests/patcher.test.mjs refuses tags, module files, hashes and commits there).
+
 A build's "stock_name" and "built" name its stock file and our .syx inside --dir when they are not the tool's defaults
 (the Rytm's OS 1.74 build: Analog-Rytm_MKII_OS1.74.syx and Analog-Rytm_MKII_OS1.74_rel0-4-0.syx). The tool picks the
 OS from the stock file's sha256.
