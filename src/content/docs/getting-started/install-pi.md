@@ -20,6 +20,8 @@ Sidecar, the full version on the Raspberry Pi, **works on the Pi 4B and the Pi 5
 | `sidecar-0.6.0-sd-800x480.img.zip`: the **800x480** image | an 800x480 HDMI display (such as the 5" and 7" HDMI touch displays), a DSI display, or no display |
 | `sidecar-0.6.0-sd-1024x600.img.zip`: the **1024x600** image | a 1024x600 HDMI display, such as the GeeekPi 7" (EP-0194) |
 
+**Then update to 0.6.1.** Sidecar 0.6.1 is a small fix release without card images of its own: start the Sidecar from the 0.6.0 card, then load `sidecar-0.6.1.scu` in Settings > Update ([Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgrading/#from-050-or-later-to-061-the-easy-way)).
+
 Each image also has its own `.sha256`; `BUILD-INFO-pi.txt` (in the card files) names the commit, both kernels and each card's `config.txt`.
 
 The two images differ only in the HDMI mode in `config.txt`. The Pi 5 scales the picture either way (below).
@@ -169,6 +171,7 @@ Use a Rytm build and a Sidecar build of the same line:
 
 | Line | Rytm build | Sidecar build | Opens the Sidecar's pages |
 |---|---|---|---|
+| 0.6.1 release | the Rytm firmware 0.6.0 (0.6.1 is Pi only) | the 0.6.0 SD card image, then the 0.6.1 update file | **UP + YES** |
 | 0.6.0 release | the Rytm firmware 0.6.0, for OS 1.74 only ([Patch and flash](/sidecar-expander/getting-started/patch-and-flash/); the tested pair. The Pi 0.6.0 keeps working with older Rytm firmware, without FX OFFLOAD, LFO 2 and the load meter) | the 0.6.0 SD card image | **UP + YES** |
 | 0.5.3 release | the Rytm firmware 0.5.3, for OS 1.74 only ([Patch and flash](/sidecar-expander/getting-started/patch-and-flash/); the tested pair. The Pi 0.5.3 is built to keep working with the Rytm firmware 0.5.2, untested) | the 0.5.3 SD card image | **UP + YES** |
 | 0.5.2 release | the Rytm firmware 0.5.2, for OS 1.74 only | the 0.5.2 SD card image | **UP + YES** |

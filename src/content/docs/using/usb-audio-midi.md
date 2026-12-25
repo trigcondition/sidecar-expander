@@ -81,8 +81,25 @@ The Rytm's USB MIDI goes to the computer, and the computer's MIDI goes to the Ry
 
 A USB MIDI keyboard in one of the Pi's USB-A ports, or the computer on USB-C, plays the Rytm's selected track:
 
-- **6-OP FM, MULTISAMPLE, WAVETABLE, GRANULAR and poly tracks:** the Sidecar plays the notes itself, polyphonic.
-- **JUNO, PLAITS, DAISYSP and the Rytm's own tracks:** the Sidecar sends the notes to the Rytm on its auto channel, and the Rytm plays them. For this, turn on **RECEIVE NOTES** in SETTINGS > MIDI CONFIG > PORT CONFIG, with INPUT FROM including USB. With RECEIVE NOTES off these notes are silent.
+- **Poly tracks, with every machine, and 6-OP FM, MULTISAMPLE, WAVETABLE and GRANULAR on any track:** the Sidecar plays the notes itself, polyphonic. The Rytm's MIDI settings do not matter for this. (Before 0.6.1 a poly track with JUNO, PLAITS, DAISYSP, DSP SAMPLE, MD, SAMPLER or a user machine stayed silent: update the Sidecar.)
+- **JUNO, PLAITS, DAISYSP and the like on a track that is not a poly track, and the Rytm's own sounds:** the Sidecar sends the notes to the Rytm on its auto channel, and the Rytm plays them. For this, turn on **RECEIVE NOTES** in SETTINGS > MIDI CONFIG > PORT CONFIG, with INPUT FROM including USB, and the same auto channel as the Sidecar's. With RECEIVE NOTES off these notes are silent.
+
+With the Rytm's **FX track** selected, the keys play the last sound track you had selected.
+
+### Record a keyboard on a poly track
+
+<span class="sc-test">in testing</span> From 0.6.1 this works on every machine. Tried with JUNO and PLAITS on a Pi 5 with a real Rytm, with the notes sent from a computer; a real keyboard in the USB-A port has not been tried yet.
+
+1. Plug the keyboard into one of the Pi's USB-A ports. SIDECAR MENU > MIDI shows its name. Leave KEYBOARD ROUTE on SELECTED.
+2. Select a [poly track](/sidecar-expander/using/sequencer/) on the Rytm. The keys play it, whatever page the Rytm shows.
+3. **Into a step:** hold the trig and play. The step takes every note you play, a chord too.
+4. **Live:** press RECORD + PLAY and play.
+5. **Chords live:** switch **CHORD REC** on first (the track's [POLY CONFIG](/sidecar-expander/using/sequencer/#poly-config) page, knob H). It is off by default, and then live recording keeps one note at a time: of a chord only the last note stays.
+
+- On JUNO, PLAITS, DAISYSP, DSP SAMPLE, MD and the user machines a key you still hold ends when you press STOP or mute the track. On 6-OP FM and MULTISAMPLE it sounds until you let go.
+- On those same machines the keys use the track's POLY CONFIG (VOICES, UNISON), so a big chord can take voices from the pattern's own notes.
+- A keyboard that comes in through the **computer** plays by MIDI channel: channel 1 is BD, 2 is SD, and so on. To play and record the selected track, send on the auto channel (14 unless you changed it).
+- A keyboard in the **Rytm's own MIDI IN** cannot record on a poly track. Plug it into the Sidecar.
 
 The keyboard route (SELECTED or CHANNEL), the auto channel and the computer's notes are set on the Rytm's SIDECAR MENU, on the touchscreen or on the console: see [MIDI settings](/sidecar-expander/using/midi-settings/).
 

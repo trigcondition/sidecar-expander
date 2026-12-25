@@ -2,6 +2,67 @@
 
 > Also on the documentation site: <https://trigcondition.github.io/sidecar-expander/release-notes/>
 
+## Sidecar 0.6.1
+
+**A small Pi-only fix release after 0.6.0, first of all for everyone who plays the Sidecar from a MIDI keyboard. The Rytm needs no flash: the Rytm firmware stays 0.6.0, and Pi 0.6.1 with Rytm 0.6.0 is the pair that belongs together.** The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. If you use a keyboard on the Sidecar, or OSC with an address you typed in yourself, please update. For everyone else nothing changes in how it plays.
+
+### Fixed in 0.6.1
+
+- **A MIDI keyboard on the Sidecar plays and records on every poly track.** Since keyboard support came in 0.3.0 there were two holes:
+  - On a poly track with **JUNO, PLAITS, DAISYSP, DSP SAMPLE, MD, SAMPLER or a user machine** (U1 to U5) the keys were silent, a held trig stayed empty, and RECORD + PLAY recorded nothing. No setting helped; only the pads worked.
+  - On the **other machines** (6-OP FM, MULTISAMPLE, WAVETABLE, GRANULAR, CHOP) RECORD + PLAY could record nothing with KEYBOARD ROUTE on SELECTED, the default. The Sidecar only knew the selected track while the Rytm showed the SRC page or was in step recording; otherwise it had to guess it from the Rytm's answer, and with the Rytm's RECEIVE NOTES off no answer came.
+
+  Now the keyboard follows the track you select on the Rytm, whatever page it shows, and the Sidecar plays and records the notes itself. The Rytm's MIDI settings no longer matter for this. (in testing)
+
+  Tried on a Pi 5 with a real Rytm (on a test build of its firmware), with the notes sent from a computer: poly tracks with JUNO and PLAITS, into a held trig (chords too), RECORD + PLAY, a key held at STOP and at a track change, and ten keys at once. **Not tried yet: a real keyboard in the Pi's USB-A port.** 6-OP FM, DAISYSP, DSP SAMPLE and MD were checked in our tests only; SAMPLER and the user machines use the same code.
+- **An OSC target that is not on the network no longer restarts the Sidecar.** This only concerns you if you switched OSC on **and** typed in a fixed target address (`osc=target:...`). OSC is off by default. If that address was not on the network the Sidecar was on, and that network had no router (the USB-C cable, or a fixed address), the Sidecar stopped and restarted, and again at every start. Now nothing is sent until the address can be reached. (in testing)
+- **A power cut while saving:** if the power went off at the very moment the Sidecar was saving or finishing an update, a file could be lost at the next start. This was rare.
+- **An import that was interrupted:** the Sidecar finishes it at the next start and no longer deletes files you saved in the meantime. Files that were in its way are kept in the folder `/Bundles/kept-1` (`kept-2` and so on) on the card, or in the project trash.
+- **OSC: the Rytm's own tracks** now show up on the right track when you changed the track channels in the Rytm's MIDI settings. Each track still needs SEND MIDI, a switch per track and per pattern (FUNC + TRIG). (in testing)
+- **PERF locks on the send effects** no longer stay off after a USB hiccup at the start. They need 0.6.0 or newer on **both** the Rytm and the Pi: "NO PERF LOCK HERE" on an effect's own knobs usually means the Pi is older. A PERF lock on SEND FX 1's FREQ was tried on a unit; the USB hiccup itself only in our tests.
+- **The web page's commands refuse other sites' names.** Over the USB-C cable the page asks for no pairing code, so a harmful web site open on the same computer could have sent the Sidecar a command by a trick with its own name. Open the page as before: `http://sidecar.local` or the Sidecar's address. A name of your own for it (from your router, such as `sidecar.lan`) no longer works over the cable.
+
+### Record with a keyboard, step by step
+
+1. Plug a USB MIDI keyboard into one of the Pi's USB-A ports. SIDECAR MENU > MIDI shows its name. Leave KEYBOARD ROUTE on SELECTED.
+2. Select a poly track on the Rytm. The keys play it.
+3. **Into a step:** hold the trig and play. The step takes every note you play, a chord too.
+4. **Live:** press RECORD + PLAY and play.
+5. **Chords live:** switch **CHORD REC** on first (the track's POLY CONFIG page, knob H). It is off by default, and then live recording keeps one note at a time: of a chord only the last note stays.
+
+### Good to know
+
+- A keyboard that comes in through the **computer** plays by MIDI channel: channel 1 is BD, 2 is SD, and so on. To play the selected track, send on the auto channel (14 unless you changed it).
+- On JUNO, PLAITS, DAISYSP, DSP SAMPLE, MD and the user machines a key you still hold ends when you press STOP or mute the track. On 6-OP FM and MULTISAMPLE it sounds until you let go, as before.
+- On those same machines the keys use the track's POLY CONFIG (VOICES, UNISON), so a big chord can take voices from the pattern's own notes.
+- On a track that is **not** a poly track, with an analog sound or JUNO, PLAITS, DAISYSP and the like, the Rytm still plays the keyboard's notes. For those the Rytm needs RECEIVE NOTES on, INPUT FROM with USB, and the same auto channel as the Sidecar. The manual asked for this on JUNO, PLAITS and DAISYSP always; on a poly track it is no longer needed.
+- With the Rytm's **FX track** selected, the keys play the last sound track you had selected.
+- A keyboard in the **Rytm's own MIDI IN** still cannot record on a poly track. Plug it into the Sidecar.
+- **If your Sidecar restarts over and over now because of an OSC target,** it cannot take the update. Take out the card, add `osc=0` (with a space before it) at the end of the one line in `cmdline.txt`, start, and update. Then set the target again or leave it off, and take `osc=0` out.
+- Everything new in 0.6.0 (FX OFFLOAD, LFO 2 and the rest) is as it was: see [Sidecar 0.6.0](#sidecar-060).
+
+| Part | File |
+|---|---|
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.1.scu` (SHA-256 `269c198b5b17262f93b5244c4217ac09c9c82a25abbe18d72594df7a973700ec`, 12,739,877 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| Rytm firmware, OS 1.74 only (unchanged) | the build `rel0-6-0-os1.74` in the [web flasher](https://trigcondition.github.io/sidecar-expander/patcher/). If you run it already, there is nothing to do |
+| Build and checksums | `BUILD-INFO-pi.txt` and `SHA256SUMS` on the release page |
+| A new card | the [SD card image of 0.6.0](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0), then the update file above. There are no 0.6.1 card images; the plugins, the starter content and the user manual (PDF) are 0.6.0's, unchanged |
+
+Download: the [sidecar-firmware 0.6.1 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.1). There is no 0.6.1 release of the Rytm part.
+
+### Upgrading
+
+1. Download `sidecar-0.6.1.scu`.
+2. In the Sidecar's web page open **Settings > Update** and pick the file.
+3. Keep the Sidecar switched on and wait for the trial boot: after about 20 seconds the page says the update is permanent.
+
+If the Sidecar does not come back, power it off and on: it runs your old version again. Your projects, samples, `/Plugins` and settings stay. **From 0.5.x:** update the Pi to 0.6.1 directly, then flash the Rytm's 0.6.0 ([Upgrade an existing Sidecar](https://trigcondition.github.io/sidecar-expander/getting-started/upgrading/)).
+
+### Known issues (still open)
+
+- **The Sidecar can keep the previous machine** after you change the machine or the kit, on a poly track or a track with SYN off that has not played its own sound since the start. Hit the track's pad once. With SYN off the pad does not help: switch SYN on, then hit the pad. This is old (since 0.5.0) and gets fixed in 0.7.0.
+- The known issues of [Sidecar 0.6.0](#sidecar-060) are unchanged.
+
 ## Sidecar 0.6.0
 
 **A leaner Rytm, FX OFFLOAD and a second LFO.** Sidecar 0.6.0 is a Pi and Rytm release, and the first one that takes work off the Rytm: the Pi can play the Rytm's own delay and reverb. The Pi update comes first; the Rytm part (two files, a flash) completes it. Update **both**. The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. **The looper is still not in it.** The release before it is 0.5.3.
