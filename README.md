@@ -28,6 +28,8 @@ Sidecar adds digital voices, effects and a sequencer to the Analog Rytm MKII. A 
 
 Documentation and the browser patcher: <https://trigcondition.github.io/sidecar-expander/>
 
+**Questions, or want to show what you made? Join the community:** <https://trigcondition.github.io/sidecar-expander/about/community/>
+
 Introduction video (the workflow and the features of 0.4.4, about 20 minutes): <https://www.youtube.com/watch?v=b10zwIORtgU>
 
 ## What works now
