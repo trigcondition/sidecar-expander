@@ -63,6 +63,13 @@ Planned, in no fixed order.
 - **The next Elektron boxes:** Digitakt mk1, Digitone, Digitakt II, Digitone II, Octatrack.
 - **More for the Analog Four MKII:** sample machines, the looper, scenes, sequencer locks, and the A4 and the Rytm on one Sidecar at once.
 
+## Released: 0.6.1
+([Release notes](/sidecar-expander/release-notes/#sidecar-061)) A small Pi-only fix release; the Rytm firmware stays 0.6.0:
+
+- **MIDI keyboards** play and record on every poly track ([Record a keyboard on a poly track](/sidecar-expander/using/usb-audio-midi/#record-a-keyboard-on-a-poly-track)).
+- **Safer saving:** a power cut during a save or an interrupted import no longer costs files.
+- **Fixes** for OSC and for PERF locks on the send effects.
+
 ## Released: 0.6.0
 ([Release notes](/sidecar-expander/release-notes/#sidecar-060)) A leaner Rytm, with the Rytm firmware 0.6.0 (OS 1.74 only):
 

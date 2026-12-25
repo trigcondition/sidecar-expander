@@ -13,8 +13,8 @@ USB MIDI keyboards and controllers in the Pi's **USB-A** ports, and the computer
 
 | Setting | Values | What it does |
 |---|---|---|
-| **KEYBOARD ROUTE** | **SELECTED** (default), **CHANNEL** | **SELECTED:** every note, CC, pitch bend and program change plays the track selected on the Rytm. For the Rytm the messages go out on its auto channel, so all the CCs of a controller with several channels land on that one track. **CHANNEL:** MIDI channel N plays Rytm track N (1..12). Channels 13..16 go to the Rytm as they are. Use it for a controller or a DAW that sends each track its own channel |
-| **AUTO CHANNEL** | 1..16 (default 14) | the Rytm's own auto channel. Change it here only to match the Rytm's (its MIDI CONFIG > CHANNELS) |
+| **KEYBOARD ROUTE** | **SELECTED** (default), **CHANNEL** | **SELECTED:** every note, CC, pitch bend and program change plays the track selected on the Rytm, whatever page the Rytm shows (from 0.6.1; before, the Sidecar could miss the selection). For the Rytm the messages go out on its auto channel, so all the CCs of a controller with several channels land on that one track. **CHANNEL:** MIDI channel N plays Rytm track N (1..12). Channels 13..16 go to the Rytm as they are. Use it for a controller or a DAW that sends each track its own channel |
+| **AUTO CHANNEL** | 1..16 (default 14) | the Rytm's own auto channel. Change it here only to match the Rytm's (its MIDI CONFIG > CHANNELS). On a poly track the Sidecar plays and records the keys itself (from 0.6.1), so there the Rytm's setting does not matter |
 | **COMPUTER NOTES** | ON (default), OFF | ON: the computer's notes go by channel whatever the route: channel N plays track N, 13..16 go to the Rytm as they are, except on the auto channel, which plays the selected track. A DAW that sequences the Rytm's track channels keeps working. OFF: they go straight to the Rytm, untouched |
 
 A change takes effect at once. It is saved on the card (`/.rytm/keys.txt`) a moment later and read again at boot.

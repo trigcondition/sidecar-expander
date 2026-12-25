@@ -15,7 +15,7 @@ This page is the whole route for an A4. The full reference for the pages and kno
 |---|---|---|
 | The A4 | Analog Four **MKII** on **OS 1.56** | Above 1.56 this would be a downgrade: stop |
 | The A4 firmware | **a4-sa12** (A4 mod 0.12), built on our [patcher](/sidecar-expander/patcher/) | The only A4 build. It has not changed since Sidecar 0.4.0: every Sidecar from 0.4.0 on uses the same one |
-| The Sidecar (Pi) | **0.5.3 or the latest release, 0.6.0** | On a Pi 5 or a Pi 4B. The same card and the same updates as for a Rytm |
+| The Sidecar (Pi) | **0.5.3 or 0.6.0** | The latest release, 0.6.1, is 0.6.0 with a few fixes; it has not been run with an A4 by itself. On a Pi 5 or a Pi 4B. The same card and the same updates as for a Rytm |
 
 **Why 0.5.3 or 0.6.0, not only 0.4.0:** 0.4.0 is the version that has run with an A4 on hardware. For 0.5.3 we ran the whole A4 test set again in the emulator (the A4's own firmware with the Sidecar 0.5.3 engine): every check passed, nothing in the A4 session changed, and none of the Rytm-only features of 0.5.x reaches the A4. **0.6.0** has had a smaller emulator run (a 0.6.0 build with the A4's firmware: the end-to-end test and 86 checks of the Sidecar pages, link, octave, unplug and restart passed, and the Rytm-only messages of 0.6.0, such as FX OFFLOAD, are stopped before the A4); it has not been run with an A4 itself. Either works as far as we know; use the version you want for the Rytm side, with the one difference below in mind. Already on 0.4.0 with an A4 that works? It is fine to stay there, or to update with the [web update](/sidecar-expander/getting-started/upgrading/).
 

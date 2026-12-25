@@ -22,6 +22,7 @@ Back up first: use Transfer to back up your projects, kits, sounds and samples b
    If you need other settings (screen size, Wi-Fi, the Ethernet address), make the card's `config.txt` and `cmdline.txt` with the [card config editor](/sidecar-expander/getting-started/config-editor/) before you start.
 5. **Connect.** Put the card in the Pi. Connect the Rytm's USB port to a USB-A port of the Pi, no hub, with a good, short USB A-to-B cable (like the one that comes with the Rytm). On the Rytm, set SETTINGS > SYSTEM > USB CONFIG to the Overbridge mode.
 6. **Power up and play.** Power the Pi with its official supply. After about 11 seconds the Rytm shows the Sidecar's connect screen. Pick an EXT machine on a track and play it; hold UP to see every shortcut.
+7. **Update to 0.6.1.** The card image is 0.6.0; the newest Pi version is 0.6.1, a small fix release. Download `sidecar-0.6.1.scu` from the [Sidecar 0.6.1 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.1) and pick it on the Sidecar's web page, **Settings > Update** ([how](/sidecar-expander/getting-started/upgrading/#from-050-or-later-to-061-the-easy-way)). The Rytm firmware stays 0.6.0.
 
 ## Choose your setup
 
