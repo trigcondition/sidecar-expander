@@ -173,6 +173,14 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
 .hp-foot li a { display: inline-flex; align-items: center; min-height: 2.5rem; padding-block: .3rem; line-height: 1.25; color: var(--soft); text-decoration: none; }
 .hp-foot li a:hover { color: var(--text); text-decoration: underline; }
 
+/* Support: one card with one button; Patreon's symbol takes the text's colour */
+.hp .patreon-mark { flex: none; width: 1.05em; height: 1.05em; }
+.hp-support-link { gap: .4rem; }
+.hp-support { display: grid; gap: 1.5rem; }
+.hp-support > div { display: grid; gap: 1rem; }
+.hp-support .hp-btn { flex: none; gap: .65rem; justify-self: start; padding: 0 1.5rem; }
+#support { scroll-margin-top: 1rem; }
+
 @media (min-width: 40rem) {
   .hp { --pad: 2rem; }
   .hp-nav { justify-content: flex-start; column-gap: 2rem; }
@@ -191,6 +199,7 @@ main:has(.hp) .sl-container > footer { display: none; } /* empty here: no edit l
   .hp-foot-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 56rem) {
+  .hp-support { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; }
   :root:not([data-theme='light']) .hp {   /* room for the glow: on a phone its three lights overlap */
     --glow:
       radial-gradient(rgb(255 255 255 / .085) 1.2px, transparent 1.4px) 0 0 / 11px 11px,
