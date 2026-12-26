@@ -1,5 +1,5 @@
 ---
-// "Set up Sidecar": the whole setup on one page, seven steps with a bench scene (a laptop, the Rytm, a Pi, an SD card).
+// "Set up Sidecar": the whole setup on one page, eight steps with a bench scene (a laptop, the Rytm, a Pi, an SD card).
 // The user moves with Back / Next or the step rail: no autoplay. Each step does its job here: the patcher is the site's
 // own page (public/patcher) in a frame, the config editor is src/components/ConfigEditor.astro, the downloads are the
 // GitHub release assets named by RELEASE below (fill at release: see the UNRELEASED mark in the page that uses this).
@@ -28,17 +28,21 @@ const STEPS = [
   { t: 'Back up and get the stock OS', s: 'Back up with Transfer, then get Elektron\'s OS 1.74.', d: 'Back up your projects, kits, sounds and samples with Transfer. Then download Analog-Rytm_MKII_OS1.74 from Elektron\'s Rytm MKII support page and unzip it.' },
   { t: 'Patch it in your browser', s: 'Drop the stock file on the patcher.', d: 'Drop the stock .syx on the patcher, press Patch, then Save .syx. Everything happens in your browser; nothing is uploaded.' },
   { t: 'Flash the Rytm', s: 'Send the patched file with Transfer.', d: 'Connect the Rytm to your computer over USB and drop the patched file on Transfer. Confirm on the Rytm. If it stays on "Success! Rebooting", switch it off and on.' },
+  { t: 'Support Sidecar', s: 'Help pay for the next update.', d: 'Patrons help pay for the tools, the hardware and the next update. You can skip this step: nothing in Sidecar is locked behind it.', opt: true },
   { t: 'Make the SD card', s: 'Write the image for your screen.', d: 'In Raspberry Pi Imager: choose your Pi, then Use custom and the Sidecar image for your screen size, then the SD card. Answer No to customisation. Need Wi-Fi or another setting? Use the card config editor.' },
   { t: 'Connect', s: 'Card in the Pi, USB to the Rytm.', d: 'Put the card in the Pi. Connect the Rytm\'s USB port to a USB-A port on the Pi, with no hub. On the Rytm, set SETTINGS > SYSTEM > USB CONFIG to Overbridge.' },
   { t: 'Power up and play', s: 'Power the Pi. Pick an EXT machine.', d: 'Power the Pi with its official supply. After about 11 seconds the Rytm shows the Sidecar screen. Pick an EXT machine on a track and play. Hold UP to see every shortcut, and open sidecar.local for the web page.' },
 ];
+// Patreon's own symbol (their brand page), unchanged: a trademark of Patreon, Inc., used to link to our page there
+const SYMBOL = 'M1033.05,324.45c-0.19-137.9-107.59-250.92-233.6-291.7c-156.48-50.64-362.86-43.3-512.28,27.2 C106.07,145.41,49.18,332.61,47.06,519.31c-1.74,153.5,13.58,557.79,241.62,560.67c169.44,2.15,194.67-216.18,273.07-321.33 c55.78-74.81,127.6-95.94,216.01-117.82C929.71,603.22,1033.27,483.3,1033.05,324.45z';
+const PATREON = 'https://www.patreon.com/cw/trigcondition';
 const docs = (p: string) => `${base}/${p}`;
 ---
 
 <div class="sg not-content" id="sg" data-steps={STEPS.length} data-step-text={JSON.stringify(STEPS.map((s) => ({ t: s.t, d: s.d })))}>
   <header class="sg-head">
     <p class="sg-label">Sidecar {RELEASE.version} · Analog Rytm MKII + Raspberry Pi 4B / 5</p>
-    <p class="sg-title">Set up Sidecar in seven steps</p>
+    <p class="sg-title">Set up Sidecar in eight steps</p>
     <p class="sg-sub">From a stock Rytm to playing Sidecar machines: patch and flash the Rytm, write the Pi's SD card, connect, play. Prefer text? <a href={docs('getting-started/start-here/')}>Start here</a> has the same steps.</p>
   </header>
 
@@ -48,7 +52,7 @@ const docs = (p: string) => `${base}/${p}`;
         <li>
           <button type="button" class="sg-step" data-n={i + 1} id={`sg-step-${i + 1}`} aria-controls={`sg-panel-${i + 1}`}>
             <span class="sg-n">{i + 1}</span>
-            <span class="sg-t">{s.t}</span>
+            <span class="sg-t">{s.t}{s.opt && <em class="sg-opt">Optional</em>}</span>
             <span class="sg-d">{s.s}</span>
           </button>
         </li>
@@ -62,8 +66,8 @@ const docs = (p: string) => `${base}/${p}`;
           <line x1="20" y1="420" x2="780" y2="420" stroke="var(--border)" stroke-width="2"></line>
 
           <path class="cable" data-on="4" d="M300 330 C 350 330, 340 215, 399 200"></path>
-          <path class="cable" data-on="1 6 7" d="M600 221 C 610 260, 640 270, 640 300"></path>
-          <path class="cable" data-on="1 7" d="M780 360 C 760 360, 740 350, 722 350" style="stroke: var(--warm)"></path>
+          <path class="cable" data-on="1 7 8" d="M600 221 C 610 260, 640 270, 640 300"></path>
+          <path class="cable" data-on="1 8" d="M780 360 C 760 360, 740 350, 722 350" style="stroke: var(--warm)"></path>
 
           <g>
             <rect x="40" y="130" width="260" height="180" rx="10" fill="var(--device)"></rect>
@@ -120,6 +124,15 @@ const docs = (p: string) => `${base}/${p}`;
 
             <g class="fade" data-on="5">
               <rect x="52" y="142" width="236" height="20" fill="var(--border)"></rect>
+              <text x="62" y="156" class="ui" font-size="10" fill="var(--label)">patreon.com</text>
+              <g transform="translate(150 174) scale(0.037)"><path d={SYMBOL} fill="var(--text)"></path></g>
+              <text x="170" y="236" class="ui" font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">Support Sidecar</text>
+              <rect x="112" y="248" width="116" height="26" rx="5" fill="var(--accent)"></rect>
+              <text x="170" y="265" class="ui" font-size="11" font-weight="700" fill="var(--on-accent)" text-anchor="middle">Become a patron</text>
+            </g>
+
+            <g class="fade" data-on="6">
+              <rect x="52" y="142" width="236" height="20" fill="var(--border)"></rect>
               <text x="62" y="156" class="ui" font-size="10" fill="var(--label)">Raspberry Pi Imager</text>
               <g class="ui" font-size="9" text-anchor="middle">
                 <rect x="62" y="172" width="70" height="40" rx="4" fill="var(--bg)" stroke="var(--border)"></rect>
@@ -136,7 +149,7 @@ const docs = (p: string) => `${base}/${p}`;
               <text x="66" y="282" class="ui" font-size="9.5" fill="var(--label)">Wi-Fi or another setting? Config editor.</text>
             </g>
 
-            <g class="fade" data-on="7">
+            <g class="fade" data-on="8">
               <rect x="52" y="142" width="236" height="20" fill="var(--border)"></rect>
               <text x="62" y="156" class="ui" font-size="10" fill="var(--label)">sidecar.local</text>
               <text x="66" y="190" class="ui" font-size="12" font-weight="700" fill="var(--text)">Sidecar</text>
@@ -147,15 +160,19 @@ const docs = (p: string) => `${base}/${p}`;
               <text x="115" y="254" class="ui" font-size="10" fill="var(--label)" text-anchor="middle">Voices</text>
               <text x="225" y="254" class="ui" font-size="10" fill="var(--label)" text-anchor="middle">Mix</text>
             </g>
-            <g class="fade" data-on="6">
+            <g class="fade" data-on="7">
               <text x="170" y="222" class="ui" font-size="11" fill="var(--label)" text-anchor="middle">Laptop not needed now</text>
             </g>
           </g>
 
           <g>
             <g class="sg-rytm" transform="translate(398 16) scale(0.322)"><RytmPanel /></g>
-            <g class="fade" data-on="1 2 3 5">
+            <g class="fade" data-on="1 2 3">
               <text x="612.5" y="66" class="px" font-size="10" text-anchor="middle">STOCK OS</text>
+              <text x="612.5" y="82" class="px" font-size="10" text-anchor="middle">1.74</text>
+            </g>
+            <g class="fade" data-on="5 6">
+              <text x="612.5" y="66" class="px" font-size="10" text-anchor="middle">PATCHED OS</text>
               <text x="612.5" y="82" class="px" font-size="10" text-anchor="middle">1.74</text>
             </g>
             <g class="fade" data-on="4">
@@ -163,12 +180,12 @@ const docs = (p: string) => `${base}/${p}`;
               <rect x="581" y="74" width="63" height="6" fill="none" stroke="var(--pixel)"></rect>
               <rect x="583" y="76" width="40" height="2" fill="var(--pixel)"></rect>
             </g>
-            <g class="fade" data-on="6">
+            <g class="fade" data-on="7">
               <text x="612.5" y="64" class="px" font-size="8.5" text-anchor="middle">USB CONFIG</text>
               <rect x="580" y="71" width="65" height="13" fill="var(--pixel)"></rect>
               <text x="612.5" y="81" class="px" font-size="8.5" text-anchor="middle" style="fill: var(--screen)">OVERBRIDGE</text>
             </g>
-            <g class="fade" data-on="7">
+            <g class="fade" data-on="8">
               <text x="612.5" y="66" class="px" font-size="10" text-anchor="middle">SIDECAR</text>
               <text x="612.5" y="82" class="px" font-size="8.5" text-anchor="middle">CONNECTED_</text>
             </g>
@@ -183,7 +200,7 @@ const docs = (p: string) => `${base}/${p}`;
             <g fill="#d6b34c"><rect x="660" y="384" width="54" height="8" rx="1"></rect></g>
             <rect x="716" y="344" width="10" height="14" rx="2" fill="#c8ccd2"></rect>
             <circle cx="578" cy="392" r="4" fill="var(--border)"></circle>
-            <circle cx="578" cy="392" r="4" fill="var(--ok)" class="fade" data-on="7"></circle>
+            <circle cx="578" cy="392" r="4" fill="var(--ok)" class="fade" data-on="8"></circle>
             <text x="560" y="438" class="ui" font-size="11" fill="var(--label)">Raspberry Pi 4B / 5</text>
             <rect x="552" y="356" width="10" height="20" rx="1" fill="#9aa1a9"></rect>
           </g>
@@ -203,16 +220,16 @@ const docs = (p: string) => `${base}/${p}`;
             <text x="652" y="262" class="ui" font-size="10" fill="var(--label)">USB A-to-B, no hub</text>
           </g>
 
-          <g id="sg-sd" class="fade" data-on="1 5 6 7">
+          <g id="sg-sd" class="fade" data-on="1 6 7 8">
             <path d="M0 0 H22 L28 6 V34 H0 Z" fill="var(--sd)"></path>
             <rect x="4" y="4" width="14" height="5" fill="#ffffff" opacity=".6"></rect>
             <text x="14" y="26" class="ui" font-size="7" fill="#fff" text-anchor="middle">SD</text>
           </g>
 
-          <g class="fade" data-on="7">
+          <g class="fade" data-on="8">
             <text x="780" y="380" class="ui" font-size="10" fill="var(--warm)" text-anchor="end">supply</text>
           </g>
-          <g class="fade" data-on="6">
+          <g class="fade" data-on="7">
             <text x="652" y="262" class="ui" font-size="10" fill="var(--label)">USB, no hub</text>
           </g>
           <g class="fade" data-on="4">
@@ -220,7 +237,7 @@ const docs = (p: string) => `${base}/${p}`;
           </g>
         </svg>
         <div class="sg-caption" aria-live="polite">
-          <p class="sg-label" id="sg-cap-k">Step 1 of 6</p>
+          <p class="sg-label" id="sg-cap-k">Step 1 of 8</p>
           <p class="sg-cap-t" id="sg-cap-t"></p>
           <p class="sg-cap-d" id="sg-cap-d"></p>
         </div>
@@ -257,7 +274,7 @@ const docs = (p: string) => `${base}/${p}`;
             </li>
             <li class="sg-item">
               <label class="sg-tick"><input type="checkbox" data-need="display" /><span><b>A touch display</b> <em class="sg-opt">Optional</em></span></label>
-              <p class="sg-why">Everything on the display is also on the Rytm and the web page, so you can go without one. Pick yours: it chooses the card image in step 5.</p>
+              <p class="sg-why">Everything on the display is also on the Rytm and the web page, so you can go without one. Pick yours: it chooses the card image in step 6.</p>
               <fieldset class="sg-size sg-disp">
                 <legend>Your display</legend>
                 <label class="sg-choice"><input type="radio" name="sg-disp" value="800x480" checked /><span><b>HDMI 800x480 with USB touch</b><small>5" and 7" HDMI touch displays (Waveshare). Image: 800x480.</small></span></label>
@@ -309,7 +326,27 @@ const docs = (p: string) => `${base}/${p}`;
         </section>
 
         <section class="sg-panel" id="sg-panel-5" aria-labelledby="sg-h-5">
-          <h2 id="sg-h-5" tabindex="-1"><span class="sg-hn">5</span> Make the SD card</h2>
+          <h2 id="sg-h-5" tabindex="-1"><span class="sg-hn">5</span> Support Sidecar <em class="sg-opt">Optional</em></h2>
+          <div class="sg-patron">
+            <div class="sg-patron-words">
+              <p><b>Sidecar is free and open, and it stays that way.</b> Everything in it works without paying. Patrons help pay for the tools, the hardware and the next update.</p>
+              <p class="sg-label">Patrons also get</p>
+              <ul class="sg-list">
+                <li>new versions first, as a beta</li>
+                <li>a say in what comes next</li>
+                <li>extras to download, such as sounds and visuals</li>
+              </ul>
+            </div>
+            <p class="sg-actions">
+              <a class="sg-btn sg-btn-main sg-btn-patreon" href={PATREON} target="_blank" rel="noopener"><svg viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><path fill="currentColor" d={SYMBOL}></path></svg>Become a patron</a>
+              <button type="button" class="sg-btn" id="sg-skip">Skip this step</button>
+            </p>
+          </div>
+          <p class="sg-note">Patreon opens in a new tab; this page stays where it is. Not now? You find the link again at the end.</p>
+        </section>
+
+        <section class="sg-panel" id="sg-panel-6" aria-labelledby="sg-h-6">
+          <h2 id="sg-h-6" tabindex="-1"><span class="sg-hn">6</span> Make the SD card</h2>
           <fieldset class="sg-size">
             <legend>1. Pick your screen size</legend>
             {SIZES.map((z, i) => (
@@ -345,8 +382,8 @@ const docs = (p: string) => `${base}/${p}`;
           </details>
         </section>
 
-        <section class="sg-panel" id="sg-panel-6" aria-labelledby="sg-h-6">
-          <h2 id="sg-h-6" tabindex="-1"><span class="sg-hn">6</span> Connect</h2>
+        <section class="sg-panel" id="sg-panel-7" aria-labelledby="sg-h-7">
+          <h2 id="sg-h-7" tabindex="-1"><span class="sg-hn">7</span> Connect</h2>
           <ol class="sg-list">
             <li>Put the SD card in the Pi.</li>
             <li>Connect the Rytm's USB port to a USB-A port of the Pi with a good, short USB A-to-B cable (like the one that came with the Rytm). <b>No hub.</b></li>
@@ -355,8 +392,8 @@ const docs = (p: string) => `${base}/${p}`;
           <p class="sg-note">Optional: a touch display on the Pi's micro-HDMI 0 (<a href={docs('using/display/')}>which displays work</a>), and an Ethernet cable to your computer for the web page. Pi 5: <a href={docs('getting-started/install-pi/#raspberry-pi-5')}>what is different</a>.</p>
         </section>
 
-        <section class="sg-panel" id="sg-panel-7" aria-labelledby="sg-h-7">
-          <h2 id="sg-h-7" tabindex="-1"><span class="sg-hn">7</span> Power up and play</h2>
+        <section class="sg-panel" id="sg-panel-8" aria-labelledby="sg-h-8">
+          <h2 id="sg-h-8" tabindex="-1"><span class="sg-hn">8</span> Power up and play</h2>
           <ol class="sg-list">
             <li>Power the Pi with its official supply (5.1 V 3 A for a Pi 4B, 27 W for a Pi 5).</li>
             <li>After about <b>11 seconds</b> the Rytm shows the Sidecar's connect screen.</li>
@@ -373,6 +410,7 @@ const docs = (p: string) => `${base}/${p}`;
             <li><a href={docs('using/troubleshooting/')}>Troubleshooting</a></li>
             <li><a href={docs('about/community/')}>Ask on Discord</a></li>
             <li><a href={docs('release-notes/')}>Release notes</a></li>
+            <li><a href={PATREON} target="_blank" rel="noopener">Support Sidecar on Patreon</a></li>
           </ul>
         </section>
 
@@ -482,6 +520,12 @@ const docs = (p: string) => `${base}/${p}`;
   .sg-why { margin: 0 0 0.6rem 2rem; color: var(--label); font-size: 0.9375rem; }
   .sg-disp { margin: 0 0 0.6rem 2rem; }
   .sg-count { color: var(--accent); font-weight: 700; }
+  .sg-patron { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 0.9rem; padding: 1.1rem 1.25rem; border: 1px solid var(--accent); border-radius: var(--radius-control); background: var(--accent-tint); }
+  .sg-patron-words { flex: 1 1 20rem; min-width: 0; }
+  .sg-patron .sg-list, .sg-patron .sg-actions { margin-bottom: 0; }
+  .sg-btn-patreon { gap: 0.6rem; }
+  .sg-btn-patreon svg { width: 1.15rem; height: 1.15rem; }
+  .sg-t .sg-opt { font-size: 0.6875rem; font-weight: 500; }
   .sg-btn[disabled] { opacity: 0.4; cursor: default; }
   .sg-frame { width: 100%; height: 1080px; border: 1px solid var(--border); border-radius: var(--radius-control); background: #fff; margin-bottom: 0.8rem; }
   .sg-size { border: 0; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
@@ -551,8 +595,8 @@ const docs = (p: string) => `${base}/${p}`;
       svg.querySelectorAll<SVGElement>('[data-on]').forEach((el) => {
         el.classList.toggle('on', (el.getAttribute('data-on') || '').split(' ').includes(String(cur)));
       });
-      // the SD card: by the laptop in step 4, in the Pi's slot from step 5
-      sd.setAttribute('transform', cur >= 6 ? 'translate(532 352) rotate(90 14 17)' : 'translate(330 360)');
+      // the SD card: by the laptop in step 6, in the Pi's slot from step 7
+      sd.setAttribute('transform', cur >= 7 ? 'translate(532 352) rotate(90 14 17)' : 'translate(330 360)');
       capK.textContent = `Step ${cur} of ${N}`;
       capT.textContent = STEPS[cur - 1]?.t || '';
       capD.textContent = STEPS[cur - 1]?.d || '';
@@ -575,6 +619,7 @@ const docs = (p: string) => `${base}/${p}`;
     rail.forEach((b, i) => b.addEventListener('click', () => show(i + 1, true)));
     prev.addEventListener('click', () => show(cur - 1, true));
     next.addEventListener('click', () => show(cur + 1, true));
+    root.querySelector('#sg-skip')?.addEventListener('click', () => show(cur + 1, true));
 
     // the screen size picks the image
     const dl = root.querySelector('#sg-dl') as HTMLAnchorElement;
@@ -612,7 +657,7 @@ const docs = (p: string) => `${base}/${p}`;
       });
     });
     tally();
-    // the display picked in step 1 picks the image in step 5
+    // the display picked in step 1 picks the image in step 6
     root.querySelectorAll<HTMLInputElement>('input[name="sg-disp"]').forEach((d) =>
       d.addEventListener('change', () => {
         const r = root.querySelector<HTMLInputElement>(`input[name="sg-res"][value="${d.value}"]`);

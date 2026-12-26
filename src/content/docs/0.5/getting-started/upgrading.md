@@ -36,7 +36,7 @@ The new touchscreen themes are not switched on by the update: the display stays 
 6. **If the classic page still comes up,** the `www-next` folder did not get copied. Repeat step 4 with hidden files shown.
 7. **If a touch lands in the wrong place** on the touchscreen after the upgrade, calibrate it: on the touchscreen open **Settings > Display > Touch: Calibrate** and touch the four crosses as they appear, one at each corner. The calibration is kept on the card ([Touch](/sidecar-expander/0.5/using/display/#touch)). If you cannot reach the button, set `touchcal=off` from the web page's console and try again.
 
-An alternative: write the 0.5.3 **SD card image** to a **new** card with Raspberry Pi Imager ([Set up Sidecar](/sidecar-expander/0.5/getting-started/setup/), step 5). It erases that card, so copy your samples and `/Plugins/` over from the old card first.
+An alternative: write the 0.5.3 **SD card image** to a **new** card with Raspberry Pi Imager ([Set up Sidecar](/sidecar-expander/0.5/getting-started/setup/), step 6). It erases that card, so copy your samples and `/Plugins/` over from the old card first.
 
 A Rytm that stays on the Rytm firmware 0.4.4 works with the 0.5.3 card, without what needs the new Rytm firmware: see [Upgrading from 0.4.4](/sidecar-expander/0.5/release-notes/#upgrading-from-044) in the release notes.
 
