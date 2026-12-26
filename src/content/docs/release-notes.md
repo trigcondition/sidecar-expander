@@ -998,6 +998,10 @@ Downloads: the Sidecar (Pi) files on the [sidecar-firmware 0.3.0 release](https:
 
 **Not in 0.3.0:** REMOTE KEYS (a development build only); FREEZE (planned). The Rytm MIDI bridge is in, off by default, for development.
 
+### Tested on hardware in 0.3.0
+
+Tested with a real Rytm and a Pi 4B from 2026-10-26 to 2026-10-29: the first Rytm flashed with the Rytm firmware 0.3.0, the move of real projects to their Rytm slots with no failures, the RAM store, no underruns with MD's per-step locks and pattern switches, and poly tracks per pattern and NOTE EDIT (first round). Still in testing (emulator or simulator only, not yet reported from a real Rytm): most of what else is new in 0.3.0, the DSP SAMPLE waveform page and the machine graphics, and the Pi's Wi-Fi settings page. The status of each feature is on [What works now](/sidecar-expander/introduction/what-works-now/).
+
 ### Known issues in 0.3.0
 
 - **The Rytm shows DIGIDRUM's page for MD**, with 11 drum types on knob 1. MD's own page (ENGINE, TYPE, all 30 types) comes with a later Rytm firmware. Meanwhile the MD user machine in a U slot shows the full page.
