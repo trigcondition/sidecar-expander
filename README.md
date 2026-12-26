@@ -8,14 +8,6 @@
 <img src="src/assets/home/web-mix.png" alt="The Sidecar mixer in a browser: a strip for every voice, with meters and faders" width="32%">
 </p>
 
-## Risks and recovery
-
-> **Unofficial.** Sidecar is not made, endorsed or supported by Elektron. It may affect your warranty, and you use it at your own risk.
->
-> **Back up first.** Save your projects, kits, sounds and samples with Transfer before you flash anything.
->
-> **You can go back to stock.** Send Elektron's stock OS to the Rytm again, the same way you sent the patched one. If the Rytm does not boot, the [recovery page](https://trigcondition.github.io/sidecar-expander/getting-started/recovery/) has the way back.
-
 ## What it adds
 
 - [**New sounds on any track:**](https://trigcondition.github.io/sidecar-expander/using/machines/) PLAITS, JUNO, 6-OP FM, MD, wavetable, granular and multisample.
@@ -37,6 +29,14 @@ You stay on the Rytm: Sidecar draws its pages on the Rytm's own screen. A web pa
 - A computer to patch the Rytm and write the card. A touchscreen is optional.
 
 [Hardware in detail](https://trigcondition.github.io/sidecar-expander/introduction/hardware/)
+
+## Risks and recovery
+
+> **Unofficial.** Sidecar is not made, endorsed or supported by Elektron. It may affect your warranty, and you use it at your own risk.
+>
+> **Back up first.** Save your projects, kits, sounds and samples with Transfer before you flash anything.
+>
+> **You can go back to stock.** Send Elektron's stock OS to the Rytm again, the same way you sent the patched one. If the Rytm does not boot, the [recovery page](https://trigcondition.github.io/sidecar-expander/getting-started/recovery/) has the way back.
 
 ## Get started
 
