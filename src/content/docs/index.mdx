@@ -16,6 +16,7 @@ import Home from '../../components/home/Home.astro';
 import SetupDrawing from '../../components/home/SetupDrawing.astro';
 import RytmScreen from '../../components/home/RytmScreen.astro';
 import CloserLook from '../../components/home/CloserLook.astro';
+import PatreonMark from '../../components/PatreonMark.astro';
 import rytmFm from '../../assets/home/rytm-fm.png';
 import rytmSeq from '../../assets/home/rytm-seq.png';
 import rytmChop from '../../assets/home/rytm-chop.png';
@@ -28,10 +29,10 @@ import webMixPhone from '../../assets/home/web-mix-phone.png';
 <Home>
 <div class="hp-top">
 <nav class="hp-nav hp-wrap" aria-label="This page and the manual">
-<a href="#features">Features</a>
 <a href="#how">How it works</a>
 <a href="/sidecar-expander/introduction/what-is-sidecar/">Manual</a>
 <a href="/sidecar-expander/about/community/">Discord</a>
+<a class="hp-support-link" href="#support"><PatreonMark />Support</a>
 </nav>
 <div class="hp-hero hp-wrap">
 <div>
@@ -152,6 +153,17 @@ import webMixPhone from '../../assets/home/web-mix-phone.png';
 <a class="hp-link" href="/sidecar-expander/release-notes/#sidecar-061">Release notes</a>
 <a class="hp-link" href="https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.1">Downloads</a>
 </div>
+</div>
+</section>
+
+<section class="hp-section hp-wrap" id="support" aria-labelledby="hp-support">
+<div class="hp-card hp-support">
+<div>
+<h2 id="hp-support">Support Sidecar</h2>
+<p>Sidecar is free and open, and it stays that way. Everything in it works without paying. Patrons help pay for the tools, the hardware and the next update.</p>
+<p class="hp-soft">Patrons get new versions first, in the beta channel on Discord, and a say in what comes next.</p>
+</div>
+<a class="hp-btn main" href="https://www.patreon.com/cw/trigcondition" target="_blank" rel="noopener"><PatreonMark />Become a patron</a>
 </div>
 </section>
 
