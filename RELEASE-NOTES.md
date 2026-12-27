@@ -2,6 +2,48 @@
 
 > Also on the documentation site: <https://trigcondition.github.io/sidecar-expander/release-notes/>
 
+## Sidecar 0.6.2
+
+**A small Pi-only fix release after 0.6.1. The Rytm needs no flash: the Rytm firmware stays 0.6.0, and Pi 0.6.2 with Rytm 0.6.0 is the pair that belongs together.** The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. Updating is advised for everyone.
+
+### Fixed in 0.6.2
+
+- **Safer web page.** With the pairing switched off, other websites can no longer send commands to the Sidecar. Updating is advised for everyone.
+- **A track on JUNO keeps the knobs you saved with its kit.** The Sidecar could put the CUT, RES, ENV, ATK, DEC and REL of the factory or list patch over your own settings: after a change of kit, pattern or project, at the first hit after a start, and on steps with a PAT lock or with an LFO on PAT. The saved kit only changed if you saved it afterwards. The patch's knobs still come when you choose a patch (turn PAT on the SRC page, pick a row in the bank list, or choose JUNO in the machine list; a track that has not played JUNO yet gets them with its first hit). Two JUNO tracks that share a voice (RS/CP, MT/HT, CH/OH, CY/CB) keep their knobs, and PAT sent by MIDI from outside no longer brings a patch's knobs. (in testing)
+  A kit saved on 0.6.0 or 0.6.1 plays the JUNO knobs saved in it: if one sounds different now, choose its patch again and save the kit.
+- **A change in the first seconds after the start stays in your kit.** An LFO, insert, scene or XY setting made before the project was read could end up in the project's other kits. This only happened in a project that had no such settings yet. (in testing)
+- **Step repeats:** RTRG in UPDN mode with five or more notes over four octaves (six or more over three) could play wrong notes or disturb the Sidecar. (in testing)
+- **No more notes left sounding until STOP** after many fast step repeats on several tracks at once. (in testing)
+- **A lock set while you hold a trig goes on the step you see,** also after the pattern got shorter than the page you were on. (in testing)
+- **An update that cannot be finished at once is tried again,** and the screens say what to do ([Updating from the web page](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050)). (in testing)
+
+### What was tried
+
+Tried on a Pi 5: the update from 0.6.1, back to the previous version and forward again; a command from another website is refused; and playing with a real Rytm (on a test build of its firmware) without dropouts. **Not tried yet on hardware:** the other fixes in this list (software tests only), a Pi 4, and a Rytm on the released firmware 0.6.0.
+
+| Part | File |
+|---|---|
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.2.scu` (SHA-256 `5243d3714b4f5a2994b60dce90e6cd90b867074e35128b2975bd5d06d9c6f45d`, 12,758,902 bytes), with its `.sha256`, for [Settings > Update](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| Rytm firmware, OS 1.74 only (unchanged) | the build `rel0-6-0-os1.74` in the [web flasher](https://trigcondition.github.io/sidecar-expander/patcher/). If you run it already, there is nothing to do |
+| Build | from commit `f7e9fdc` |
+| A new card | the [SD card image of 0.6.0](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0), then the update file above. There are no 0.6.2 card images |
+
+Download: the [sidecar-firmware 0.6.2 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.2). There is no 0.6.2 release of the Rytm part.
+
+### Upgrading
+
+1. Download `sidecar-0.6.2.scu`.
+2. In the Sidecar's web page open **Settings > Update** and pick the file.
+3. Keep the Sidecar switched on and wait for the trial boot: after about 30 seconds the page says the update is permanent.
+
+If the Sidecar does not come back, power it off and on: it runs your old version again. If the screens report an SD card error, see [No start after an SD card error](https://trigcondition.github.io/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) first. Your projects, samples, `/Plugins` and settings stay. **From 0.5.x:** update the Pi to 0.6.2 directly, then flash the Rytm's 0.6.0 ([Upgrade an existing Sidecar](https://trigcondition.github.io/sidecar-expander/getting-started/upgrading/)).
+
+### Known issues (still open)
+
+- **The web page can be gone from the USB-C cable after a restart** (seen with the computer's screen locked). Unlock the computer and restart the Sidecar once more. This is old (0.6.1 has it too) and gets fixed in 0.7.0.
+- **The Sidecar can keep the previous machine:** as in [Sidecar 0.6.1](#sidecar-061). Hit the track's pad once.
+- The known issues of [Sidecar 0.6.0](#sidecar-060) are unchanged.
+
 ## Sidecar 0.6.1
 
 **A small Pi-only fix release after 0.6.0, first of all for everyone who plays the Sidecar from a MIDI keyboard. The Rytm needs no flash: the Rytm firmware stays 0.6.0, and Pi 0.6.1 with Rytm 0.6.0 is the pair that belongs together.** The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. If you use a keyboard on the Sidecar, or OSC with an address you typed in yourself, please update. For everyone else nothing changes in how it plays.

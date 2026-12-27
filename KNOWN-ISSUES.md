@@ -2,7 +2,14 @@
 
 > Also on the documentation site: <https://trigcondition.github.io/sidecar-expander/>
 
-Sidecar 0.6.1 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.6.0, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+Sidecar 0.6.2 (Raspberry Pi 4B and Pi 5; the Rytm firmware 0.6.0, built with elekloader on OS 1.74 only; the A4 mod 0.12 on an Analog Four MKII, OS 1.56; Sidecar Mini stays at 0.1.0). 0.5 is an early-tester line. Please report anything not listed here, using the Tester report form under Issues: the steps, a saved `http://sidecar.local/status` and `/log`, and after an unexpected restart `/.rytm/prevboot.txt` from the card.
+
+## New in 0.6.2
+
+Sidecar 0.6.2 is a small Pi-only fix release ([release notes](https://trigcondition.github.io/sidecar-expander/release-notes/#sidecar-062)); the Rytm firmware stays 0.6.0. The 0.6.1 and 0.6.0 items below still apply.
+
+- **The web page can be gone from the USB-C cable after a restart** (seen with the computer's screen locked). Unlock the computer and restart the Sidecar once more. This is old (0.6.1 has it too) and gets fixed in 0.7.0.
+- **Not tried yet on hardware:** the fixes in 0.6.2 other than the safer web page (software tests only), a Pi 4, and a Rytm on the released firmware 0.6.0.
 
 ## New in 0.6.1
 

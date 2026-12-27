@@ -1,7 +1,49 @@
 ---
 title: Release notes
-description: "Sidecar 0.6.1 (a small Pi-only fix release: MIDI keyboards play and record on every poly track, safer saving, OSC fixes), Sidecar 0.6.0 (a leaner Rytm: FX OFFLOAD on by default with a one-time notice, LFO 2, slower knobs, the pattern in the bottom bar, two fingers on the XY page, scene locks and PERF on the SEND FX values, paired tracks with their own sends, a spectrum view, the OFFLOAD tab, more headroom for the FX return, BANK menu edits of other patterns, loading samples while you play, a fix for the Rytm's MIDI OUT code, edits that no longer land in the wrong project, a 4 GB Pi 5 fix and a USB fix; with a new Rytm firmware), Sidecar 0.5.3 (the fixes release: heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot, PRE send FX in phase; with a new Rytm firmware), Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
+description: "Sidecar 0.6.2 (a small Pi-only fix release: a safer web page, JUNO tracks keep their saved knobs, step repeat fixes), Sidecar 0.6.1 (a small Pi-only fix release: MIDI keyboards play and record on every poly track, safer saving, OSC fixes), Sidecar 0.6.0 (a leaner Rytm: FX OFFLOAD on by default with a one-time notice, LFO 2, slower knobs, the pattern in the bottom bar, two fingers on the XY page, scene locks and PERF on the SEND FX values, paired tracks with their own sends, a spectrum view, the OFFLOAD tab, more headroom for the FX return, BANK menu edits of other patterns, loading samples while you play, a fix for the Rytm's MIDI OUT code, edits that no longer land in the wrong project, a 4 GB Pi 5 fix and a USB fix; with a new Rytm firmware), Sidecar 0.5.3 (the fixes release: heavy projects lag less, a quiet Rytm until a Sidecar says hello, project switches without the long question, send FX kept after a Pi reboot, PRE send FX in phase; with a new Rytm firmware), Sidecar 0.5.2 (MORPH with scene edit on the Rytm's own pages, the sidechain, WAVETABLE v2, the learn rows on the MIDI page, CHORD REC; the looper is not in it; with a new Rytm firmware), Sidecar 0.5.1.2 (a small Pi-only fix: FILL and the hello-gated keys when the Pi starts with the Rytm already on, the CONNECTED screen), Sidecar 0.5.1.1 (a fixes release: the black box download, audio previews in the catalog, fixes, and an optional smoother Rytm firmware), Sidecar 0.5.1 (Pi only: new themes and layouts, touch controls, the community machine catalog, BP303, the USB unplug fix), Sidecar 0.5.0 (the SAMPLER machine, a better CHOP, SAMPLE EDIT, FILL, MIST, the Rytm's own parameters on the XY pad and MIDI learn, user effects with NIMBUS and GALACTIC, the web update, voices 9 dB lower), 0.4.4 (a held step's values on the SRC view, the pads' octave keys on the SEQ and ARP pages, one NO to leave a page, the CONNECTED screen at the Rytm's boot; the Rytm firmware 0.4.4), 0.4.3 (CHRO pad fixes on poly tracks: the first hit, JUNO and the other machines, PAD OCT; fewer Rytm screen redraws), 0.4.2 (Overbridge passthrough on the Pi 5 too), 0.4.1 (Overbridge passthrough on the Pi 4, the USB-C mode switch, USB dropout and replug fixes, MODEL E), 0.4.0 (master FX, SAT, arp locks, the USER SLOTS page, SOPHIE, Analog Four MKII support, Rytm and Pi fixes), 0.3.2 (experimental Digitakt support, device profiles, Touch Display 2 on the Pi 5, a Pi 5 fix), 0.3.1 (fixes), 0.3.0 (an early-tester release: poly tracks, projects by slot, the pairing code and more), 0.2.0 (one card for the Pi 4B and the Pi 5) and 0.1.0: what is in them, the known issues, how to report, and the versioning scheme."
 ---
+
+## Sidecar 0.6.2
+
+**A small Pi-only fix release after 0.6.1. The Rytm needs no flash: the Rytm firmware stays 0.6.0, and Pi 0.6.2 with Rytm 0.6.0 is the pair that belongs together.** The A4 mod (0.12) and Sidecar Mini (0.1.0) are unchanged. Updating is advised for everyone.
+
+### Fixed in 0.6.2
+
+- **Safer web page.** With the pairing switched off, other websites can no longer send commands to the Sidecar. Updating is advised for everyone.
+- **A track on JUNO keeps the knobs you saved with its kit.** The Sidecar could put the CUT, RES, ENV, ATK, DEC and REL of the factory or list patch over your own settings: after a change of kit, pattern or project, at the first hit after a start, and on steps with a PAT lock or with an LFO on PAT. The saved kit only changed if you saved it afterwards. The patch's knobs still come when you choose a patch (turn PAT on the SRC page, pick a row in the bank list, or choose JUNO in the machine list; a track that has not played JUNO yet gets them with its first hit). Two JUNO tracks that share a voice (RS/CP, MT/HT, CH/OH, CY/CB) keep their knobs, and PAT sent by MIDI from outside no longer brings a patch's knobs. <span class="sc-test">in testing</span>
+  A kit saved on 0.6.0 or 0.6.1 plays the JUNO knobs saved in it: if one sounds different now, choose its patch again and save the kit.
+- **A change in the first seconds after the start stays in your kit.** An LFO, insert, scene or XY setting made before the project was read could end up in the project's other kits. This only happened in a project that had no such settings yet. <span class="sc-test">in testing</span>
+- **Step repeats:** RTRG in UPDN mode with five or more notes over four octaves (six or more over three) could play wrong notes or disturb the Sidecar. <span class="sc-test">in testing</span>
+- **No more notes left sounding until STOP** after many fast step repeats on several tracks at once. <span class="sc-test">in testing</span>
+- **A lock set while you hold a trig goes on the step you see,** also after the pattern got shorter than the page you were on. <span class="sc-test">in testing</span>
+- **An update that cannot be finished at once is tried again,** and the screens say what to do ([Updating from the web page](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050)). <span class="sc-test">in testing</span>
+
+### What was tried
+
+Tried on a Pi 5: the update from 0.6.1, back to the previous version and forward again; a command from another website is refused; and playing with a real Rytm (on a test build of its firmware) without dropouts. **Not tried yet on hardware:** the other fixes in this list (software tests only), a Pi 4, and a Rytm on the released firmware 0.6.0.
+
+| Part | File |
+|---|---|
+| Update file (Pi 4 and Pi 5, the web app included) | `sidecar-0.6.2.scu` (SHA-256 `5243d3714b4f5a2994b60dce90e6cd90b867074e35128b2975bd5d06d9c6f45d`, 12,758,902 bytes), with its `.sha256`, for [Settings > Update](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) on a Pi that runs 0.5.0 or later |
+| Rytm firmware, OS 1.74 only (unchanged) | the build `rel0-6-0-os1.74` in the [web flasher](/sidecar-expander/patcher/). If you run it already, there is nothing to do |
+| Build | from commit `f7e9fdc` |
+| A new card | the [SD card image of 0.6.0](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.0), then the update file above. There are no 0.6.2 card images |
+
+Download: the [sidecar-firmware 0.6.2 release](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.2). There is no 0.6.2 release of the Rytm part.
+
+### Upgrading
+
+1. Download `sidecar-0.6.2.scu`.
+2. In the Sidecar's web page open **Settings > Update** and pick the file.
+3. Keep the Sidecar switched on and wait for the trial boot: after about 30 seconds the page says the update is permanent.
+
+If the Sidecar does not come back, power it off and on: it runs your old version again. If the screens report an SD card error, see [No start after an SD card error](/sidecar-expander/using/web-ui/#updating-from-the-web-page-050) first. Your projects, samples, `/Plugins` and settings stay. **From 0.5.x:** update the Pi to 0.6.2 directly, then flash the Rytm's 0.6.0 ([Upgrade an existing Sidecar](/sidecar-expander/getting-started/upgrading/)).
+
+### Known issues (still open)
+
+- **The web page can be gone from the USB-C cable after a restart** (seen with the computer's screen locked). Unlock the computer and restart the Sidecar once more. This is old (0.6.1 has it too) and gets fixed in 0.7.0.
+- **The Sidecar can keep the previous machine:** as in [Sidecar 0.6.1](#sidecar-061). Hit the track's pad once.
+- The known issues of [Sidecar 0.6.0](#sidecar-060) are unchanged.
 
 ## RytmHerd: a fix for copied Sidecar machines
 
