@@ -63,6 +63,13 @@ Planned, in no fixed order.
 - **The next Elektron boxes:** Digitakt mk1, Digitone, Digitakt II, Digitone II, Octatrack.
 - **More for the Analog Four MKII:** sample machines, the looper, scenes, sequencer locks, and the A4 and the Rytm on one Sidecar at once.
 
+## Released: 0.6.2
+([Release notes](/sidecar-expander/release-notes/#sidecar-062)) A small Pi-only fix release; the Rytm firmware stays 0.6.0:
+
+- **A safer web page:** with the pairing switched off, other websites can no longer send commands to the Sidecar.
+- **JUNO tracks** keep the knobs you saved with the kit.
+- **Fixes** for step repeats, settings made right after the start, locks on a held trig and updates that cannot finish at once.
+
 ## Released: 0.6.1
 ([Release notes](/sidecar-expander/release-notes/#sidecar-061)) A small Pi-only fix release; the Rytm firmware stays 0.6.0:
 

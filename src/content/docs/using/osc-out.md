@@ -122,6 +122,6 @@ Type them in the console. They are kept on the card in `/.rytm/osc.txt`.
 
 ## For developers
 
-It is OSC 1.0 over UDP. A packet is one message or one bundle, at most 1400 bytes, so read bundles too. Skip addresses you do not know: new ones can be added. The exact rules are in [docs/osc-out.md](https://github.com/trigcondition/sidecar-firmware/blob/v0.6.1/docs/osc-out.md), and [tools/osc_probe.py](https://github.com/trigcondition/sidecar-firmware/blob/v0.6.1/tools/osc_probe.py) is a small test client that needs only Python.
+It is OSC 1.0 over UDP. A packet is one message or one bundle, at most 1400 bytes, so read bundles too. Skip addresses you do not know: new ones can be added. The exact rules are in [docs/osc-out.md](https://github.com/trigcondition/sidecar-firmware/blob/v0.6.2/docs/osc-out.md), and [tools/osc_probe.py](https://github.com/trigcondition/sidecar-firmware/blob/v0.6.2/tools/osc_probe.py) is a small test client that needs only Python.
 
 **Nothing arrives?** Check `osc` in the console: is it on, and is the target right? Is a firewall on the computer blocking UDP? For the Rytm's own tracks: is SEND MIDI on for that track, in this pattern (FUNC + TRIG)? It is a switch per track and per pattern. From 0.6.1 `osc` in the console also says what is missing, and changed track channels in the Rytm's MIDI settings give the right track.

@@ -153,6 +153,15 @@ Upgrading from 0.4.4, which cannot update itself, is done by card: [Upgrade an e
 
 **When it goes wrong.** If the new version does not start, hangs, or the power goes during the trial, the Sidecar starts its old version again at the next start, by itself. The page then says the new firmware did not start and the Sidecar went back to the old version. Nothing is lost: try again, or update from a card.
 
+**Not permanent yet** <span class="sc-test">0.6.2</span>. If the update cannot be made permanent at once, the Sidecar tries again for about a minute. If the screens then say `UPDATE NOT PERMANENT YET - RESTART THE SIDECAR`, switch it off and on: the restart finishes the update or goes back to the version before, and the page says which.
+
+**No start after an SD card error** <span class="sc-test">0.6.2</span>. If the SD card fails just while the update makes the new version permanent, the screens say `DO NOT POWER OFF - SD CARD ERROR: RETRYING`. Keep the Sidecar on: it keeps trying, and it usually finishes by itself. If they say `SD CARD DOES NOT ANSWER - RESTART, ELSE SEE MANUAL`, switch it off and on. If it then does not start, put the SD card in a computer and look at the files at the top of the card:
+
+- **Pi 4:** if there is no `engine.img`, rename `engine-try.img` to `engine.img` (the new version). If there is no `engine-try.img` either, rename `engine.img.prev` to `engine.img` (the version before).
+- **Pi 5:** the same with `kernel_2712.img`: rename `kernel_2712-try.img` to `kernel_2712.img`, or else `kernel_2712.img.prev` to `kernel_2712.img`.
+
+Put the card back and switch the Sidecar on. Your projects, samples and settings are not touched. If the card keeps failing, copy your files off it and use a new one.
+
 **Back to the previous version.** The card keeps the version before the last update. **Back to 0.5.0** restarts into it, on trial the same way. A previous version from before 0.5.0 cannot make itself permanent: the page warns you, and if you go on, it is put in at once without a trial. To go up again you then use the SD card in a computer.
 
 **The last crash report.** **Settings > Update > Read the last crash report** shows what the last start that did not end by a planned restart left behind (the report and the end of the log). **Save as a file** keeps it for a bug report. It is for paired browsers only, and it holds no pairing code or Wi-Fi key.

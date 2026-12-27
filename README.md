@@ -42,8 +42,8 @@ You stay on the Rytm: Sidecar draws its pages on the Rytm's own screen. A web pa
 
 - [**Set up Sidecar:**](https://trigcondition.github.io/sidecar-expander/getting-started/setup/) all the steps on one page.
 - [**Manual:**](https://trigcondition.github.io/sidecar-expander/introduction/what-is-sidecar/) what everything does.
-- [**Release notes:**](https://trigcondition.github.io/sidecar-expander/release-notes/) the latest is Sidecar 0.6.1, a Pi only update. The Rytm part is 0.6.0.
-- [**Downloads:**](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.1) the Pi files. For the Rytm, use [our web flasher](https://trigcondition.github.io/sidecar-expander/patcher/): it patches Elektron's OS in your browser, and nothing is uploaded.
+- [**Release notes:**](https://trigcondition.github.io/sidecar-expander/release-notes/) the latest is Sidecar 0.6.2, a Pi only update. The Rytm part is 0.6.0.
+- [**Downloads:**](https://github.com/trigcondition/sidecar-firmware/releases/tag/v0.6.2) the Pi files. For the Rytm, use [our web flasher](https://trigcondition.github.io/sidecar-expander/patcher/): it patches Elektron's OS in your browser, and nothing is uploaded.
 - [**Video:**](https://www.youtube.com/watch?v=b10zwIORtgU) about 20 minutes, showing an earlier version.
 - [**Community:**](https://trigcondition.github.io/sidecar-expander/about/community/) ask a question or show what you made, on Discord.
 - [Known issues](KNOWN-ISSUES.md) and the [Tester report form](https://github.com/trigcondition/sidecar-expander/issues/new/choose).
