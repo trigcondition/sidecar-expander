@@ -4,7 +4,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const STAGES = [[/^Stock file OK/, 'Your file is right. Adding Sidecar ...'], [/^Applied/, 'Packing the new file. This takes a few seconds ...'], [/^Result OK/, 'Checked: the result is right.']];
-  let patches = [], build = null, stock = null, url = null, busy = false, turn = 0;
+  const DEV = document.documentElement.dataset.builds === 'dev';   // patcher/dev/: the development builds, and only those
+  let all = [], patches = [], build = null, stock = null, url = null, busy = false, turn = 0;
   const docs = {};       // the patch files read so far, by name
 
   const isA4 = () => build && build.device === 'Analog Four MKII';
@@ -72,7 +73,7 @@
 
   // why a file is refused, in plain words
   function wrong(name, bytes, sha) {
-    const want = build.stock_name, os = /OS_?(\d\.\d+)/i.exec(name), made = patches.find((p) => p.output_sha256 === sha);
+    const want = build.stock_name, os = /OS_?(\d\.\d+)/i.exec(name), made = all.find((p) => p.output_sha256 === sha);
     if (made) return 'This file has Sidecar in it already (' + made.output + '). Drop the stock file from Elektron: ' + want + '.';
     if (/\.zip$/i.test(name) || (bytes[0] === 0x50 && bytes[1] === 0x4B)) return 'This is a zip file. Unzip it first, then drop the ' + want + ' that is inside.';
     if (os && os[1] !== build.os) return 'This looks like OS ' + os[1] + ', and this version needs OS ' + build.os + '. Drop ' + want + ', or choose another version above.';
@@ -162,11 +163,13 @@
   for (const t of ['dragover', 'drop']) addEventListener(t, (e) => e.preventDefault());   // a file beside the box must not open
 
   // The list: the newest first, older ones and each other box in groups of their own. "unreleased" builds stay hidden
-  // unless the address ends in ?unreleased=1.
+  // unless the address ends in ?unreleased=1. "dev" builds are on patcher/dev/ alone, the others here alone.
   steps();
   fetch('patches/index.json').then((r) => r.json()).then((list) => {
     const hold = new URLSearchParams(location.search).has('unreleased');
-    patches = list.patches.filter((p) => hold || !p.unreleased);
+    all = list.patches;
+    patches = all.filter((p) => !!p.dev === DEV && (hold || !p.unreleased));
+    if (!patches.length) { $('patch').innerHTML = '<option>No development version right now</option>'; show('desc', 'There is no development version at the moment. The regular patcher has the current release.'); return; }
     const main = patches[0].device, sel = $('patch'), groups = {};
     sel.textContent = '';
     for (const p of patches) {

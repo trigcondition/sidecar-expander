@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-builds="dev">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidecar development versions</title>
+<meta property="og:title" content="Sidecar development versions">
+<meta property="og:description" content="Makes the Sidecar firmware from your own copy of Elektron's OS, in your browser. Nothing is uploaded.">
+<meta property="og:image" content="https://trigcondition.github.io/sidecar-expander/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Makes the Sidecar firmware for your Rytm or Analog Four from your own copy of Elektron's OS, in your browser. Nothing is uploaded.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="patcher.css">
+<script>
+  // the manual's theme choice (Starlight keeps it in this key: light, dark, or empty for the system's), before the page shows
+  try { const t = localStorage.getItem('starlight-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  if (self !== top) document.documentElement.classList.add('embedded');   // in the setup guide: without the header
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../" aria-label="Sidecar | Expander, home" translate="no">
+      <svg viewBox="0 0 46 40" width="46" height="40" aria-hidden="true" focusable="false">
+      <g fill="var(--sc-logo-rim)"><circle cx="13.2" cy="6" r="0.605"/><circle cx="17.8" cy="6" r="0.686"/><circle cx="22.4" cy="6" r="0.605"/><circle cx="8.6" cy="10.6" r="0.773"/><circle cx="27" cy="10.6" r="0.773"/><circle cx="4" cy="15.2" r="0.605"/><circle cx="31.6" cy="15.2" r="0.605"/><circle cx="4" cy="19.8" r="0.686"/><circle cx="31.6" cy="19.8" r="0.686"/><circle cx="4" cy="24.4" r="0.605"/><circle cx="31.6" cy="24.4" r="0.605"/><circle cx="8.6" cy="29" r="0.773"/><circle cx="27" cy="29" r="0.773"/><circle cx="13.2" cy="33.6" r="0.605"/><circle cx="17.8" cy="33.6" r="0.686"/><circle cx="22.4" cy="33.6" r="0.605"/></g>
+      <g fill="var(--sc-logo-ring)"><circle cx="13.2" cy="10.6" r="1.072"/><circle cx="17.8" cy="10.6" r="1.191"/><circle cx="22.4" cy="10.6" r="1.072"/><circle cx="8.6" cy="15.2" r="1.072"/><circle cx="27" cy="15.2" r="1.072"/><circle cx="8.6" cy="19.8" r="1.191"/><circle cx="27" cy="19.8" r="1.191"/><circle cx="8.6" cy="24.4" r="1.072"/><circle cx="27" cy="24.4" r="1.072"/><circle cx="13.2" cy="29" r="1.072"/><circle cx="17.8" cy="29" r="1.191"/><circle cx="22.4" cy="29" r="1.072"/></g>
+      <g fill="var(--sc-logo-core)"><circle cx="13.2" cy="15.2" r="1.487"/><circle cx="22.4" cy="15.2" r="1.487"/><circle cx="13.2" cy="24.4" r="1.487"/><circle cx="22.4" cy="24.4" r="1.487"/></g>
+      <g fill="var(--sc-logo-heart)"><circle cx="17.8" cy="15.2" r="1.695"/><circle cx="13.2" cy="19.8" r="1.695"/><circle cx="17.8" cy="19.8" r="2.2"/><circle cx="22.4" cy="19.8" r="1.695"/><circle cx="17.8" cy="24.4" r="1.695"/></g>
+      <g fill="var(--sc-logo-disc)"><circle cx="37" cy="27" r="7.5"/></g>
+      </svg>
+    <span>SIDECAR</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="../introduction/what-is-sidecar/">Manual</a>
+    <label class="theme"><span class="sr">Theme</span>
+      <select id="theme"><option value="">Auto</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  </nav>
+</header>
+<main>
+  <h1>Sidecar development versions</h1>
+  <p class="sub">The newest Sidecar, to try things early. It all happens in your browser: nothing is uploaded.</p>
+  <p class="msg bad">These versions are not finished and can have faults. Back up every project first, and use the Sidecar update that came with the same version. For everyday use, take the <a href="./">regular version</a>.</p>
+  <noscript><p class="msg bad">This page needs JavaScript: it does the patching here, in your browser.</p></noscript>
+
+  <ol class="steps">
+    <li class="step" id="step-1">
+      <h2><span class="n" aria-hidden="true">1</span>Choose the version</h2>
+      <select id="patch" aria-label="Version" disabled><option>Loading the list ...</option></select>
+      <p id="desc"></p>
+      <p class="small">Build <code id="tag">...</code></p>
+    </li>
+
+    <li class="step" id="step-2">
+      <h2><span class="n" aria-hidden="true">2</span>Drop your OS file</h2>
+      <button type="button" id="drop" disabled><span id="drop-text">Drop the stock file here, or click to choose it.</span></button>
+      <input id="file" type="file" accept=".syx" hidden>
+      <p id="file-msg" class="msg" role="status" hidden></p>
+      <p class="small">It must be the unmodified <span class="os-name">OS 1.74</span> file from <a id="get" href="https://www.elektron.se/support-downloads/analog-rytm-mkii">Elektron's support page</a>, unzipped. This page contains no firmware.</p>
+    </li>
+
+    <li class="step" id="step-3">
+      <h2><span class="n" aria-hidden="true">3</span>Patch and save</h2>
+      <div class="row">
+        <button type="button" id="go" class="btn" disabled>Patch</button>
+        <button type="button" id="save" class="btn" disabled>Save .syx</button>
+      </div>
+      <div id="busy" hidden><progress aria-labelledby="busy-text"></progress><p id="busy-text" class="small" role="status"></p></div>
+      <div id="done" class="msg ok" role="status" hidden>
+        <p><strong>Done.</strong> <code id="out-name"></code> is ready. Save it, then <a id="send" href="../getting-started/patch-and-flash/#send-it-to-the-rytm">send it to the Rytm</a>.</p>
+        <p class="small">Never share this file: it holds Elektron's firmware.</p>
+      </div>
+      <p id="error" class="msg bad" role="alert" hidden></p>
+      <details id="details" hidden><summary>Details</summary><div id="log"></div></details>
+    </li>
+  </ol>
+
+  <footer>
+    <p>Back up your projects, kits, sounds and samples before you flash. Sidecar is unofficial and still in testing: you use it at your own risk.</p>
+    <p>Your file never leaves your computer. This page only counts visits and finished patches, without cookies (<a id="privacy" href="../about/privacy/">what we count</a>).</p>
+    <p class="links"><a id="how" href="../getting-started/patch-and-flash/">Patch and flash, step by step</a> <a id="back" href="../getting-started/recovery/">Going back to the stock OS</a></p>
+  </footer>
+</main>
+<script src="sidecar-patch.js"></script>
+<script src="patcher-page.js"></script>
+<script src="../stats.js" defer></script>
+</body>
+</html>

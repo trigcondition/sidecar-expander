@@ -48,3 +48,16 @@ test('[patcher] the list, the builds and the patch files say the same, in plain 
     assert.ok(b.title.length <= 80 && b.description.length <= 420, b.tag + ': keep it short');
   }
 });
+
+test('[patcher] development builds are on patcher/dev/ alone, and the regular page starts with a release', () => {
+  const { builds } = json('builds.json'), { patches } = json('patches/index.json');
+  assert.deepEqual(patches.map((p) => !!p.dev), builds.map((b) => !!b.dev));
+  assert.ok(!builds[0].dev && !builds[0].unreleased, 'the first build is the default of the regular page');
+  for (const b of builds) if (/\btest\b|\bdevelopment\b/i.test(b.title)) assert.ok(b.dev, b.tag + ': a test version without "dev"');
+  // the two pages are one page with other words: the same elements for patcher-page.js
+  const page = (f) => readFileSync(new URL('../public/patcher/' + f, import.meta.url), 'utf8');
+  const ids = (s) => [...s.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids(page('dev/index.html')), ids(page('index.html')));
+  assert.match(page('dev/index.html'), /<html lang="en" data-builds="dev">[^]*<base href="\.\.\/">/);
+  assert.doesNotMatch(page('index.html'), /data-builds/);
+});
