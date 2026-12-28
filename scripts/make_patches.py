@@ -18,6 +18,7 @@ A build's "tool" in builds.json names the tool under --mods that makes its patch
 (a sidecar-mods checkout with a4/tools/a4_patch.py); --dir then holds that box's stock .syx and build, and --elekloader
 is required. A build's "unreleased" goes into the index, where the page hides it.
 
+A build with "dev": true is a development build: only the page patcher/dev/ lists it.
 A build's "title" and "description" in builds.json go into its patch and the index as they are, and the page shows them:
 write them for users (tests/patcher.test.mjs refuses tags, module files, hashes and commits there).
 
@@ -78,6 +79,8 @@ for b in cfg["builds"]:                       # the index lists every built patc
              "device": d["device"], "os": d["stock"]["os"], "stock_name": b.get("stock_name", cfg["stock_name"])}
         if "unreleased" in b:
             e["unreleased"] = True
+        if b.get("dev"):
+            e["dev"] = True
         index.append(e)
 (OUT / "index.json").write_text(json.dumps({"stock_sha256": json.loads(
     (OUT / index[0]["file"]).read_text())["stock"]["syx_sha256"], "patches": index}, indent=1) + "\n")
