@@ -14,17 +14,17 @@
    "stock_name": "Analog-Rytm_MKII_OS1.74.syx"
   },
   {
-   "file": "sidecar-rel0-7-0-rc3-os1.74.json",
-   "tag": "rel0-7-0-rc3-os1.74",
-   "dev": true,
-   "title": "Sidecar 0.7.0 test version 3 for OS 1.74 (TEST, for testers only)",
-   "description": "Not released yet: only for testers who also got the matching 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. Known faults: turning QUICK PERF can crackle, and AMP held + PLAY on a Sidecar page opened with UP can reset the Rytm's own page. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
-   "output": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc3.syx",
-   "output_sha256": "c85a4d1a31f852e08dc0a49080590245a93656ff42e79e18e0977afccc47378e",
-   "source_commit": "5c70e36",
+   "file": "sidecar-rel0-7-0-rc4-os1.74.json",
+   "tag": "rel0-7-0-rc4-os1.74",
+   "title": "Sidecar 0.7.0 test version 4 for OS 1.74 (TEST, for testers only)",
+   "description": "Not released yet: only for testers who also got the matching 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. Known fault: a short dark flash can still show now and then when you step to a Sidecar page. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
+   "output": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc4.syx",
+   "output_sha256": "886f537399d8ed0642002f3e2f8c368a568aa34d19ae5b8a5eb5de589c7dbca6",
+   "source_commit": "aa603c0",
    "device": "Analog Rytm MKII",
    "os": "1.74",
-   "stock_name": "Analog-Rytm_MKII_OS1.74.syx"
+   "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
+   "dev": true
   },
   {
    "file": "sidecar-rel0-5-3-os1.74.json",
