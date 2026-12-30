@@ -186,7 +186,7 @@
    "file": "sidecar-a4-sa17.json",
    "tag": "a4-sa17",
    "title": "Sidecar for the Analog Four MKII, OS 1.56: test version (TEST, for testers only)",
-   "description": "Not released yet: only for testers. For the Analog Four MKII only. You need your own stock Analog-Four_MKII_OS1.56.syx. FUNC + OSC1 opens the list of machines. Known fault: the page of the CHOP machine can say NO SMP while it plays. Back up every project first. To go back, send the stock file.",
+   "description": "Not released yet: only for testers with the newest 0.7.0 test update for the Pi. For the Analog Four MKII only. You need your own stock Analog-Four_MKII_OS1.56.syx. FUNC + OSC1 opens the list of machines. Known fault: the page of the CHOP machine can say NO SMP while it plays. Back up every project first. To go back, set the machine of every sound to OFF, save, and send the stock file.",
    "output": "Analog-Four_MKII_OS1.56_a4-sa17.syx",
    "output_sha256": "3ab29feca194090f90d359e10ef6e48941a905f0d7488930160e1fa376743629",
    "source_commit": "9bb2d5f",
