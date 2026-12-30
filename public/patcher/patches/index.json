@@ -14,13 +14,13 @@
    "stock_name": "Analog-Rytm_MKII_OS1.74.syx"
   },
   {
-   "file": "sidecar-rel0-7-0-rc4-os1.74.json",
-   "tag": "rel0-7-0-rc4-os1.74",
-   "title": "Sidecar 0.7.0 test version 4 for OS 1.74 (TEST, for testers only)",
-   "description": "Not released yet: only for testers who also got the matching 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. Known fault: a short dark flash can still show now and then when you step to a Sidecar page. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
-   "output": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc4.syx",
-   "output_sha256": "886f537399d8ed0642002f3e2f8c368a568aa34d19ae5b8a5eb5de589c7dbca6",
-   "source_commit": "aa603c0",
+   "file": "sidecar-rel0-7-0-rc5-os1.74.json",
+   "tag": "rel0-7-0-rc5-os1.74",
+   "title": "Sidecar 0.7.0 test version 5 for OS 1.74 (TEST, for testers only)",
+   "description": "Not released yet: only for testers with the newest 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. New since version 4: UP and DOWN no longer switch pages on FLTR, AMP, FX and LFO. Known fault: a short dark flash can still show now and then. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
+   "output": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc5.syx",
+   "output_sha256": "c3ddf48f9876dc1ba785792ecf2fff28962230096403568f1c603176359e7e3c",
+   "source_commit": "ee8f78c",
    "device": "Analog Rytm MKII",
    "os": "1.74",
    "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
@@ -181,6 +181,19 @@
    "device": "Analog Four MKII",
    "os": "1.56",
    "stock_name": "Analog-Four_MKII_OS1.56.syx"
+  },
+  {
+   "file": "sidecar-a4-sa17.json",
+   "tag": "a4-sa17",
+   "title": "Sidecar for the Analog Four MKII, OS 1.56: test version (TEST, for testers only)",
+   "description": "Not released yet: only for testers. For the Analog Four MKII only. You need your own stock Analog-Four_MKII_OS1.56.syx. FUNC + OSC1 opens the list of machines. Known fault: the page of the CHOP machine can say NO SMP while it plays. Back up every project first. To go back, send the stock file.",
+   "output": "Analog-Four_MKII_OS1.56_a4-sa17.syx",
+   "output_sha256": "3ab29feca194090f90d359e10ef6e48941a905f0d7488930160e1fa376743629",
+   "source_commit": "9bb2d5f",
+   "device": "Analog Four MKII",
+   "os": "1.56",
+   "stock_name": "Analog-Four_MKII_OS1.56.syx",
+   "dev": true
   }
  ]
 }
