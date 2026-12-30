@@ -14,15 +14,15 @@
       }
     },
     {
-      "tag": "rel0-7-0-rc4-os1.74",
+      "tag": "rel0-7-0-rc5-os1.74",
       "dev": true,
-      "title": "Sidecar 0.7.0 test version 4 for OS 1.74 (TEST, for testers only)",
-      "description": "Not released yet: only for testers who also got the matching 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. Known fault: a short dark flash can still show now and then when you step to a Sidecar page. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
+      "title": "Sidecar 0.7.0 test version 5 for OS 1.74 (TEST, for testers only)",
+      "description": "Not released yet: only for testers with the newest 0.7.0 test update for the Pi. You need your own stock Analog-Rytm_MKII_OS1.74.syx. New since version 4: UP and DOWN no longer switch pages on FLTR, AMP, FX and LFO. Known fault: a short dark flash can still show now and then. Back up every project first. To go back, send Sidecar 0.6.0 or the stock file.",
       "stock_name": "Analog-Rytm_MKII_OS1.74.syx",
-      "built": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc4.syx",
+      "built": "Analog-Rytm_MKII_OS1.74_rel0-7-0-rc5.syx",
       "elemods": {
         "core-0.23.elemod": "b779f4e8fe4b42e6ab63771b91ba6d92c6447be2d196462de4c5dc576839eeff",
-        "rytm-sidecar-0.7.0-rc4-os1.74.elemod": "5921e47991a1acb9fb8cdbb50acbd7a49d94d624f3efc2bf305ff432cb3be1d7"
+        "rytm-sidecar-0.7.0-rc5-os1.74.elemod": "80de1c531348aeb0bb1b33bf854de43ca439e4e31e75012247d98e33598aa65a"
       }
     },
     {
@@ -139,6 +139,19 @@
       "elemods": {
         "core-0.3.elemod": "88ba2587c7aaf4d598f6d8c96d2e6cd976accf21cef6d8e48087144428b9e98f",
         "sidecar-a4-0.12.elemod": "b76015df977429573eb3d075050e9faf8afa01c832dfa7a9ac1e4b79fd5efe6f"
+      }
+    },
+    {
+      "tag": "a4-sa17",
+      "dev": true,
+      "title": "Sidecar for the Analog Four MKII, OS 1.56: test version (TEST, for testers only)",
+      "description": "Not released yet: only for testers with the newest 0.7.0 test update for the Pi. For the Analog Four MKII only. You need your own stock Analog-Four_MKII_OS1.56.syx. FUNC + OSC1 opens the list of machines. Known fault: the page of the CHOP machine can say NO SMP while it plays. Back up every project first. To go back, set the machine of every sound to OFF, save, and send the stock file.",
+      "device": "Analog Four MKII",
+      "stock_name": "Analog-Four_MKII_OS1.56.syx",
+      "tool": "a4/tools/a4_patch.py",
+      "elemods": {
+        "core-0.3.elemod": "0bcee0bb668a8562f37ef48cbec44fa23b9ea23defd92ac2a1cbb9057d4e11f3",
+        "sidecar-a4-0.17.elemod": "92eb8fa71323f7e733d9e269f83c9ae3518aa211f9ad398ec693cbdc21f2dea4"
       }
     }
   ]
